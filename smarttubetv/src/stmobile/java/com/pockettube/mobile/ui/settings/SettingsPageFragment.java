@@ -1,12 +1,14 @@
-package com.pockettube.mobile.ui.settings;
+package com.newtube.mobile.ui.settings;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.Keyframe;
 import android.animation.ObjectAnimator;
 import android.animation.PropertyValuesHolder;
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.graphics.drawable.ColorDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -15,6 +17,8 @@ import android.widget.BaseAdapter;
 import android.widget.RadioButton;
 import android.widget.TextView;
 
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
@@ -26,7 +30,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
-import com.pockettube.mobile.ui.common.MobileSnackbar;
+import com.newtube.mobile.downloads.DownloadFolders;
+import com.newtube.mobile.ui.common.MobileSnackbar;
 
 import java.util.List;
 
@@ -40,6 +45,7 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
     private static final String ARG_PAGE = "page";
     /** A search result opened this page: scroll to this row and make it glow once. */
     private static final String ARG_HIGHLIGHT = "highlight";
+    private static final String STATE_FOLDER_PICK_AUDIO = "folder_pick_audio";
     /** After the page's slide-in, so the glow is seen. */
     private static final long HIGHLIGHT_DELAY_MS = 350;
 
@@ -85,8 +91,6 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
         mHighlight = requireArguments().getString(ARG_HIGHLIGHT);
         // Once: coming back to this page later (or after a recreation) shouldn't glow again.
         requireArguments().remove(ARG_HIGHLIGHT);
-<<<<<<< HEAD:smarttubetv/src/stmobile/java/com/pockettube/mobile/ui/settings/SettingsPageFragment.java
-=======
         mImportPicker = registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
             if (uri != null) {
                 SubscriptionImport.importFrom(requireContext(), uri);
@@ -125,7 +129,7 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
     }
 
     /**
-     * NEWTUBE(import): picks the file to import subscriptions from. Any type: NewPipe's backup is a
+     * POCKETTUBE(import): picks the file to import subscriptions from. Any type: NewPipe's backup is a
      * .zip, its subscriptions a .json, and some file managers label either one as anything.
      */
     public void pickSubscriptionsFile() {
@@ -135,10 +139,9 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
             // A ROM without Android's file picker (DocumentsUI) on it.
             MobileSnackbar.show(requireContext(), R.string.mobile_settings_import_no_picker);
         }
->>>>>>> a1bf890b (Restore settings from a picked backup zip on Android 11+):smarttubetv/src/stmobile/java/com/newtube/mobile/ui/settings/SettingsPageFragment.java
     }
 
-    /** NEWTUBE(backup): picks the backup zip to restore settings from (Android 11+, see BackupRestore). */
+    /** POCKETTUBE(backup): picks the backup zip to restore settings from (Android 11+, see BackupRestore). */
     public void pickBackupFile() {
         try {
             mBackupPicker.launch(new String[] {"*/*"});
