@@ -49,6 +49,14 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
     private TextView mTitle;
     @Nullable private AlertDialog mDialog;
     @Nullable private String mHighlight;
+    /**
+     * POCKETTUBE(import): Android's file picker, for rows that read a file (Backup > Import). The
+     * system picker needs no storage permission, unlike the TV's file browser it replaces.
+     */
+    private ActivityResultLauncher<String[]> mImportPicker;
+    private ActivityResultLauncher<Uri> mFolderPicker;
+    private ActivityResultLauncher<String[]> mBackupPicker;
+    private boolean mFolderPickAudio;
 
     public static SettingsPageFragment newInstance(@NonNull String pageId) {
         return newInstance(pageId, null);
@@ -77,6 +85,66 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
         mHighlight = requireArguments().getString(ARG_HIGHLIGHT);
         // Once: coming back to this page later (or after a recreation) shouldn't glow again.
         requireArguments().remove(ARG_HIGHLIGHT);
+<<<<<<< HEAD:smarttubetv/src/stmobile/java/com/pockettube/mobile/ui/settings/SettingsPageFragment.java
+=======
+        mImportPicker = registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+            if (uri != null) {
+                SubscriptionImport.importFrom(requireContext(), uri);
+            }
+        });
+        mBackupPicker = registerForActivityResult(new BackupRestore.PickBackup(), uri -> {
+            if (uri != null) {
+                BackupRestore.restoreFrom(requireContext(), uri);
+            }
+        });
+        if (savedInstanceState != null) {
+            mFolderPickAudio = savedInstanceState.getBoolean(STATE_FOLDER_PICK_AUDIO);
+        }
+        mFolderPicker = registerForActivityResult(new ActivityResultContracts.OpenDocumentTree(), uri -> {
+            if (uri != null) {
+                DownloadFolders.set(requireContext(), mFolderPickAudio, uri);
+                rebuild();
+            }
+        });
+    }
+
+    @Override
+    public void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putBoolean(STATE_FOLDER_PICK_AUDIO, mFolderPickAudio);
+    }
+
+    /** Picks the folder video or audio downloads go to, starting at the current one. */
+    public void pickDownloadFolder(boolean audio) {
+        mFolderPickAudio = audio;
+        try {
+            mFolderPicker.launch(DownloadFolders.get(requireContext(), audio));
+        } catch (ActivityNotFoundException e) {
+            MobileSnackbar.show(requireContext(), R.string.mobile_settings_import_no_picker);
+        }
+    }
+
+    /**
+     * NEWTUBE(import): picks the file to import subscriptions from. Any type: NewPipe's backup is a
+     * .zip, its subscriptions a .json, and some file managers label either one as anything.
+     */
+    public void pickSubscriptionsFile() {
+        try {
+            mImportPicker.launch(new String[] {"*/*"});
+        } catch (ActivityNotFoundException e) {
+            // A ROM without Android's file picker (DocumentsUI) on it.
+            MobileSnackbar.show(requireContext(), R.string.mobile_settings_import_no_picker);
+        }
+>>>>>>> a1bf890b (Restore settings from a picked backup zip on Android 11+):smarttubetv/src/stmobile/java/com/newtube/mobile/ui/settings/SettingsPageFragment.java
+    }
+
+    /** NEWTUBE(backup): picks the backup zip to restore settings from (Android 11+, see BackupRestore). */
+    public void pickBackupFile() {
+        try {
+            mBackupPicker.launch(new String[] {"*/*"});
+        } catch (ActivityNotFoundException e) {
+            MobileSnackbar.show(requireContext(), R.string.mobile_settings_import_no_picker);
+        }
     }
 
     @Nullable
