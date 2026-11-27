@@ -1,4 +1,4 @@
-package com.newtube.mobile.ui.settings;
+package com.pockettube.mobile.ui.settings;
 
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
@@ -30,8 +30,8 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
-import com.newtube.mobile.downloads.DownloadFolders;
-import com.newtube.mobile.ui.common.MobileSnackbar;
+import com.pockettube.mobile.downloads.DownloadFolders;
+import com.pockettube.mobile.ui.common.MobileSnackbar;
 
 import java.util.List;
 

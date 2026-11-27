@@ -54,6 +54,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.smartyoutubetv2.common.misc.VideoDownloads;
+import com.pockettube.mobile.stats.StatsConsent;
 import com.pockettube.mobile.downloads.DownloadItem;
 import com.pockettube.mobile.downloads.DownloadMenu;
 import com.pockettube.mobile.downloads.DownloadRegistry;
@@ -513,7 +514,7 @@ public class MobileBrowseActivity extends MobileActivity
         mMiniPlayerBar.setScaleY(1f);
         mMiniPlayerBar.setTranslationX(0f);
         mMiniPlayerBar.setTranslationY(0f);
-        com.newtube.mobile.ui.playback.MiniCardCorner.apply(mMiniPlayerBar); // maybe moved elsewhere
+        com.pockettube.mobile.ui.playback.MiniCardCorner.apply(mMiniPlayerBar); // maybe moved elsewhere
         mMiniPlayerBar.setVisibility(View.VISIBLE);
         updateMiniPlayPauseIcon(player);
 
@@ -1877,6 +1878,8 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         updateAccountRow();
+        // POCKETTUBE(stats): the first start with Settings > Stats asks whether to keep them.
+        StatsConsent.maybeAskOnStart(this);
         getWindow().getDecorView().postDelayed(mUpdateCheckIfDue, UPDATE_CHECK_DELAY_MS);
         // Cheap re-sync; listener callbacks already cover changes while resumed.
         updateCastIconTint();

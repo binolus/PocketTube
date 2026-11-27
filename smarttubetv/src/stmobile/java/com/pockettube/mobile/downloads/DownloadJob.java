@@ -14,6 +14,7 @@ import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
 import com.liskovsoft.youtubeapi.videoinfo.V2.VideoInfoService;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.pockettube.mobile.player.Media3SourceFactory;
+import com.pockettube.mobile.stats.LocalStats;
 
 import java.io.File;
 import java.io.IOException;
@@ -65,6 +66,7 @@ final class DownloadJob {
             publish(videoPart, audioPart);
             mItem.state = DownloadItem.STATE_DONE;
             mItem.error = null;
+            LocalStats.recordDownload(mContext, mItem.isAudioOnly());
             retirePreviousCopies();
             deleteParts(videoPart, audioPart);
         } catch (StreamFetcher.CancelledException e) {

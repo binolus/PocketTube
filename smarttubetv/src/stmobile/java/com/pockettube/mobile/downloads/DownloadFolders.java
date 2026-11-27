@@ -1,4 +1,4 @@
-package com.newtube.mobile.downloads;
+package com.pockettube.mobile.downloads;
 
 import android.content.ContentResolver;
 import android.content.Context;

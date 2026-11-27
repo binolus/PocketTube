@@ -1,4 +1,4 @@
-package com.newtube.mobile.ui.settings;
+package com.pockettube.mobile.ui.settings;
 
 import android.content.Context;
 import android.content.Intent;
@@ -15,7 +15,7 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.BackupSettingsPresenter;
 import com.liskovsoft.smartyoutubetv2.common.misc.BackupAndRestoreHelper;
 import com.liskovsoft.smartyoutubetv2.tv.R;
-import com.newtube.mobile.ui.common.MobileSnackbar;
+import com.pockettube.mobile.ui.common.MobileSnackbar;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -26,7 +26,7 @@ import java.util.zip.ZipEntry;
 import java.util.zip.ZipInputStream;
 
 /**
- * NEWTUBE(backup): Settings > Backup > Restore on Android 11+. "Back up now" saves a zip to
+ * POCKETTUBE(backup): Settings > Backup > Restore on Android 11+. "Back up now" saves a zip to
  * Documents/SmartTubeBackup through MediaStore, but the engine's restore only lists what is in the
  * app's own Android/media folder, which a reinstall (or a new app id) empties and no file manager
  * can write to. So the phone restores from a zip picked with Android's file picker: it is checked to

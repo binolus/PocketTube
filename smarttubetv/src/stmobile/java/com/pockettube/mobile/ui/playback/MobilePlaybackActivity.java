@@ -5854,7 +5854,7 @@ public class MobilePlaybackActivity extends MobileActivity
         float cardH = video.height() * scale; // 16:9 video -> ~the card's 102dp
         float targetX = mContainer.getWidth() - margin - cardW;
         float targetY = mContainer.getHeight() - bottomNav - margin - cardH;
-        // NEWTUBE(mini-corner): the card may have been dragged to another corner (MiniCardCorner).
+        // POCKETTUBE(mini-corner): the card may have been dragged to another corner (MiniCardCorner).
         boolean rtl = mContainer.getLayoutDirection() == View.LAYOUT_DIRECTION_RTL;
         if (MiniCardCorner.isLeft(this, rtl)) {
             targetX = margin;

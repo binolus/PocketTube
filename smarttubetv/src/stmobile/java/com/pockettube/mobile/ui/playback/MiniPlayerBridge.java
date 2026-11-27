@@ -57,7 +57,7 @@ public final class MiniPlayerBridge {
         int getMiniCardBottomOffsetPx();
 
         /**
-         * NEWTUBE(mini-corner): screen y of the card's top edge in a top corner (MiniCardCorner),
+         * POCKETTUBE(mini-corner): screen y of the card's top edge in a top corner (MiniCardCorner),
          * or -1 when unknown.
          */
         default int getMiniCardTopOnScreenPx() {

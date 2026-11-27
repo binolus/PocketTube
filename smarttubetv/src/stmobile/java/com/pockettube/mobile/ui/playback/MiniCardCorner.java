@@ -1,4 +1,4 @@
-package com.newtube.mobile.ui.playback;
+package com.pockettube.mobile.ui.playback;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -14,7 +14,7 @@ import androidx.constraintlayout.widget.ConstraintLayout;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
- * NEWTUBE(mini-corner): which corner of the screen the docked mini card sits in. The card is
+ * POCKETTUBE(mini-corner): which corner of the screen the docked mini card sits in. The card is
  * dragged there (MiniCardSwipe) and every host shows it in the same one; the choice is kept
  * across launches.
  *

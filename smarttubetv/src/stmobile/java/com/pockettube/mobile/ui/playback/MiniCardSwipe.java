@@ -26,7 +26,7 @@ import com.pockettube.mobile.ui.common.MagneticDrag;
  * commit point - where it catches up with the finger; back under 56 dp it sticks again, with the
  * same click. The spring back has SystemUI's small bounce.</p>
  *
- * <p>NEWTUBE(mini-corner): any other drag - up, down, or sideways away from the screen edge the
+ * <p>POCKETTUBE(mini-corner): any other drag - up, down, or sideways away from the screen edge the
  * card is docked on - moves the card instead. It follows the finger and, let go, springs to the
  * corner it was heading for (MiniCardCorner), which every screen then shows it in. Sideways
  * toward that edge still swipes it away.</p>
@@ -64,7 +64,7 @@ public final class MiniCardSwipe implements View.OnTouchListener {
     private float mDownRawX;
     private float mDownRawY;
     private boolean mDragging;
-    /** NEWTUBE(mini-corner): the touch is moving the card to another corner. */
+    /** POCKETTUBE(mini-corner): the touch is moving the card to another corner. */
     private boolean mMoving;
     private float mMoveStartX;
     private float mMoveStartY;
@@ -298,7 +298,7 @@ public final class MiniCardSwipe implements View.OnTouchListener {
     }
 
     /**
-     * NEWTUBE(mini-corner): spring to the corner the card was heading for - its position plus a
+     * POCKETTUBE(mini-corner): spring to the corner the card was heading for - its position plus a
      * short projection of its speed, so a flick carries it across - and dock it there.
      */
     private void settleInCorner(float velocityX, float velocityY) {
