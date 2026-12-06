@@ -101,6 +101,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.PlaybackPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.presenters.settings.SubtitleSettingsPresenter;
 import com.liskovsoft.smartyoutubetv2.common.app.views.BrowseView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.PlaybackView;
+import com.liskovsoft.smartyoutubetv2.common.app.views.ViewManager;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.FormatItem;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track.SubtitleTrack;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
@@ -456,6 +457,7 @@ public class MobilePlaybackActivity extends MobileActivity
         super.onCreate(savedInstanceState);
 
         SystemPipBridge.attach(this);
+        ViewManager.setPlayerActivity(this);
         sCurrent = new java.lang.ref.WeakReference<>(this);
 
         // A tapped card supplies its own geometry-driven open below. Suppress Android's whole-
@@ -1744,6 +1746,7 @@ public class MobilePlaybackActivity extends MobileActivity
             mWatchRoot.removeOnLayoutChangeListener(mWatchRootLayoutListener);
         }
         SystemPipBridge.detach(this);
+        ViewManager.unsetPlayerActivity(this);
 
         RxHelper.disposeActions(mLiveChatAction);
 
