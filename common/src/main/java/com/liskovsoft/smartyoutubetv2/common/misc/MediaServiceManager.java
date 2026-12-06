@@ -1,6 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.misc;
 
 import android.content.Context;
+import android.os.SystemClock;
 import android.util.Pair;
 
 import com.liskovsoft.mediaserviceinterfaces.ContentService;
@@ -59,7 +60,7 @@ public class MediaServiceManager implements OnAccountChange {
     private String mSpeculativeVideoId;
     private Disposable mPlaylistGroupAction;
     private Disposable mPlaylistInfosAction;
-    private Disposable mHistoryAction;
+    private final HistoryPingQueue<HistoryPing> mHistoryPings = new HistoryPingQueue<>();
     private static final int MIN_GRID_GROUP_SIZE = 13;
     private static final int MIN_ROW_GROUP_SIZE = 5;
     private static final int MIN_SCALED_GRID_GROUP_SIZE = 35;
@@ -520,21 +521,64 @@ public class MediaServiceManager implements OnAccountChange {
     }
 
     public void updateHistory(Video video, long positionMs) {
-        if (video == null || RxHelper.isAnyActionRunning(mHistoryAction)) {
+        if (video == null) {
             return;
         }
 
-        RxHelper.disposeActions(mHistoryAction);
+        // RETUBE(privacy): watch-time pings only feed a signed-in account's history. Signed out they
+        // would tie everything watched to the persistent anonymous visitor id.
+        if (!mSignInService.isSigned()) {
+            return;
+        }
+
+        // RETUBE(history): queued behind a ping in flight, never dropped - see HistoryPingQueue.
+        HistoryPing ping = mHistoryPings.offer(video.videoId, new HistoryPing(video, positionMs), SystemClock.elapsedRealtime());
+        if (ping != null) {
+            sendHistoryPing(ping);
+        }
+    }
+
+    private void sendHistoryPing(HistoryPing ping) {
+        if (!mSignInService.isSigned()) {
+            mHistoryPings.clearPending();
+            mHistoryPings.next(SystemClock.elapsedRealtime());
+            return;
+        }
 
         Observable<Void> historyObservable;
 
-        if (video.mediaItem != null) {
-            historyObservable = mItemService.updateHistoryPositionObserve(video.mediaItem, positionMs / 1_000f);
+        if (ping.video.mediaItem != null) {
+            historyObservable = mItemService.updateHistoryPositionObserve(ping.video.mediaItem, ping.positionMs / 1_000f);
         } else { // video launched form ATV channels
-            historyObservable = mItemService.updateHistoryPositionObserve(video.videoId, positionMs / 1_000f);
+            historyObservable = mItemService.updateHistoryPositionObserve(ping.video.videoId, ping.positionMs / 1_000f);
         }
 
-        mHistoryAction = RxHelper.execute(historyObservable, error -> setHistoryBroken(true), () -> setHistoryBroken(false));
+        RxHelper.execute(historyObservable,
+                error -> {
+                    setHistoryBroken(true);
+                    sendNextHistoryPing();
+                },
+                () -> {
+                    setHistoryBroken(false);
+                    sendNextHistoryPing();
+                });
+    }
+
+    private void sendNextHistoryPing() {
+        HistoryPing next = mHistoryPings.next(SystemClock.elapsedRealtime());
+        if (next != null) {
+            sendHistoryPing(next);
+        }
+    }
+
+    private static final class HistoryPing {
+        final Video video;
+        final long positionMs;
+
+        HistoryPing(Video video, long positionMs) {
+            this.video = video;
+            this.positionMs = positionMs;
+        }
     }
 
     public void hideNotification(Video item) {
@@ -606,6 +650,7 @@ public class MediaServiceManager implements OnAccountChange {
 
     @Override
     public void onAccountChanged(Account account) {
+        mHistoryPings.clearPending(); // made on the previous account
         for (AccountChangeListener listener : mAccountListeners) {
             listener.onAccountChanged(account);
         }
