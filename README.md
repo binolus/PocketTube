@@ -1,17 +1,18 @@
 <div align="center">
 
-<img src=".github/assets/icon.png" width="112" height="112" alt="NewTube icon">
+<img src=".github/assets/icon.png" width="112" height="112" alt="PocketTube icon">
 
-# NewTube
+# PocketTube
 
 ### Built on SmartTube. Made for your phone.
 
 **SmartTube for phones**, unofficial: a YouTube client for Android phones and tablets, built on
-[SmartTube](https://github.com/yuliskov/SmartTube) by [@yuliskov](https://github.com/yuliskov).<br>
+[SmartTube](https://github.com/yuliskov/SmartTube) by [@yuliskov](https://github.com/yuliskov).
+PocketTube is a personal fork of [NewTube](https://github.com/aleixrodriala/newtube) by [@aleixrodriala](https://github.com/aleixrodriala).<br>
 Sign in with a code, keep it playing in the background, save videos for offline,
 and cast to SmartTube on your TV.
 
-[![Latest release](https://img.shields.io/github/v/release/aleixrodriala/newtube?style=flat-square&label=release&color=1E2A78)](https://github.com/aleixrodriala/newtube/releases/latest)
+[![Latest release](https://img.shields.io/github/v/release/binolus/PocketTube?style=flat-square&label=release&color=1E2A78)](https://github.com/binolus/PocketTube/releases/latest)
 [![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-1E2A78?style=flat-square)](#download)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1E2A78?style=flat-square)](LICENSE)
 [![Built on SmartTube](https://img.shields.io/badge/built_on-SmartTube-1E2A78?style=flat-square)](https://github.com/yuliskov/SmartTube)

@@ -48,7 +48,7 @@ abstract class CopyRenamedApks extends DefaultTask {
         builtArtifacts.elements.each { artifact ->
             def abi = artifact.filters.find { it.filterType.toString() == 'ABI' }?.identifier ?: 'universal'
             def version = artifact.versionName ?: 'unknown'
-            def outputFile = new File(outputDirectory, "NewTube_${version}_${nameTag.get()}${abi}.apk")
+            def outputFile = new File(outputDirectory, "PocketTube_${version}_${nameTag.get()}${abi}.apk")
             Files.copy(new File(artifact.outputFile).toPath(), outputFile.toPath(), StandardCopyOption.REPLACE_EXISTING)
         }
     }
@@ -59,7 +59,7 @@ abstract class CopyRenamedApks extends DefaultTask {
  *
  * AGP packages the profile as assets/dexopt/baseline.prof, which only androidx.profileinstaller
  * reads - on the app's first run it queues the profile for the next BACKGROUND dexopt (idle +
- * charging). NewTube is sideloaded (GitHub APK, in-app updater -> system installer), so an update
+ * charging). PocketTube is sideloaded (GitHub APK, in-app updater -> system installer), so an update
  * installs with filter "verify" and every cold start runs interpreted/JIT until that background
  * job: measured on the Pixel 9, cold share-link opens at median 926 ms right after install vs
  * 582 ms once compiled. Since Android 15, ART Service's install-time dexopt also reads an
@@ -99,7 +99,7 @@ abstract class EmbeddedArtProfileTask extends DefaultTask {
         def hrf = humanReadableProfile.files.find { it.isFile() }
         def dexes = dexFiles.files.findAll { it.isFile() && it.name ==~ /classes\d*\.dex/ }
         if (!profgenFile.canExecute() || hrf == null || dexes.isEmpty()) {
-            logger.warn("NewTube: no embedded ART profile (profgen=${profgenFile.canExecute()}, " +
+            logger.warn("PocketTube: no embedded ART profile (profgen=${profgenFile.canExecute()}, " +
                     "profile=${hrf != null}, dex=${dexes.size()}); install-time compilation stays off")
             return
         }
@@ -310,7 +310,7 @@ android {
             applicationId "io.github.aleixrodriala.arc"
             minSdk = 24 // media3 1.10.x floor is 23; 24 = project-wide minimum
             targetSdk = project.ext.targetSdkVersion
-            // NewTube versions independently of upstream SmartTube (defaultConfig carries the
+            // PocketTube versions independently of upstream SmartTube (defaultConfig carries the
             // fork-point 31.97/2387). versionCode starts at 10000 - above upstream's code so
             // existing test installs upgrade in place - and encodes the version:
             // 1.0.0 -> 10000, 1.0.1 -> 10001, 1.1.0 -> 10100, 2.0.0 -> 20000.
