@@ -252,7 +252,11 @@ public class MediaServiceManager implements OnAccountChange {
     public void loadChannelPlaylist(Video item, OnMediaGroup callback) {
         loadChannelRows(
                 item,
-                mediaGroupList -> callback.onMediaGroup(mediaGroupList.get(0))
+                mediaGroupList -> {
+                    if (mediaGroupList != null && !mediaGroupList.isEmpty()) {
+                        callback.onMediaGroup(mediaGroupList.get(0));
+                    }
+                }
         );
     }
 
@@ -624,6 +628,10 @@ public class MediaServiceManager implements OnAccountChange {
         Disposable playlistsInfoAction = mItemService.getPlaylistsInfoObserve(video.videoId)
                 .subscribe(
                         videoPlaylistInfos -> {
+                            if (videoPlaylistInfos == null || videoPlaylistInfos.isEmpty()) {
+                                return;
+                            }
+
                             PlaylistInfo watchLater = videoPlaylistInfos.get(0);
 
                             if (watchLater.isSelected() == isAdd) {

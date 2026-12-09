@@ -22,7 +22,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  * backup on another phone) counts as unset.
  */
 public final class DownloadFolders {
-    private static final String PREFS_NAME = "retube_download_folders";
+    private static final String PREFS_NAME = "pockettube_download_folders";
     private static final String KEY_VIDEO = "video_tree";
     private static final String KEY_AUDIO = "audio_tree";
     private static final int GRANT = Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION;

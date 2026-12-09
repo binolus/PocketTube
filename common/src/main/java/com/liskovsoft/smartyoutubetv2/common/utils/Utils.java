@@ -116,7 +116,8 @@ public class Utils {
             "com.liskovsoft.appupdatechecker2.preferences.xml",
             "com.liskovsoft.sharedutils.prefs.GlobalPreferences.xml",
             "_preferences.xml", // before _ should be the app package name
-            "pockettube_local_stats.xml" // POCKETTUBE(stats): Settings > Stats, so a restore brings them back
+            "pockettube_local_stats.xml", // POCKETTUBE(stats): Settings > Stats, so a restore brings them back
+            "pockettube_prefs.xml" // POCKETTUBE(settings): the PocketTube switches
     };
     public static final String[] BACKUP_DIRS = {
             "app_prefs",

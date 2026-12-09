@@ -28,6 +28,7 @@ import androidx.media3.common.C;
 import androidx.media3.ui.TimeBar;
 
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.ui.SeekBarSegment;
+import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.ui.common.Haptics;
 import com.pockettube.mobile.ui.common.Motion;
 
@@ -54,7 +55,8 @@ import java.util.concurrent.CopyOnWriteArraySet;
  * as tall as a fingertip around the track ({@link #isInTouchBand}; WatchRootLayout routes it).</p>
  *
  * <p>A drag moves the dot by as much as the finger moves, from wherever the finger lands - it never
- * jumps to the finger, and a tap seeks nothing (YouTube 21.18's bar, measured on the reference
+ * jumps to the finger mid-drag. A tap jumps there when Settings > App > PocketTube > Tap to seek
+ * is on (switched off, a tap seeks nothing, like YouTube 21.18's bar, measured on the reference
  * emulator). Near a screen edge the dot runs just fast enough to reach the video's start or end
  * before the finger runs out of glass ({@link #EDGE_REACH_DP}). Dragging ticks a haptic at every
  * chapter boundary and at the start and end; a drag that went away and comes back onto where
@@ -653,7 +655,12 @@ public class PlayerTimeBar extends View implements TimeBar {
                     return true;
                 }
                 if (mTouchPending) {
-                    endTouch(false); // a tap: seeks nothing, like YouTube's bar
+                    mTouchPending = false;
+                    if (PocketTubePrefs.isSeekTap(getContext())) {
+                        seekToTap(x);
+                    } else {
+                        endTouch(false); // a tap: seeks nothing, like YouTube's bar
+                    }
                     return true;
                 }
                 break;
@@ -667,6 +674,19 @@ public class PlayerTimeBar extends View implements TimeBar {
                 break;
         }
         return false;
+    }
+
+    /**
+     * POCKETTUBE(seek-tap): a tap on the bar jumps there (Settings > App > PocketTube). The drag
+     * stays untouched: under the slop it is a tap, over it the dot follows the finger.
+     */
+    private void seekToTap(float x) {
+        long position = positionAtTrackX(x);
+        float left = trackLeft();
+        float right = trackRight();
+        beginScrub(mPosition);
+        scrubTo(position, Math.abs(xFor(position, left, right) - xFor(mScrubOrigin, left, right)));
+        stopScrubbing(false);
     }
 
     /** Ends a touch or a drag without seeking (a tap, a taken touch, a hidden bar). */

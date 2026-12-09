@@ -18,6 +18,7 @@ import androidx.media3.common.Player;
 import androidx.media3.exoplayer.ExoPlayer;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.ui.common.FrameGate;
 import com.pockettube.mobile.ui.common.Motion;
 
@@ -31,6 +32,8 @@ import com.pockettube.mobile.ui.common.Motion;
  */
 public final class MobileMiniPlayerController {
     private static final long TICK_MS = 500;
+    /** How long the card's buttons stay after a touch, before the picture is left bare again. */
+    private static final long CONTROLS_MS = 3_000;
     private static final long ENTRY_DURATION_MS = 280;
     /** POCKETTUBE(motion): the longest the expanding player waits for this card to fold. */
     private static final long FOLD_WAIT_MS = 50;
@@ -77,6 +80,13 @@ public final class MobileMiniPlayerController {
         mPlayPause = activity.findViewById(R.id.mobile_mini_play_pause);
         mClose = activity.findViewById(R.id.mobile_mini_close);
         mProgress = activity.findViewById(R.id.mobile_mini_progress);
+        mFadeOutControls = () -> {
+            for (View view : new View[] {mPlayPause, mClose, mProgress}) {
+                view.animate().cancel();
+                view.animate().alpha(0f).setDuration(Motion.FADE_OUT_MS).setInterpolator(Motion.STANDARD).start();
+            }
+            setControlsClickable(false);
+        };
 
         View.OnClickListener expand = v -> {
             if (mClosing || !MiniPlayerBridge.isActive()) {
@@ -94,6 +104,7 @@ public final class MobileMiniPlayerController {
                 player.setPlayWhenReady(!player.getPlayWhenReady());
                 updatePlayPause(player);
             }
+            showControls();
         });
 
         mClose.setOnClickListener(v -> close());
@@ -105,10 +116,11 @@ public final class MobileMiniPlayerController {
             }
 
             @Override
-            public void onSwipedAway(float toTranslationX, long durationMs) {
-                close(toTranslationX, durationMs);
+            public void onSwipedAway(float toTranslationX, float toTranslationY, long durationMs) {
+                close(toTranslationX, toTranslationY, durationMs);
             }
         }, mFrame, mBar);
+        mSwipe.setOnTouchDown(this::showControls);
         MiniCardCorner.attach(mBar, topBars);
     }
 
@@ -121,11 +133,11 @@ public final class MobileMiniPlayerController {
     private float mVolumeBeforeClose = 1f;
 
     private void close() {
-        close(null, 0);
+        close(null, null, 0);
     }
 
-    /** {@code flyToX}: swiped away - the card keeps going off that side instead of shrinking. */
-    private void close(@androidx.annotation.Nullable Float flyToX, long flyMs) {
+    /** {@code flyToX}/{@code flyToY}: swiped away - the card keeps going off that side instead of shrinking. */
+    private void close(@androidx.annotation.Nullable Float flyToX, @androidx.annotation.Nullable Float flyToY, long flyMs) {
         if (mClosing) {
             return;
         }
@@ -140,8 +152,9 @@ public final class MobileMiniPlayerController {
         mSwipe.stop();
         mBar.animate().cancel();
         android.view.ViewPropertyAnimator exit;
-        if (flyToX != null) {
-            exit = mBar.animate().translationX(flyToX).alpha(0f).setDuration(flyMs)
+        if (flyToX != null || flyToY != null) {
+            exit = mBar.animate().translationX(flyToX != null ? flyToX : 0f)
+                    .translationY(flyToY != null ? flyToY : 0f).alpha(0f).setDuration(flyMs)
                     .setInterpolator(new android.view.animation.LinearInterpolator());
         } else {
             resetTransform();
@@ -234,7 +247,7 @@ public final class MobileMiniPlayerController {
 
         if (mButtonsFadePending && !animateFromPlayer) {
             mButtonsFadePending = false;
-            fadeInControls();
+            showControls();
         }
 
         mBar.post(() -> {
@@ -341,6 +354,7 @@ public final class MobileMiniPlayerController {
         mBar.animate().cancel();
         mEntryAnimating = false;
         mButtonsFadePending = false;
+        Utils.removeCallbacks(mFadeOutControls);
         resetTransform();
         mBar.setAlpha(1f);
         mBar.setVisibility(View.GONE);
@@ -353,6 +367,28 @@ public final class MobileMiniPlayerController {
             view.animate().alpha(1f).setDuration(Motion.FADE_IN_MS).setInterpolator(Motion.STANDARD).start();
         }
     }
+
+    /**
+     * POCKETTUBE(mini-controls): the buttons fade in with the card (or on a touch) and leave after
+     * {@link #CONTROLS_MS}; a hidden button stops being clickable, so the touch expands the card
+     * instead of pressing an invisible X.
+     */
+    private void showControls() {
+        mButtonsFadePending = false;
+        fadeInControls();
+        setControlsClickable(true);
+        Utils.removeCallbacks(mFadeOutControls);
+        if (PocketTubePrefs.isMiniHideControls(mActivity)) {
+            Utils.postDelayed(mFadeOutControls, CONTROLS_MS);
+        }
+    }
+
+    private void setControlsClickable(boolean clickable) {
+        mPlayPause.setClickable(clickable);
+        mClose.setClickable(clickable);
+    }
+
+    private final Runnable mFadeOutControls;
 
     private void attachTexture() {
         if (mTexture == null) {

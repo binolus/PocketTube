@@ -297,4 +297,14 @@
     <!-- About -->
     <string name="mobile_settings_version">Versión</string>
     <string name="mobile_settings_update_notify_summary">Te avisa cuando sale una versión nueva</string>
+    <string name="mobile_settings_pockettube">PocketTube</string>
+    <string name="mobile_settings_pockettube_summary">Los interruptores propios de este fork</string>
+    <string name="mobile_settings_pockettube_mini">Mini reproductor</string>
+    <string name="mobile_settings_mini_swipe">Deslizar para cerrar</string>
+    <string name="mobile_settings_mini_swipe_summary">Desliza la tarjeta mini hacia fuera de su esquina, o hacia abajo. Desactivado: arrastrar solo la mueve entre esquinas</string>
+    <string name="mobile_settings_mini_hide_controls">Ocultar los controles</string>
+    <string name="mobile_settings_mini_hide_controls_summary">Los controles de pausa, cierre y progreso desaparecen a los pocos segundos; toca la tarjeta para recuperarlos</string>
+    <string name="mobile_settings_pockettube_seek">Barra de progreso</string>
+    <string name="mobile_settings_seek_tap">Tocar para saltar</string>
+    <string name="mobile_settings_seek_tap_summary">Un toque en la barra salta ahí. Desactivado: solo arrastrar salta, como en YouTube</string>
 </resources>

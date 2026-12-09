@@ -23,6 +23,7 @@ import com.liskovsoft.smartyoutubetv2.common.utils.ClickbaitRemover;
 import com.liskovsoft.smartyoutubetv2.tv.R;
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.pockettube.mobile.CardMenuMigration;
+import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.downloads.DownloadFolders;
 import com.pockettube.mobile.downloads.DownloadPrefs;
 import com.pockettube.mobile.ui.common.MobileSnackbar;
@@ -88,6 +89,29 @@ final class AppPages {
         downloads(context, rows);
 
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_general), rows);
+    }
+
+    /** The PocketTube page: switches for the behaviours this fork changed over the original app. */
+    static SettingsPages.Page pocketTube(Context context) {
+        List<SettingsRow> rows = new ArrayList<>();
+
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_pockettube_mini)));
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_mini_swipe),
+                context.getString(R.string.mobile_settings_mini_swipe_summary),
+                () -> PocketTubePrefs.isMiniSwipeClose(context),
+                on -> PocketTubePrefs.setMiniSwipeClose(context, on)));
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_mini_hide_controls),
+                context.getString(R.string.mobile_settings_mini_hide_controls_summary),
+                () -> PocketTubePrefs.isMiniHideControls(context),
+                on -> PocketTubePrefs.setMiniHideControls(context, on)));
+
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_pockettube_seek)));
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_seek_tap),
+                context.getString(R.string.mobile_settings_seek_tap_summary),
+                () -> PocketTubePrefs.isSeekTap(context),
+                on -> PocketTubePrefs.setSeekTap(context, on)));
+
+        return new SettingsPages.Page(context.getString(R.string.mobile_settings_pockettube), rows);
     }
 
     /**

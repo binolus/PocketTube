@@ -31,6 +31,8 @@ import com.liskovsoft.smartyoutubetv2.common.misc.NetPath;
 import com.liskovsoft.smartyoutubetv2.common.prefs.PlayerData;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 
+import java.util.concurrent.TimeUnit;
+
 import io.reactivex.rxjava3.disposables.Disposable;
 
 public class VideoLoaderController extends BasePlayerController {
@@ -38,6 +40,14 @@ public class VideoLoaderController extends BasePlayerController {
     private static final int MIN_SHUFFLE_SIZE = 30;
     /** Media3 has already unwound the failed source; only a short main-loop turn is needed. */
     private static final int URL_REMINT_RELOAD_DELAY_MS = 100;
+    /**
+     * POCKETTUBE(deadline): a /player answer can stall for good on a connection that died while
+     * the app sat idle (a NAT-dropped socket the HTTP/2 keepalive does not always notice), and the
+     * spinner then waits forever. This bound hands that to the ordinary error path (notice, retry).
+     * Normal answers take 1-2 s and the slowest measured stall was 7 s; a fresh install's first
+     * fetch pays up to ~20 s of session setup, so the bound is generous on purpose.
+     */
+    private static final long FORMAT_INFO_TIMEOUT_MS = 30_000;
     private final Playlist mPlaylist;
     private Video mPendingVideo;
     private SuggestionsController mSuggestionsController;
@@ -487,6 +497,7 @@ public class VideoLoaderController extends BasePlayerController {
         MediaServiceManager.noteChannel(video);
         MediaItemService mediaItemManager = getMediaItemService();
         mFormatInfoAction = mediaItemManager.getFormatInfoObserve(video.videoId)
+                .timeout(FORMAT_INFO_TIMEOUT_MS, TimeUnit.MILLISECONDS)
                 .subscribe(this::processFormatInfo,
                            error -> {
                                mPreMediaRetry.clear(); // ordinary transport-error recovery owns this failure

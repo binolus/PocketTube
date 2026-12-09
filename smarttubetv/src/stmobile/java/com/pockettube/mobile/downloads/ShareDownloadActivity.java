@@ -24,6 +24,8 @@ import io.reactivex.rxjava3.disposables.Disposable;
  */
 public final class ShareDownloadActivity extends AppCompatActivity {
     @Nullable private Disposable mFetch;
+    /** A row or an error already ended this share: the dismiss listener must not end it again. */
+    private boolean mFinishing;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -70,12 +72,17 @@ public final class ShareDownloadActivity extends AppCompatActivity {
                     toastAndFinish(size.isEmpty() ? getString(R.string.mobile_download_started)
                             : getString(R.string.mobile_download_started_size, size));
                 })
-                .setOnDismissListener(dialog -> finish())
+                .setOnDismissListener(dialog -> {
+                    if (!mFinishing) {
+                        finish();
+                    }
+                })
                 .show();
     }
 
     private void toastAndFinish(String message) {
         Toast.makeText(getApplicationContext(), message, Toast.LENGTH_SHORT).show();
+        mFinishing = true;
         finish();
     }
 

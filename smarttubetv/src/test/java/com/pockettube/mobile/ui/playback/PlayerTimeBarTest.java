@@ -33,7 +33,8 @@ import java.util.Locale;
 
 /**
  * POCKETTUBE(seek bar): the seek bar's touch rules, YouTube's - a drag moves the dot as far as the
- * finger moves, from wherever it lands (no jump, a tap seeks nothing), after a 6 dp slop; near a
+ * finger moves, from wherever it lands (no jump; a tap jumps there with the PocketTube switch on),
+ * after a 6 dp slop; near a
  * screen edge the dot runs just fast enough to reach that end 16 dp short of the edge; a drag that
  * went away and comes back onto where playback was arms "Release to cancel" without sticking there;
  * the hidden bar leaves touches to the video. Density 1 here, so dp = px: a 1000 px track over a
@@ -90,11 +91,11 @@ public class PlayerTimeBarTest {
     }
 
     @Test
-    public void aTapSeeksNothing() {
+    public void aTapSeeksThere() {
         assertTrue(touch(MotionEvent.ACTION_DOWN, 800));
         touch(MotionEvent.ACTION_MOVE, 805);
         assertTrue(touch(MotionEvent.ACTION_UP, 805));
-        assertTrue(mEvents.isEmpty());
+        assertEquals(Arrays.asList("start 50000", "move 80500", "stop 80500"), mEvents);
     }
 
     @Test
@@ -466,7 +467,8 @@ public class PlayerTimeBarTest {
         touch(MotionEvent.ACTION_DOWN, 300);
         assertFalse(mBar.startSwipeScrub(300));
         touch(MotionEvent.ACTION_UP, 300);
-        assertTrue(mEvents.isEmpty());
+        // The bar's own touch still ends as a tap on the bar: it seeks there.
+        assertEquals("stop 30000", last());
     }
 
     private boolean touch(int action, float x) {

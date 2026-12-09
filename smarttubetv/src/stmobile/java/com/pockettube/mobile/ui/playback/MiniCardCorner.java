@@ -30,7 +30,7 @@ public final class MiniCardCorner {
     public static final int BOTTOM_RIGHT = 3;
 
     private static final int UNSET = -1;
-    private static final String PREFS_NAME = "newtube_mini_card";
+    private static final String PREFS_NAME = "pockettube_mini_card";
     private static final String KEY_CORNER = "corner";
     private static final int MARGIN_DP = 12;
 

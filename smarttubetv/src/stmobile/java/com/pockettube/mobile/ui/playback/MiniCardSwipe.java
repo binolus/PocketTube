@@ -11,11 +11,12 @@ import androidx.annotation.Nullable;
 import androidx.dynamicanimation.animation.DynamicAnimation;
 import androidx.dynamicanimation.animation.SpringAnimation;
 
+import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.ui.common.Haptics;
 import com.pockettube.mobile.ui.common.MagneticDrag;
 
 /**
- * POCKETTUBE(motion): swipe the docked mini card sideways to close it, like YouTube's. The card
+ * POCKETTUBE(motion): swipe the docked mini card sideways or down to close it, like YouTube's. The card
  * fades with the distance; let go past the point where it lets go (or flick it) and it flies off
  * that side, keeping the finger's speed, and the host closes the session; otherwise it springs
  * back. Taps are untouched: the swipe only claims a touch once it is clearly sideways, and then
@@ -26,10 +27,10 @@ import com.pockettube.mobile.ui.common.MagneticDrag;
  * commit point - where it catches up with the finger; back under 56 dp it sticks again, with the
  * same click. The spring back has SystemUI's small bounce.</p>
  *
- * <p>POCKETTUBE(mini-corner): any other drag - up, down, or sideways away from the screen edge the
- * card is docked on - moves the card instead. It follows the finger and, let go, springs to the
- * corner it was heading for (MiniCardCorner), which every screen then shows it in. Sideways
- * toward that edge still swipes it away.</p>
+ * <p>POCKETTUBE(mini-corner): an upward, inward or diagonal drag moves the card instead. It
+ * follows the finger and, let go, springs to the corner it was heading for (MiniCardCorner),
+ * which every screen then shows it in. Only a sideways drag away from the docked edge swipes it
+ * away (a swipe back over the screen felt wrong), and so does a downward one.</p>
  *
  * <p>Shared by Home's card (MobileBrowseActivity) and the Search/Channel one
  * (MobileMiniPlayerController); each host does its own closing in {@link Callback}.</p>
@@ -39,8 +40,11 @@ public final class MiniCardSwipe implements View.OnTouchListener {
         /** False while the card must not move (closing, entering, no session). */
         boolean canSwipe();
 
-        /** Committed: fly the card to {@code toTranslationX} over {@code durationMs}, then close. */
-        void onSwipedAway(float toTranslationX, long durationMs);
+        /**
+         * Committed: fly the card to ({@code toTranslationX}, {@code toTranslationY}) over
+         * {@code durationMs}, then close.
+         */
+        void onSwipedAway(float toTranslationX, float toTranslationY, long durationMs);
     }
 
     private static final float FLING_VELOCITY_DP = 450f;
@@ -64,6 +68,8 @@ public final class MiniCardSwipe implements View.OnTouchListener {
     private float mDownRawX;
     private float mDownRawY;
     private boolean mDragging;
+    /** POCKETTUBE(mini-corner): the touch is dragging the card down to close it. */
+    private boolean mDraggingDown;
     /** POCKETTUBE(mini-corner): the touch is moving the card to another corner. */
     private boolean mMoving;
     private float mMoveStartX;
@@ -79,6 +85,9 @@ public final class MiniCardSwipe implements View.OnTouchListener {
     private boolean mIgnoring;
     @Nullable
     private VelocityTracker mVelocity;
+    /** POCKETTUBE(mini-controls): the card is touched again - the host shows its buttons. */
+    @Nullable
+    private Runnable mOnTouchDown;
 
     /** Returns the swipe, so the host can {@link #stop} it before moving the card itself. */
     public static MiniCardSwipe attach(View card, Callback callback, View... touchTargets) {
@@ -91,6 +100,11 @@ public final class MiniCardSwipe implements View.OnTouchListener {
         return swipe;
     }
 
+    /** POCKETTUBE(mini-controls): run on every touch that lands on the card. */
+    public void setOnTouchDown(@Nullable Runnable onTouchDown) {
+        mOnTouchDown = onTouchDown;
+    }
+
     /**
      * POCKETTUBE(haptics): the host is about to move the card itself (close, fold, show, enter): stop
      * the swipe's springs, which a card.animate().cancel() does not reach, and ignore the rest of a
@@ -98,8 +112,13 @@ public final class MiniCardSwipe implements View.OnTouchListener {
      * under the host's own fade.
      */
     public void stop() {
-        if (mDragging || mMoving) {
+        if (mDragging || mMoving || mDraggingDown) {
+            if (mDraggingDown) {
+                mCard.setTranslationY(0f);
+                mCard.setAlpha(1f);
+            }
             mDragging = false;
+            mDraggingDown = false;
             mMoving = false;
             mIgnoring = true;
             recycleVelocity();
@@ -131,11 +150,15 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                 mDownRawX = event.getRawX();
                 mDownRawY = event.getRawY();
                 mDragging = false;
+                mDraggingDown = false;
                 mMoving = false;
                 mIgnoring = false;
                 recycleVelocity();
                 mVelocity = VelocityTracker.obtain();
                 trackVelocity(event);
+                if (mOnTouchDown != null) {
+                    mOnTouchDown.run();
+                }
                 return false; // the view still sees the press (ripple, click)
             case MotionEvent.ACTION_MOVE: {
                 if (mIgnoring) {
@@ -149,15 +172,26 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                     mCard.setTranslationY(mMoveStartY + dy);
                     return true;
                 }
+                if (mDraggingDown) {
+                    mCard.setTranslationY(dy);
+                    mCard.setAlpha(alphaForDown(dy));
+                    return true;
+                }
                 if (!mDragging) {
                     if (Math.max(Math.abs(dx), Math.abs(dy)) <= mTouchSlop || !mCallback.canSwipe()) {
                         return false;
                     }
                     MiniCardCorner corner = MiniCardCorner.of(mCard);
                     boolean sideways = Math.abs(dx) > Math.abs(dy) * 1.5f;
+                    // Only away from the docked edge closes: a swipe back over the screen is a
+                    // drag (to the other corner), not a dismissal.
                     boolean outward = corner == null || (corner.isLeft() ? dx < 0 : dx > 0);
-                    if (sideways && outward) {
+                    boolean downward = dy > 0 && Math.abs(dy) > Math.abs(dx) * 1.5f;
+                    boolean canClose = PocketTubePrefs.isMiniSwipeClose(mCard.getContext());
+                    if (sideways && outward && canClose) {
                         mDragging = true;
+                    } else if (downward && canClose) {
+                        mDraggingDown = true;
                     } else if (corner != null) {
                         mMoving = true;
                     } else {
@@ -182,6 +216,11 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                         mCard.setAlpha(1f);
                         return true;
                     }
+                    if (mDraggingDown) {
+                        cancelMove();
+                        mMoveTarget = NO_CORNER;
+                        return true;
+                    }
                     mMagnet.start();
                 }
                 mMagnet.move(dx);
@@ -204,6 +243,18 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                     recycleVelocity();
                     mMoving = false;
                     settleInCorner(velocityX, velocityY);
+                    return true;
+                }
+                if (mDraggingDown) {
+                    trackVelocity(event);
+                    float velocityY = 0f;
+                    if (mVelocity != null) {
+                        mVelocity.computeCurrentVelocity(1000);
+                        velocityY = mVelocity.getYVelocity();
+                    }
+                    recycleVelocity();
+                    mDraggingDown = false;
+                    releaseDown(event.getRawY() - mDownRawY, velocityY);
                     return true;
                 }
                 if (!mDragging) {
@@ -238,6 +289,11 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                     mIgnoring = true;
                     recycleVelocity();
                     settleInCorner(0f, 0f);
+                } else if (mDraggingDown) {
+                    mDraggingDown = false;
+                    mIgnoring = true;
+                    recycleVelocity();
+                    springBackDown();
                 }
                 return mIgnoring;
             case MotionEvent.ACTION_CANCEL:
@@ -252,6 +308,11 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                 if (mMoving) {
                     mMoving = false;
                     settleInCorner(0f, 0f);
+                    return true;
+                }
+                if (mDraggingDown) {
+                    mDraggingDown = false;
+                    springBackDown();
                     return true;
                 }
                 return false;
@@ -282,7 +343,7 @@ public final class MiniCardSwipe implements View.OnTouchListener {
         float speed = Math.max(Math.abs(velocityX), mFlingVelocity * 2f);
         long durationMs = Math.round(1000f * remaining / speed);
         durationMs = Math.max(FLY_MIN_MS, Math.min(FLY_MAX_MS, durationMs));
-        mCallback.onSwipedAway(target, durationMs);
+        mCallback.onSwipedAway(target, 0f, durationMs);
     }
 
     private void springBack(float velocityX) {
@@ -295,6 +356,35 @@ public final class MiniCardSwipe implements View.OnTouchListener {
         mSnapBack.cancel();
         mSnapBack.setStartVelocity(velocityX);
         mSnapBack.animateToFinalPosition(0f);
+    }
+
+    /**
+     * POCKETTUBE(mini-controls): a downward drag that went far enough (or was flung down) closes,
+     * like YouTube; anything else springs back to the dock.
+     */
+    private void releaseDown(float dy, float velocityY) {
+        boolean flung = velocityY > mFlingVelocity && dy > 0;
+        float threshold = Math.max(1, mCard.getHeight()) * 0.4f;
+        if (dy <= 0 || (!flung && dy < threshold) || !mCallback.canSwipe()) {
+            springBackDown();
+            return;
+        }
+        float screenHeight = mCard.getResources().getDisplayMetrics().heightPixels;
+        float speed = Math.max(Math.abs(velocityY), mFlingVelocity * 2f);
+        long durationMs = Math.round(1000f * (screenHeight - dy) / speed);
+        durationMs = Math.max(FLY_MIN_MS, Math.min(FLY_MAX_MS, durationMs));
+        mCallback.onSwipedAway(0f, screenHeight, durationMs);
+    }
+
+    /** A downward drag that did not go: back to the dock, opaque. */
+    private void springBackDown() {
+        mCard.animate().cancel();
+        mCard.animate().translationY(0f).alpha(1f).setDuration(180).start();
+    }
+
+    private float alphaForDown(float dy) {
+        float fraction = Math.min(1f, Math.max(0f, dy) / (Math.max(1, mCard.getHeight()) * 1.2f));
+        return 1f - 0.85f * fraction;
     }
 
     /**

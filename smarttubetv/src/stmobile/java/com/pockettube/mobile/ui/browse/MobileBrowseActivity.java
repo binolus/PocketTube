@@ -59,6 +59,7 @@ import com.pockettube.mobile.downloads.DownloadItem;
 import com.pockettube.mobile.downloads.DownloadMenu;
 import com.pockettube.mobile.downloads.DownloadRegistry;
 import com.pockettube.mobile.downloads.DownloadsBridge;
+import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.SessionWarmup;
 import com.pockettube.mobile.casting.CastPickerLauncher;
 import com.pockettube.mobile.casting.CastSessionManager;
@@ -205,6 +206,8 @@ public class MobileBrowseActivity extends MobileActivity
     };
     private Player mMiniScreenOnPlayer;
     private static final long MINI_TICK_MS = 500;
+    /** How long the card's buttons stay after a touch, before the picture is left bare again. */
+    private static final long MINI_CONTROLS_MS = 3_000;
     /** POCKETTUBE(motion): the longest the expanding player waits for this card to fold. */
     private static final long MINI_FOLD_WAIT_MS = 50;
     /** POCKETTUBE(motion): the card was pre-drawn for a minimize; its buttons fade in once it is ours. */
@@ -405,6 +408,7 @@ public class MobileBrowseActivity extends MobileActivity
                 player.setPlayWhenReady(!player.getPlayWhenReady());
                 updateMiniPlayPauseIcon(player);
             }
+            showMiniButtons();
         });
 
         findViewById(R.id.mobile_mini_close).setOnClickListener(v -> closeMiniPlayer());
@@ -417,10 +421,11 @@ public class MobileBrowseActivity extends MobileActivity
                     }
 
                     @Override
-                    public void onSwipedAway(float toTranslationX, long durationMs) {
-                        closeMiniPlayer(toTranslationX, durationMs);
+                    public void onSwipedAway(float toTranslationX, float toTranslationY, long durationMs) {
+                        closeMiniPlayer(toTranslationX, toTranslationY, durationMs);
                     }
                 }, mMiniPlayerFrame, mMiniPlayerBar);
+        mMiniSwipe.setOnTouchDown(this::showMiniButtons);
     }
 
     /**
@@ -435,11 +440,11 @@ public class MobileBrowseActivity extends MobileActivity
     private com.pockettube.mobile.ui.playback.MiniCardSwipe mMiniSwipe;
 
     private void closeMiniPlayer() {
-        closeMiniPlayer(null, 0);
+        closeMiniPlayer(null, null, 0);
     }
 
-    /** {@code flyToX}: swiped away - the card keeps going off that side instead of shrinking. */
-    private void closeMiniPlayer(@androidx.annotation.Nullable Float flyToX, long flyMs) {
+    /** {@code flyToX}/{@code flyToY}: swiped away - the card keeps going off that side instead of shrinking. */
+    private void closeMiniPlayer(@androidx.annotation.Nullable Float flyToX, @androidx.annotation.Nullable Float flyToY, long flyMs) {
         if (mMiniClosing) {
             return;
         }
@@ -453,8 +458,9 @@ public class MobileBrowseActivity extends MobileActivity
         detachMiniTexture();
         stopMiniSwipe();
         mMiniPlayerBar.animate().cancel();
-        android.view.ViewPropertyAnimator exit = flyToX != null
-                ? mMiniPlayerBar.animate().translationX(flyToX).alpha(0f).setDuration(flyMs)
+        android.view.ViewPropertyAnimator exit = flyToX != null || flyToY != null
+                ? mMiniPlayerBar.animate().translationX(flyToX != null ? flyToX : 0f)
+                        .translationY(flyToY != null ? flyToY : 0f).alpha(0f).setDuration(flyMs)
                         .setInterpolator(new android.view.animation.LinearInterpolator())
                 : mMiniPlayerBar.animate().alpha(0f).scaleX(0.9f).scaleY(0.9f)
                         .setDuration(Motion.EXIT_MS).setInterpolator(Motion.EMPHASIZED_ACCELERATE);
@@ -549,6 +555,7 @@ public class MobileBrowseActivity extends MobileActivity
         // POCKETTUBE(motion): the landing video is a bare picture; the card's buttons fade in once
         // this screen is in front (onResume) rather than appearing with the card in one frame.
         setMiniButtonsAlpha(0f);
+        setMiniButtonsClickable(false);
         mMiniButtonsFadePending = true;
 
         // A pair of frame callbacks only proves that time passed; it does not prove this paused
@@ -709,7 +716,9 @@ public class MobileBrowseActivity extends MobileActivity
         mMiniPlayerBar.setTranslationX(0f);
         mMiniPlayerBar.setTranslationY(0f);
         mMiniButtonsFadePending = false;
+        Utils.removeCallbacks(mFadeOutMiniButtons);
         setMiniButtonsAlpha(1f);
+        setMiniButtonsClickable(true);
     }
 
     private void setMiniButtonsAlpha(float alpha) {
@@ -731,6 +740,44 @@ public class MobileBrowseActivity extends MobileActivity
             }
         }
     }
+
+    /**
+     * POCKETTUBE(mini-controls): the card's buttons are not furniture. They fade in with the card
+     * (or on a touch) and leave again after {@link #MINI_CONTROLS_MS}, so the docked picture is
+     * just the picture. A hidden button is not clickable either - the touch goes to the card and
+     * expands it, instead of hitting an invisible X.
+     */
+    private void showMiniButtons() {
+        mMiniButtonsFadePending = false;
+        fadeInMiniButtons();
+        setMiniButtonsClickable(true);
+        Utils.removeCallbacks(mFadeOutMiniButtons);
+        if (PocketTubePrefs.isMiniHideControls(this)) {
+            Utils.postDelayed(mFadeOutMiniButtons, MINI_CONTROLS_MS);
+        }
+    }
+
+    private void setMiniButtonsClickable(boolean clickable) {
+        View close = findViewById(R.id.mobile_mini_close);
+        if (mMiniPlayPause != null) {
+            mMiniPlayPause.setClickable(clickable);
+        }
+        if (close != null) {
+            close.setClickable(clickable);
+        }
+    }
+
+    private final Runnable mFadeOutMiniButtons = () -> {
+        View close = findViewById(R.id.mobile_mini_close);
+        for (View view : new View[] {mMiniPlayPause, close, mMiniProgress}) {
+            if (view != null) {
+                view.animate().cancel();
+                view.animate().alpha(0f).setDuration(Motion.FADE_OUT_MS)
+                        .setInterpolator(Motion.STANDARD).start();
+            }
+        }
+        setMiniButtonsClickable(false);
+    };
 
     private void onMiniPlayerTick() {
         if (mMiniPlayerBar.getVisibility() != View.VISIBLE) {
@@ -1891,7 +1938,7 @@ public class MobileBrowseActivity extends MobileActivity
         if (mMiniButtonsFadePending) {
             mMiniButtonsFadePending = false;
             if (mMiniPlayerBar.getVisibility() == View.VISIBLE) {
-                fadeInMiniButtons();
+                showMiniButtons();
             } else {
                 setMiniButtonsAlpha(1f);
             }
