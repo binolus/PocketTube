@@ -57,7 +57,7 @@ public class LanguageSettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * NEWTUBE(settings): the language list on its own, for the phone Settings' Language row (which
+     * POCKETTUBE(settings): the language list on its own, for the phone Settings' Language row (which
      * shows the current pick itself, so the title is the plain "Language"). A pick takes effect
      * after a restart, which the phone row offers.
      */
@@ -87,7 +87,7 @@ public class LanguageSettingsPresenter extends BasePresenter<Void> {
                 getContext().getString(R.string.dialog_select_language) + languageTitle, options);
     }
 
-    /** NEWTUBE(settings): the country list on its own (see {@link #createLanguageCategory}). */
+    /** POCKETTUBE(settings): the country list on its own (see {@link #createLanguageCategory}). */
     public OptionCategory createCountryCategory() {
         Map<String, String> countries = getSupportedCountries();
         String country = mLangUpdater.getPreferredCountry();

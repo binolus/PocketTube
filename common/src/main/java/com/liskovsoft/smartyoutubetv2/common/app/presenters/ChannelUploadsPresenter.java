@@ -183,7 +183,7 @@ public class ChannelUploadsPresenter extends BasePresenter<ChannelUploadsView> i
             return getContentService().getGroupObserve(item.getReloadPageKey());
         }
 
-        // NEWTUBE(page-load-errors): no playlist row is "nothing here", not a crash -
+        // POCKETTUBE(page-load-errors): no playlist row is "nothing here", not a crash -
         // Observable.just(null) threw an NPE into onError.
         return getMediaItemService().getMetadataObserve(item.videoId, item.playlistId, 0, item.playlistParams)
                 .flatMap(mediaItemMetadata -> {
@@ -276,7 +276,7 @@ public class ChannelUploadsPresenter extends BasePresenter<ChannelUploadsView> i
     }
 
     /**
-     * NEWTUBE(page-load-errors): the first-page load. A failure used to be a log line and a hidden
+     * POCKETTUBE(page-load-errors): the first-page load. A failure used to be a log line and a hidden
      * spinner over a blank grid; it now ends in {@link ChannelUploadsView#showLoadFailure}. Note
      * that delivering the group ends this subscription early ({@link #update(VideoGroup)} disposes
      * it), so onComplete only runs for a load that delivered nothing.
@@ -372,7 +372,7 @@ public class ChannelUploadsPresenter extends BasePresenter<ChannelUploadsView> i
         // Hide loading as long as first group received
         getView().showProgressBar(false);
 
-        // NEWTUBE(page-load-errors): an answer with no items. The spinner used to stay up over a
+        // POCKETTUBE(page-load-errors): an answer with no items. The spinner used to stay up over a
         // blank grid forever here (disposeActions() above cancels the load before its onComplete),
         // so say "nothing here" instead. YouTube answered, so this is never an error.
         if (group.isEmpty()) {
@@ -432,7 +432,7 @@ public class ChannelUploadsPresenter extends BasePresenter<ChannelUploadsView> i
     }
 
     /**
-     * NEWTUBE(page-load-errors): runs this list's first load again for the same destination - the
+     * POCKETTUBE(page-load-errors): runs this list's first load again for the same destination - the
      * failure state's Try again and pull-to-refresh. The previous load and any in-flight next page
      * are dropped first, and the base group restarts from the fresh first page (with its own
      * continuation key), so nothing is appended twice.

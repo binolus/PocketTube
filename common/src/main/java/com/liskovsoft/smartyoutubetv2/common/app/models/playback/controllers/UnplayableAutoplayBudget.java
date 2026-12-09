@@ -1,7 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
 /**
- * NEWTUBE(autoplay-budget): how many unplayable videos in a row autoplay skips past.
+ * POCKETTUBE(autoplay-budget): how many unplayable videos in a row autoplay skips past.
  *
  * <p>Upstream moves to the next video 5 s after any unplayable answer - right for a lone 18+ or
  * removed video. When the related videos are unplayable too (made-for-kids videos signed out,

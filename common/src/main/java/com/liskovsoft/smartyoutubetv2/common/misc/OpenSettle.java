@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 
 /**
- * NEWTUBE(token-warmup): is a video open in flight - tapped or opened, its first frame not shown
+ * POCKETTUBE(token-warmup): is a video open in flight - tapped or opened, its first frame not shown
  * yet and no fatal error - and deferred work that waits for it to settle.
  *
  * <p>NetPath's open milestones drive it ({@link NetPath#logTap} and {@link NetPath#logOpen} start an

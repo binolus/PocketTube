@@ -10,7 +10,7 @@ import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /**
- * NEWTUBE(diagnostics): scrubs one logcat line before it leaves the device in a
+ * POCKETTUBE(diagnostics): scrubs one logcat line before it leaves the device in a
  * {@link DiagnosticLog} export. Pure Java so the rules are unit-tested on the JVM.
  *
  * <p>What goes: OAuth access/refresh tokens and Bearer headers, cookies, e-mail addresses, PO

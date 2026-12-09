@@ -1,4 +1,4 @@
-# NewTube 1.10.4 release artwork
+# PocketTube 1.10.4 release artwork
 
 Final asset: `images/release_1.10.4.png` (1080×1350, portrait 4:5).
 
@@ -10,7 +10,7 @@ spotlight on a phone whose "Aa" lines grow from small to large above a text-size
 slider, with a gold circular update arrow beside it. It uses the same navy stage
 and cream, gold and red lettering palette as the 1.8.0 to 1.10.3 posters.
 
-Text, exactly and only: "NewTube 1.10.4", "EDICIÓN LINA MORGAN",
+Text, exactly and only: "PocketTube 1.10.4", "EDICIÓN LINA MORGAN",
 "Agradecidos y actualizados…", "…y con la letra a tu tamaño.", footer
 "PARODIA · HOMENAJE NO OFICIAL". No numbers, no claims, no logos, no watermark.
 

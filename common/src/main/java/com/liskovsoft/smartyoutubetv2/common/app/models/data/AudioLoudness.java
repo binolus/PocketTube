@@ -10,7 +10,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * NEWTUBE(loudness): the loudness YouTube measured for one /player answer, and the rule YouTube's own
+ * POCKETTUBE(loudness): the loudness YouTube measured for one /player answer, and the rule YouTube's own
  * players apply to it (issue #15).
  *
  * <p>Every value is in dB relative to the answer's loudness target (-14 LKFS on the regular clients):

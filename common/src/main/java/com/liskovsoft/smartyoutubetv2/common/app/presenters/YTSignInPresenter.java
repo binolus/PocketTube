@@ -21,7 +21,7 @@ public class YTSignInPresenter extends SignInPresenter {
     //private static final String SIGN_IN_URL = "https://youtube.com/activate"; // age restricted, supports search history
     @SuppressLint("StaticFieldLeak")
     private static YTSignInPresenter sInstance;
-    // NEWTUBE(mobile): on phones the user approves the device code in a browser on the SAME device,
+    // POCKETTUBE(mobile): on phones the user approves the device code in a browser on the SAME device,
     // so success lands while this app is backgrounded - a background startActivity for the account
     // picker is silently blocked on Android 10+ and the app looks like nothing happened. The mobile
     // flavor enables this to skip the picker (the fresh account is auto-selected by

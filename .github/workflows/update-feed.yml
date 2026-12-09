@@ -1,4 +1,4 @@
-# Keeps the in-app update check of NewTube 1.10.3 and older working.
+# Keeps the in-app update check of PocketTube 1.10.3 and older working.
 #
 # Those versions read releases/download/latest/newtube.json: a file on a release whose tag is
 # literally "latest" (the pre-release "In-app update feed"), not on the latest release. When a

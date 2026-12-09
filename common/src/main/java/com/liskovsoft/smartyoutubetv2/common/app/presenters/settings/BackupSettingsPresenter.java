@@ -61,7 +61,7 @@ public class BackupSettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * NEWTUBE(settings): the phone Settings' Backup page offers the local backup as plain actions
+     * POCKETTUBE(settings): the phone Settings' Backup page offers the local backup as plain actions
      * (the Google Drive branch can't sign in on the phone: its sign-in lands on the YouTube one).
      */
     public void backupLocal() {
@@ -70,14 +70,14 @@ public class BackupSettingsPresenter extends BasePresenter<Void> {
         backupManager.checkPermAndBackup();
     }
 
-    /** NEWTUBE(settings): lists the backups found and restores the one picked (after a confirmation). */
+    /** POCKETTUBE(settings): lists the backups found and restores the one picked (after a confirmation). */
     public void restoreLocal() {
         BackupAndRestoreManager backupManager = new BackupAndRestoreManager(getContext());
         backupManager.getBackupNames(names -> showLocalRestoreDialog(backupManager, names));
     }
 
     /**
-     * NEWTUBE(settings): the automatic local backup, every {@code days} days (-1 = never). Cancels what
+     * POCKETTUBE(settings): the automatic local backup, every {@code days} days (-1 = never). Cancels what
      * was scheduled first, so a new interval replaces the old one instead of being ignored.
      */
     public void setAutoBackupDays(int days) {

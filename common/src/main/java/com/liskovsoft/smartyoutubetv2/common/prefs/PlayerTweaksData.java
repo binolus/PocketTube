@@ -93,7 +93,7 @@ public class PlayerTweaksData implements ProfileChangeListener {
     private int mScreenOffDimmingPercents;
     private boolean mIsUIAnimationsEnabled;
     private boolean mIsLikesCounterEnabled;
-    // NEWTUBE(ryd-opt-in): Return YouTube Dislike is a third-party host that learns every video
+    // POCKETTUBE(ryd-opt-in): Return YouTube Dislike is a third-party host that learns every video
     // you open, so asking it is opt-in (off by default); the likes counter above stays on.
     private boolean mIsReturnYouTubeDislikeEnabled;
     private boolean mIsChapterNotificationEnabled;

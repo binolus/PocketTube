@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NEWTUBE(comments-panel): the Top / Newest menu under the panel's sort button (CommentsPanel).
+<!-- POCKETTUBE(comments-panel): the Top / Newest menu under the panel's sort button (CommentsPanel).
      Leading check gutter, like the app's other pickers; the chosen order carries the check. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="196dp"

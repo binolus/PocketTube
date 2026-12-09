@@ -1,7 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
 /**
- * NEWTUBE(reopen-related): the last /next document a watch page received, kept so a NEW watch page
+ * POCKETTUBE(reopen-related): the last /next document a watch page received, kept so a NEW watch page
  * for the same video can bind it instantly instead of showing an empty related list (or waiting
  * ~1 s for an identical /next). The case it exists for: open a video, go back to Home, tap the
  * same card again. The playback Activity is a fresh one with an empty list, but the controllers

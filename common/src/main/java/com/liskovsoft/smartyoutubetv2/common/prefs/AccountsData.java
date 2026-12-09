@@ -87,7 +87,7 @@ public class AccountsData implements AccountChangeListener {
         return passwordItem != null ? passwordItem.password : null;
     }
 
-    /** NEWTUBE(settings): whether any account has a password (the phone has no row for one). */
+    /** POCKETTUBE(settings): whether any account has a password (the phone has no row for one). */
     public boolean hasAccountPasswords() {
         for (PasswordItem item : mPasswords.values()) {
             if (item.password != null) {
@@ -98,7 +98,7 @@ public class AccountsData implements AccountChangeListener {
         return false;
     }
 
-    /** NEWTUBE(settings): every account's password at once. */
+    /** POCKETTUBE(settings): every account's password at once. */
     public void clearAccountPasswords() {
         mPasswords.clear();
 

@@ -435,7 +435,7 @@ public class PlayerUIController extends BasePlayerController {
 
         if (!mIsMetadataLoaded) {
             if (PhoneUi.isEnabled()) {
-                // NEWTUBE(phone): nothing is sent yet, so don't leave the icon flipped; the phone's
+                // POCKETTUBE(phone): nothing is sent yet, so don't leave the icon flipped; the phone's
                 // watch page says "still loading" itself (no TV Toast).
                 getPlayer().setButtonState(R.id.action_thumbs_down, buttonState);
                 return;
@@ -451,7 +451,7 @@ public class PlayerUIController extends BasePlayerController {
         }
 
         if (!dislike) {
-            // NEWTUBE(phone): a dislike replaces a like on YouTube; show that instead of two filled thumbs.
+            // POCKETTUBE(phone): a dislike replaces a like on YouTube; show that instead of two filled thumbs.
             if (PhoneUi.isEnabled()) {
                 getPlayer().setButtonState(R.id.action_thumbs_up, PlayerUI.BUTTON_OFF);
             }
@@ -474,7 +474,7 @@ public class PlayerUIController extends BasePlayerController {
 
         if (!mIsMetadataLoaded) {
             if (PhoneUi.isEnabled()) {
-                // NEWTUBE(phone): see onDislikeClicked.
+                // POCKETTUBE(phone): see onDislikeClicked.
                 getPlayer().setButtonState(R.id.action_thumbs_up, buttonState);
                 return;
             }
@@ -489,7 +489,7 @@ public class PlayerUIController extends BasePlayerController {
         }
 
         if (!like) {
-            // NEWTUBE(phone): a like replaces a dislike on YouTube.
+            // POCKETTUBE(phone): a like replaces a dislike on YouTube.
             if (PhoneUi.isEnabled()) {
                 getPlayer().setButtonState(R.id.action_thumbs_down, PlayerUI.BUTTON_OFF);
             }
@@ -575,7 +575,7 @@ public class PlayerUIController extends BasePlayerController {
                     getPlayer().showControls(false);
                 });
 
-        // NEWTUBE(settings): only the fit modes. The TV's aspect ratio and rotation lists did
+        // POCKETTUBE(settings): only the fit modes. The TV's aspect ratio and rotation lists did
         // nothing on the phone (its setAspectRatio/setRotationAngle are empty). The one list needs
         // no header under the sheet's title.
         AppDialogPresenter settingsPresenter = getAppDialogPresenter();
@@ -693,7 +693,7 @@ public class PlayerUIController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(phone): ratings go through {@link RatingWriter} - one at a time in tap order, and a
+     * POCKETTUBE(phone): ratings go through {@link RatingWriter} - one at a time in tap order, and a
      * failed one puts the thumbs back and tells the screen - instead of fire-and-forget calls whose
      * errors were only logged under an optimistic "Added to Liked videos". TV: unchanged.
      */

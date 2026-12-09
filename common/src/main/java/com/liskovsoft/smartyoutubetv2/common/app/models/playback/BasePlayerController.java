@@ -92,7 +92,7 @@ public abstract class BasePlayerController implements PlayerEventListener {
     }
 
     /**
-     * NEWTUBE: true when there is a LIVE view to paint into. {@link #getPlayer()} deliberately
+     * POCKETTUBE: true when there is a LIVE view to paint into. {@link #getPlayer()} deliberately
      * keeps handing back a view whose Activity is already finishing or destroyed (see
      * {@code PlaybackPresenter.getPlayer}); for anything that paints, that is indistinguishable
      * from having no view at all - the calls succeed and the pixels go nowhere.

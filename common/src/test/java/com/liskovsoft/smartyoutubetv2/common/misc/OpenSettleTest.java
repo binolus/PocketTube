@@ -22,7 +22,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * NEWTUBE(token-warmup): work held for the open in flight runs at its first frame or error, at its
+ * POCKETTUBE(token-warmup): work held for the open in flight runs at its first frame or error, at its
  * cap at the latest, right away when no open is in flight, and once.
  */
 @RunWith(RobolectricTestRunner.class)

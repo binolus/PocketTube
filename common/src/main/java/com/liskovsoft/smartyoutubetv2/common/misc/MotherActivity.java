@@ -96,7 +96,7 @@ public class MotherActivity extends FragmentActivity {
     }
 
     /**
-     * NEWTUBE(mobile): creation hook so the touch flavor can opt OUT of the screensaver entirely
+     * POCKETTUBE(mobile): creation hook so the touch flavor can opt OUT of the screensaver entirely
      * (return null) - the idle dim is TV burn-in protection; phones rely on the system display
      * timeout instead. TV keeps the default. All usages below are null-guarded (no-op when absent).
      */
@@ -200,7 +200,7 @@ public class MotherActivity extends FragmentActivity {
     }
 
     /**
-     * NEWTUBE(system-density): the app used to replace every activity's DisplayMetrics with a TV
+     * POCKETTUBE(system-density): the app used to replace every activity's DisplayMetrics with a TV
      * density (2.0 at 1920 px on the long side: 2.5 on a 2400 px phone, 2.525 on a Pixel 9), with
      * scaledDensity equal to it. That ignored the phone's font size and display size wherever the
      * swap held, while views inflated after the system reset the metrics followed them - so the feed
@@ -247,7 +247,7 @@ public class MotherActivity extends FragmentActivity {
     }
 
     /**
-     * NEWTUBE(theme): phone gate. The phone app's Theme setting (System default / Light / Dark)
+     * POCKETTUBE(theme): phone gate. The phone app's Theme setting (System default / Light / Dark)
      * reaches every screen as a night-mode configuration override, applied with UI scale above
      * when the screen is created. The TV flavors never set a source, so nothing changes there.
      */
@@ -321,7 +321,7 @@ public class MotherActivity extends FragmentActivity {
     }
 
     /**
-     * NEWTUBE(mobile): window-chrome hook, called from onResume. TV default = immersive fullscreen
+     * POCKETTUBE(mobile): window-chrome hook, called from onResume. TV default = immersive fullscreen
      * (hide system bars). The touch flavor overrides this to apply standard phone system bars
      * instead - the TV immersive/translucent flags left on the window were fighting the mobile
      * screens' inset handling (status bar ended up overlapping content after the player's
@@ -456,7 +456,7 @@ public class MotherActivity extends FragmentActivity {
     }
 
     /**
-     * NEWTUBE(mobile): overridable. Slidr's left-edge slide-away is TV/car back-navigation; on the
+     * POCKETTUBE(mobile): overridable. Slidr's left-edge slide-away is TV/car back-navigation; on the
      * touch flavor the left edge belongs to the navigation drawer / system back gesture, so the
      * mobile base disables this entirely.
      */

@@ -19,7 +19,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * NEWTUBE(phone): a rating that fails late corrects - and reports on - only the live watch page
+ * POCKETTUBE(phone): a rating that fails late corrects - and reports on - only the live watch page
  * it was tapped on. getPlayer() keeps returning a destroyed page, whose "not saved" would land
  * over whatever screen is in front by then.
  */

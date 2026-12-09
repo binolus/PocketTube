@@ -28,7 +28,7 @@ values, never their contents or full media URLs.
 
 ## Pixel result and interpretation
 
-Target: Pixel 9 `4A120DLAQ0049N`, `io.github.aleixrodriala.arc`.
+Target: Pixel 9 `4A120DLAQ0049N`, `io.github.binolus.pockettube`.
 Installed debug APK SHA-256, verified against the device:
 `5eb8e3dcbbb25c0f975311ed7f6ca5bd65fbaedb22ca13f4e5f374401b07cf41`.
 Installation preserved app/account data and inactive test settings.

@@ -10,7 +10,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.NetPath;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 
 /**
- * NEWTUBE(feed-retry): one armed {@link DefaultNetworkRecoveryCallback} registration, for callers
+ * POCKETTUBE(feed-retry): one armed {@link DefaultNetworkRecoveryCallback} registration, for callers
  * outside this package (the Browse feed's error re-poll). Same contract as
  * {@code ErrorFixerController.armConnectivityRetry}, which keeps its own copy of this dance:
  * <ul>

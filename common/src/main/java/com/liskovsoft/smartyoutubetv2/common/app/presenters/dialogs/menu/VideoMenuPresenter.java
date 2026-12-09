@@ -178,7 +178,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
                             },
                             error -> {
                                 Log.e(TAG, "Add to recent playlist error: %s", error.getMessage());
-                                // NEWTUBE(#36): the playlist lookup only adds rows - a failed one
+                                // POCKETTUBE(#36): the playlist lookup only adds rows - a failed one
                                 // must not swallow the whole menu (it used to show nothing).
                                 if (PhoneUi.isEnabled()) {
                                     prepareAndShowDialogSigned();
@@ -252,7 +252,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * NEWTUBE(#36): the phone had no way to take a video out of a playlist - upstream's
+     * POCKETTUBE(#36): the phone had no way to take a video out of a playlist - upstream's
      * "Remove from" lives in the add-to-playlist dialog and the recent-playlist row, and its
      * card-menu version was commented out long ago. A card listed inside one of the signed-in
      * user's own playlists (Watch later included) now gets "Remove from &lt;playlist&gt;". It is
@@ -334,7 +334,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * NEWTUBE(downloads): "Download" sits next to the save actions, as on YouTube's card menu.
+     * POCKETTUBE(downloads): "Download" sits next to the save actions, as on YouTube's card menu.
      * The item exists only while the phone has installed a handler (see {@link VideoDownloads}),
      * and only for a finished, ordinary video - live and upcoming streams have nothing to fetch.
      */
@@ -366,7 +366,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
             return;
         }
 
-        // NEWTUBE(#36): inside that very playlist the "Remove from" row already says it.
+        // POCKETTUBE(#36): inside that very playlist the "Remove from" row already says it.
         PlaylistInfo own = findOwnPlaylist();
         if (own != null && playlistId.equals(own.getPlaylistId())) {
             return;
@@ -566,7 +566,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * NEWTUBE(not-interested): the phone's "Not interested" and "Don't recommend channel". The menu
+     * POCKETTUBE(not-interested): the phone's "Not interested" and "Don't recommend channel". The menu
      * closes on the tap, like every other phone menu action. The card leaves the feed once YouTube
      * has taken the feedback, with a Snackbar saying so; when it has not, the card stays and the
      * Snackbar says "Couldn't ...". There is no "Tell us why" step (the TV's reasons list): the
@@ -626,7 +626,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * NEWTUBE(not-interested): one NetPath line per Home card menu (built signed in only), saying
+     * POCKETTUBE(not-interested): one NetPath line per Home card menu (built signed in only), saying
      * which feedback data the card carries - the old tokens or the long-press panel endpoint.
      */
     private void logFeedbackMenuData() {
@@ -642,7 +642,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     private void appendBlockChannelButton() {
-        // NEWTUBE(#56): not on a playlist card - it would block the playlist owner's channel.
+        // POCKETTUBE(#56): not on a playlist card - it would block the playlist owner's channel.
         if (mVideo == null || mVideo.isChapter || mVideo.isPlaylistCard() || !mIsBlockChannelEnabled) {
             return;
         }
@@ -786,7 +786,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
             return;
         }
 
-        // NEWTUBE(share): on the phone a card's Share links the video, not the resume point in it.
+        // POCKETTUBE(share): on the phone a card's Share links the video, not the resume point in it.
         AppDialogUtil.appendShareLinkDialogItem(getContext(), mDialogPresenter, mVideo, PhoneUi.isEnabled() ? 0 : -1);
     }
 
@@ -1171,7 +1171,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
     }
 
     /**
-     * NEWTUBE(menu): the phone's Subscribe row. The menu closes on the tap, like every other menu
+     * POCKETTUBE(menu): the phone's Subscribe row. The menu closes on the tap, like every other menu
      * action (the TV leaves it open); an unknown channel is looked up quietly (no "Please wait"
      * Toast); and the Snackbar reports what actually happened once the request finished - the
      * channel's name and Undo on success, "Couldn't ..." when there was no channel to act on or
@@ -1240,7 +1240,7 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
                 mMediaItemService.unsubscribeObserve(video.channelId) : mMediaItemService.subscribeObserve(video.channelId);
 
         mSubscribeAction = RxHelper.execute(observable);
-        // NEWTUBE(reopen-related): kept watch-page documents carry the old subscribe state.
+        // POCKETTUBE(reopen-related): kept watch-page documents carry the old subscribe state.
         com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.SuggestionsController.onUserStateChanged();
 
         video.isSubscribed = !video.isSubscribed;

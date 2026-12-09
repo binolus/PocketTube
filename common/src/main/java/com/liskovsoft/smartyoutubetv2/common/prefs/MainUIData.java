@@ -80,10 +80,10 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
             | MENU_ITEM_RENAME_PLAYLIST | MENU_ITEM_ADD_TO_NEW_PLAYLIST | MENU_ITEM_STREAM_REMINDER | MENU_ITEM_PLAYLIST_ORDER
             | MENU_ITEM_OPEN_CHANNEL | MENU_ITEM_REMOVE_FROM_SUBSCRIPTIONS | MENU_ITEM_PLAY_NEXT | MENU_ITEM_OPEN_PLAYLIST
             | MENU_ITEM_SUBSCRIBE | MENU_ITEM_CLEAR_HISTORY
-            // NEWTUBE(mobile): YouTube puts "Save to Watch later" on every card menu. Existing
+            // POCKETTUBE(mobile): YouTube puts "Save to Watch later" on every card menu. Existing
             // installs get it through the one-shot migration in MobileMainApplication.
             | MENU_ITEM_ADD_TO_WATCH_LATER
-            // NEWTUBE(downloads): offered only while the phone installs a download handler.
+            // POCKETTUBE(downloads): offered only while the phone installs a download handler.
             | MENU_ITEM_DOWNLOAD;
     private static final Long[] MENU_ITEM_DEFAULT_ORDER = {
             MENU_ITEM_EXIT_FROM_PIP, MENU_ITEM_PLAY_VIDEO, MENU_ITEM_PLAY_VIDEO_INCOGNITO, MENU_ITEM_PLAY_FROM_START, MENU_ITEM_REMOVE_FROM_HISTORY,
@@ -314,7 +314,7 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
     }
 
     /**
-     * NEWTUBE(menu): true while the card menu is exactly as shipped - no item enabled, disabled or
+     * POCKETTUBE(menu): true while the card menu is exactly as shipped - no item enabled, disabled or
      * moved by the user - so a one-shot app migration may reshape it without overriding a choice.
      */
     public boolean isMenuConfigDefault() {
@@ -327,13 +327,13 @@ public class MainUIData extends DataChangeBase implements ProfileChangeListener 
                 && mMenuItemsOrdered.subList(0, stock.size()).equals(stock);
     }
 
-    /** NEWTUBE(settings): the card menu's stock order, for the phone Settings' "Usual order" row. */
+    /** POCKETTUBE(settings): the card menu's stock order, for the phone Settings' "Usual order" row. */
     public List<Long> getDefaultMenuItemsOrder() {
         return new ArrayList<>(java.util.Arrays.asList(MENU_ITEM_DEFAULT_ORDER));
     }
 
     /**
-     * NEWTUBE(settings): puts the menu items in {@code order}; items it leaves out (context-menu
+     * POCKETTUBE(settings): puts the menu items in {@code order}; items it leaves out (context-menu
      * providers) keep their place after it. The phone Settings have no per-item position picker.
      */
     public void setMenuItemsOrder(List<Long> order) {

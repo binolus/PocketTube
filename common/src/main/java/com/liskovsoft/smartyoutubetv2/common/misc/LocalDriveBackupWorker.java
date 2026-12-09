@@ -57,7 +57,7 @@ public class LocalDriveBackupWorker extends Worker {
     }
 
     /**
-     * NEWTUBE(settings): cancels whatever is scheduled. It used to cancel only while the frequency was
+     * POCKETTUBE(settings): cancels whatever is scheduled. It used to cancel only while the frequency was
      * still positive, but "None" stores -1 before calling this, so the periodic backup kept running.
      */
     public static void cancel(Context context) {
@@ -73,7 +73,7 @@ public class LocalDriveBackupWorker extends Worker {
     @Override
     public Result doWork() {
         if (GeneralData.instance(getApplicationContext()).getLocalDriveBackupFreqDays() <= 0) {
-            return Result.success(); // NEWTUBE(settings): turned off since this run was scheduled
+            return Result.success(); // POCKETTUBE(settings): turned off since this run was scheduled
         }
 
         if (BackupSettingsPresenter.hasInstance()) {

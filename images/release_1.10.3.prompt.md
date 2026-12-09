@@ -1,4 +1,4 @@
-# NewTube 1.10.3 release artwork
+# PocketTube 1.10.3 release artwork
 
 Final asset: `images/release_1.10.3.png` (1080×1350, portrait 4:5).
 
@@ -10,7 +10,7 @@ showing a settings list, with one ticked row highlighted and a gold pin marking
 the spot. It uses the same navy stage and cream, gold and red lettering palette
 as the 1.8.0 to 1.10.2 posters.
 
-Text, exactly and only: "NewTube 1.10.3", "EDICIÓN MARTES Y TRECE",
+Text, exactly and only: "PocketTube 1.10.3", "EDICIÓN MARTES Y TRECE",
 "¿Por dónde íbamos?…", "…justo donde lo dejaste.", footer
 "PARODIA · HOMENAJE NO OFICIAL". No numbers, no claims, no logos, no watermark.
 

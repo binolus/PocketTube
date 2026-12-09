@@ -43,7 +43,7 @@ import java.util.Locale;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /**
- * NEWTUBE(diagnostics): Settings &gt; About &gt; "Send diagnostic log".
+ * POCKETTUBE(diagnostics): Settings &gt; About &gt; "Send diagnostic log".
  *
  * <p>Testers can't run adb, and the device-wide logcat buffer is shared with every other app, so a
  * report sent a few minutes after a failure may no longer hold the failing lines. This keeps the

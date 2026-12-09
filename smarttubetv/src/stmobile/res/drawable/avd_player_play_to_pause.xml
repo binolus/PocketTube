@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NEWTUBE(motion): the center button's play glyph morphing into pause, YouTube-style. Both ends
+<!-- POCKETTUBE(motion): the center button's play glyph morphing into pause, YouTube-style. Both ends
      are exactly ic_player_play / ic_player_pause, drawn as two quads each (the triangle split down
      its middle) so the path can morph point for point. -->
 <animated-vector xmlns:android="http://schemas.android.com/apk/res/android"

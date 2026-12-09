@@ -58,7 +58,7 @@ ADOPTED = re.compile(r"player-ring speculative-adopted video=(\S+) client=(" + C
 COOLDOWN = re.compile(r"bot-check cooldown video=(\S+)")
 RECOVERY = re.compile(r"ep=\d+ video=(\S+) recovery-source http403=([yn]) freshUrls=([yn])(.*)")
 RESTORE = re.compile(r"player-ring botwall restore records=(\d+)")
-# NEWTUBE(wall-memory): what the engine saw of an episode's media requests, for the one-minute wall's
+# POCKETTUBE(wall-memory): what the engine saw of an episode's media requests, for the one-minute wall's
 # signature. v22 logs it exactly (playback-media403); older logs give the episode's first media loads
 # (media-load chunk), its served chunks (media-chunk done) and where the error stopped it.
 EPISODE = re.compile(r"ep=(\d+) video=(\S+) ")
@@ -158,7 +158,7 @@ def parse_lines(lines):
 
 def app_pids(parsed, video):
     """The app's process(es), in order: the pids that opened the log's video or walked for it.
-    appbench filters logcat by tag only, so another app's NetPath lines (the owner's NewTube,
+    appbench filters logcat by tag only, so another app's NetPath lines (the owner's PocketTube,
     another build) can be in the file and must not be read as this app's."""
     pids = []
     mine = re.compile(r"ep=\d+ video=" + re.escape(video) + r" (tap|open)\b"
@@ -285,7 +285,7 @@ def parse_open(path, video, base=None, prev_pid=None, network=None):
             del walks[walk.video]
 
     restart = None
-    # NEWTUBE(wall-memory): per player episode, its media request starts (see EPISODE).
+    # POCKETTUBE(wall-memory): per player episode, its media request starts (see EPISODE).
     episodes = {}
     exact403 = None
 

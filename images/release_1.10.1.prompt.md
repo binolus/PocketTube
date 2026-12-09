@@ -1,4 +1,4 @@
-# NewTube 1.10.1 release artwork
+# PocketTube 1.10.1 release artwork
 
 Final asset: `images/release_1.10.1.png` (1080×1350, portrait 4:5).
 
@@ -11,7 +11,7 @@ starting a video (play button, a short red progress bar, speed marks), on the
 same navy stage / cream and gold lettering palette as the 1.8.0 and 1.9.0
 posters.
 
-Text, exactly and only: "NewTube 1.10.1", "EDICIÓN GILA", "¿Es el enemigo?",
+Text, exactly and only: "PocketTube 1.10.1", "EDICIÓN GILA", "¿Es el enemigo?",
 "Que se ponga… rápido.", footer "PARODIA · HOMENAJE NO OFICIAL". No numbers,
 no claims, no logos, no watermark.
 

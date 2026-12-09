@@ -4,7 +4,7 @@
 
   The single Material renderer of AppDialogPresenter's List<OptionCategory>, used for every
   long-press context menu / player option picker (ARCHITECTURE.md section 4). The activity
-  theme is now translucent (Theme.NewTube.Dialog), so this root FrameLayout starts transparent -
+  theme is now translucent (Theme.PocketTube.Dialog), so this root FrameLayout starts transparent -
   the caller (Home / the landscape player) stays visible behind it, which (a) removes the ~1-2s
   black flash before content renders and (b) lets the system keep the caller's orientation
   instead of force-rotating to portrait.
@@ -12,7 +12,7 @@
   MobileAppDialogActivity presents every dialog as a BOTTOM SHEET (context menus, the player
   pickers, overlay dialogs): the scrim is shown, the content is anchored to the bottom with a
   rounded top + drag handle and sizes to its content (capped by MaxHeightRecyclerView). The
-  phone Settings have their own screen (com.newtube.mobile.ui.settings) since 1.15.
+  phone Settings have their own screen (com.pockettube.mobile.ui.settings) since 1.15.
 -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -34,7 +34,7 @@
         android:id="@+id/mobile_dialog_content"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/pockettubeColorBackground"
         android:orientation="vertical">
 
         <View
@@ -79,7 +79,7 @@
 
         </LinearLayout>
 
-        <com.newtube.mobile.ui.dialog.MaxHeightRecyclerView
+        <com.pockettube.mobile.ui.dialog.MaxHeightRecyclerView
             android:id="@+id/mobile_dialog_list"
             android:layout_width="match_parent"
             android:layout_height="0dp"

@@ -75,7 +75,7 @@
 
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- NEWTUBE(feed-avatars): the channel's avatar, on Home and Subscriptions (the adapter
+        <!-- POCKETTUBE(feed-avatars): the channel's avatar, on Home and Subscriptions (the adapter
              shows it there). Tapping it opens the channel; the rest of the card still plays.
              YouTube's size: 36 dp, 12 dp from the screen edge, 12 dp before the title. Centred on
              the text beside it (owner, 2026-10-20), however many lines the title takes. -->

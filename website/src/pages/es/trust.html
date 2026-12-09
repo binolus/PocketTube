@@ -1,12 +1,12 @@
 <!--meta {
-  "title": "¿Es seguro NewTube? Confianza y verificación",
-  "description": "Quién hace NewTube, cómo se compilan y firman sus APK, qué envía la app y a dónde, y cómo comprobar cada cosa por tu cuenta."
+  "title": "¿Es seguro PocketTube? Confianza y verificación",
+  "description": "Quién hace PocketTube, cómo se compilan y firman sus APK, qué envía la app y a dónde, y cómo comprobar cada cosa por tu cuenta."
 } -->
     <section class="page-head">
       <div class="wrap">
         <p class="kicker">Seguridad</p>
         <h1>¿Es seguro? Compruébalo tú.</h1>
-        <p class="lead">NewTube se instala desde fuera de Google Play, así que deberías poder verificar lo que instalas. Cada afirmación de esta página apunta a algo que puedes comprobar.</p>
+        <p class="lead">PocketTube se instala desde fuera de Google Play, así que deberías poder verificar lo que instalas. Cada afirmación de esta página apunta a algo que puedes comprobar.</p>
       </div>
     </section>
 
@@ -14,8 +14,8 @@
       <div class="wrap two">
         <h2 id="who-title">Quién lo hace</h2>
         <div class="prose">
-          <p>NewTube es el proyecto de una sola persona: <a href="https://github.com/aleixrodriala">@aleixrodriala</a> lo mantiene y lo usa a diario. Está basado en <a href="https://github.com/yuliskov/SmartTube">SmartTube</a>, de <a href="https://github.com/yuliskov">@yuliskov</a> y sus colaboradores. Es independiente y no oficial: no está afiliado a Google, YouTube ni al desarrollador de SmartTube.</p>
-          <p id="ai"><strong>Hecho con IA.</strong> La mayor parte del código propio de NewTube (la interfaz del móvil, el reproductor y la parte de red) se escribió con asistentes de programación con IA, Claude y Codex, y los commits lo indican. El responsable dirige y revisa ese trabajo. Cada <a href="https://github.com/aleixrodriala/newtube/tree/main/docs/releases">registro de versión</a> (en inglés) indica qué se comprobó en un móvil real, qué solo se comprobó con pruebas automáticas y qué sigue pendiente.</p>
+          <p>PocketTube es el proyecto de una sola persona: <a href="https://github.com/aleixrodriala">@aleixrodriala</a> lo mantiene y lo usa a diario. Está basado en <a href="https://github.com/yuliskov/SmartTube">SmartTube</a>, de <a href="https://github.com/yuliskov">@yuliskov</a> y sus colaboradores. Es independiente y no oficial: no está afiliado a Google, YouTube ni al desarrollador de SmartTube.</p>
+          <p id="ai"><strong>Hecho con IA.</strong> La mayor parte del código propio de PocketTube (la interfaz del móvil, el reproductor y la parte de red) se escribió con asistentes de programación con IA, Claude y Codex, y los commits lo indican. El responsable dirige y revisa ese trabajo. Cada <a href="https://github.com/aleixrodriala/newtube/tree/main/docs/releases">registro de versión</a> (en inglés) indica qué se comprobó en un móvil real, qué solo se comprobó con pruebas automáticas y qué sigue pendiente.</p>
         </div>
       </div>
     </section>
@@ -25,7 +25,7 @@
         <h2 id="build-title">Cómo se compila y se firma</h2>
         <div class="prose">
           <p>Desde la 1.10.3, el <a href="https://github.com/aleixrodriala/newtube/blob/main/.github/workflows/release.yml">flujo de publicación</a> compila y firma cada APK en los servidores de GitHub a partir del código etiquetado. Después borra la clave de la máquina de compilación, rechaza cualquier APK firmado con otro certificado y sube los archivos a un borrador de versión que el responsable publica a mano. Hasta la 1.10.2, los APK se compilaban en el ordenador del responsable. Las compilaciones aún no son reproducibles.</p>
-          <p>Todos los APK están firmados con la misma clave (<code>CN=NewTube, OU=NewTube, O=aleixrodriala</code>). El SHA-256 de su certificado:</p>
+          <p>Todos los APK están firmados con la misma clave (<code>CN=PocketTube, OU=PocketTube, O=aleixrodriala</code>). El SHA-256 de su certificado:</p>
           <div class="copy">
             <code id="cert-sha" class="hash">2e:f9:9d:76:ed:fa:d9:88:ad:17:cd:ee:8b:a1:8c:63:4e:23:0f:e1:e3:cb:1f:dc:6c:db:02:49:37:0a:36:c9</code>
             <button class="copy-btn" type="button" data-copy="cert-sha" hidden><svg class="i" aria-hidden="true"><use href="#i-copy"/></svg><span>Copiar</span></button>
@@ -76,7 +76,7 @@
       <div class="wrap two">
         <h2 id="updater-title">Cómo comprueba el actualizador una versión</h2>
         <div class="prose">
-          <p>Lee el manifiesto de actualización de las versiones de NewTube en GitHub por HTTPS y descarga el APK de esa misma versión. Antes de ofrecerlo, <a href="https://github.com/aleixrodriala/SharedModules/blob/master/appupdatechecker2/src/main/java/com/liskovsoft/appupdatechecker2/AppUpdateChecker.java">comprueba</a> que el archivo es un paquete Android completo de NewTube con la versión anunciada. Después se lo pasa al instalador de Android, que rechaza cualquier actualización que no esté firmada con la misma clave que la app instalada.</p>
+          <p>Lee el manifiesto de actualización de las versiones de PocketTube en GitHub por HTTPS y descarga el APK de esa misma versión. Antes de ofrecerlo, <a href="https://github.com/aleixrodriala/SharedModules/blob/master/appupdatechecker2/src/main/java/com/liskovsoft/appupdatechecker2/AppUpdateChecker.java">comprueba</a> que el archivo es un paquete Android completo de PocketTube con la versión anunciada. Después se lo pasa al instalador de Android, que rechaza cualquier actualización que no esté firmada con la misma clave que la app instalada.</p>
         </div>
       </div>
     </section>
@@ -85,7 +85,7 @@
       <div class="wrap two">
         <h2 id="source-title">El código</h2>
         <div class="prose">
-          <p>El código de NewTube es público con <a href="https://github.com/aleixrodriala/newtube/blob/main/LICENSE">licencia MIT</a>, la misma que SmartTube: <a href="https://github.com/aleixrodriala/newtube">la app</a> y sus forks de <a href="https://github.com/aleixrodriala/MediaServiceCore">MediaServiceCore</a> y <a href="https://github.com/aleixrodriala/SharedModules">SharedModules</a> de SmartTube. Las bibliotecas que usa conservan sus propias licencias, recogidas en <a href="https://github.com/aleixrodriala/newtube/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>. Cada versión está etiquetada, así que puedes leer el código exacto con el que se compiló.</p>
+          <p>El código de PocketTube es público con <a href="https://github.com/aleixrodriala/newtube/blob/main/LICENSE">licencia MIT</a>, la misma que SmartTube: <a href="https://github.com/aleixrodriala/newtube">la app</a> y sus forks de <a href="https://github.com/aleixrodriala/MediaServiceCore">MediaServiceCore</a> y <a href="https://github.com/aleixrodriala/SharedModules">SharedModules</a> de SmartTube. Las bibliotecas que usa conservan sus propias licencias, recogidas en <a href="https://github.com/aleixrodriala/newtube/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES.md</a>. Cada versión está etiquetada, así que puedes leer el código exacto con el que se compiló.</p>
         </div>
       </div>
     </section>

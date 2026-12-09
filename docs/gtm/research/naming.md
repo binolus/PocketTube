@@ -1,10 +1,10 @@
-# NewTube → Rename: Naming Research & Shortlist
+# PocketTube → Rename: Naming Research & Shortlist
 
 **Product:** Open-source (GPLv3), minimalist, touch-first YouTube client for Android
 phones/tablets. Fork of SmartTube, rebuilt with a clean native phone UI. Ad-free,
 no tracking, free, no IAP. SponsorBlock, DeArrow, Return YouTube Dislike, 4K/HDR,
 background playback, PiP, subscriptions/history, optional Google sign-in.
-Working name **"NewTube"** — want something better.
+Working name **"PocketTube"** — want something better.
 
 **Vibe:** minimalist, clean, calm, fast, native, distraction-free, ad-free,
 freedom, lightweight — *"your videos, your way."*
@@ -105,7 +105,7 @@ is unregistered (likely free), **no Play Store app owns the name**, and only a f
 low-profile OSS tools share it. Sits naturally in the NewPipe / LibreTube / Tubular
 family so the audience instantly gets "ad-free YouTube alternative" (SEO win), while
 the **"un-"** gives it a distinct, rebellious de-clutter/de-track identity that beats
-the generic "New-" in NewTube. Caveats: tube-family names carry the same mild YouTube
+the generic "New-" in PocketTube. Caveats: tube-family names carry the same mild YouTube
 trademark caution as every peer; `untube.com` and the bare `github.com/untube` handle
 are taken (register an **org** like `untube-app` / `get-untube`, ship on
 `untube.app`). Overall risk **Low–Med**, availability **High**.
@@ -153,7 +153,7 @@ the category, (b) be cheaply and cleanly *ownable* across domain + GitHub + Play
 (c) carry a bit of attitude. Untube does all three: `untube.app` is free, no Play app
 owns it, it slots into the family for discoverability, and "un-" reframes the product
 as *liberation from* the ad-laden tube — squarely on the freedom/ad-free/distraction-free
-brief. It is also a clear upgrade over the interchangeable, forgettable "NewTube."
+brief. It is also a clear upgrade over the interchangeable, forgettable "PocketTube."
 
 **If leadership prioritizes a distinctive, ownable brand over category-discovery,
 choose Vireo instead** — but budget for a premium `.com` and accept a contested SERP

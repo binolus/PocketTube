@@ -5,7 +5,7 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- * NEWTUBE(reminder-backoff): per-reminder "when to ask /player next" for
+ * POCKETTUBE(reminder-backoff): per-reminder "when to ask /player next" for
  * {@link StreamReminderService}. The service is ticked once a minute for as long as the process
  * lives and used to spend one /player walk per reminder on every tick; now a reminder is only
  * checked when its own {@link LiveStartPollPolicy#REMINDER} delay has run out.

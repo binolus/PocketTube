@@ -18,7 +18,7 @@ import org.robolectric.RuntimeEnvironment;
 import org.robolectric.annotation.Config;
 import org.robolectric.annotation.ConscryptMode;
 
-/** NEWTUBE(notifications): the phone hides the Notifications section everywhere a section is listed. */
+/** POCKETTUBE(notifications): the phone hides the Notifications section everywhere a section is listed. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28, manifest = Config.NONE, application = Application.class)
 @ConscryptMode(ConscryptMode.Mode.OFF)

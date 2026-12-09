@@ -42,7 +42,7 @@ import java.util.List;
 import io.reactivex.rxjava3.subjects.PublishSubject;
 
 /**
- * NEWTUBE(page-load-errors): the channel and uploads/playlist presenters against a recording
+ * POCKETTUBE(page-load-errors): the channel and uploads/playlist presenters against a recording
  * ContentService - every failure shape ends in a visible state, retry asks for the same thing
  * again, a refresh never blanks rows it can't replace, and a failed next page keeps its key.
  */

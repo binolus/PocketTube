@@ -76,7 +76,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private final BrowseProcessorManager mBrowseProcessor;
     private final List<Disposable> mActions;
     /**
-     * NEWTUBE(feed-retry): a failed section used to re-poll on a fixed 30 s forever - also while
+     * POCKETTUBE(feed-retry): a failed section used to re-poll on a fixed 30 s forever - also while
      * the app sat in the background (onViewPaused left the callback posted and getView() stays
      * non-null while stopped) - and nothing retried when connectivity came back. Now the delay
      * escalates ({@link FeedRetryBackoff}), the timer and the network edge only run while the view
@@ -124,7 +124,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     }
 
     /**
-     * NEWTUBE(lazy-home): phone gate. Home's section list is fetched one page ahead of the
+     * POCKETTUBE(lazy-home): phone gate. Home's section list is fetched one page ahead of the
      * reader instead of draining every continuation at launch - see {@link HomeSectionPacer}.
      * TV never calls this -> the eager walk is unchanged there.
      */
@@ -144,7 +144,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private Video mPendingScrollEndItem;
 
     /**
-     * NEWTUBE(shelf-tail): phone gate. Once a row section's section list is done, the end of the
+     * POCKETTUBE(shelf-tail): phone gate. Once a row section's section list is done, the end of the
      * grid fetches the next page of its shelves in turn instead of only the last card's shelf - see
      * {@link ShelfTail}. A grid section (Subscriptions, History...) pages its one group the same way,
      * so a page the grid filtered away entirely (all Shorts) fetches the next one instead of
@@ -172,7 +172,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private int mTailDemandGridSize = -1;
 
     /**
-     * NEWTUBE(boot-prefetch): phone gate. On a cold launch Home's first /browse used to leave only
+     * POCKETTUBE(boot-prefetch): phone gate. On a cold launch Home's first /browse used to leave only
      * once MobileBrowseActivity had been created and its presenter had focused the boot section -
      * 150-360 ms after SplashActivity had already decided to open Home (Pixel 9 release logs:
      * "splash route" -> first "api-http[S] ... /browse"), in front of a ~1-1.6 s server response.
@@ -336,7 +336,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         mSectionsMapping.put(MediaGroup.TYPE_USER_PLAYLISTS, new BrowseSection(MediaGroup.TYPE_USER_PLAYLISTS, getContext().getString(R.string.header_playlists), BrowseSection.TYPE_ROW, R.drawable.icon_playlist, false));
         mSectionsMapping.put(MediaGroup.TYPE_NOTIFICATIONS, new BrowseSection(MediaGroup.TYPE_NOTIFICATIONS, getContext().getString(R.string.header_notifications), BrowseSection.TYPE_GRID, R.drawable.icon_notification, false));
         mSectionsMapping.put(MediaGroup.TYPE_PLAYBACK_QUEUE, new BrowseSection(MediaGroup.TYPE_PLAYBACK_QUEUE, getContext().getString(R.string.playback_queue_category_title), BrowseSection.TYPE_GRID, R.drawable.icon_queue, false));
-        // NEWTUBE(downloads): a plain local grid; the phone installs the source (VideoDownloads).
+        // POCKETTUBE(downloads): a plain local grid; the phone installs the source (VideoDownloads).
         mSectionsMapping.put(VideoDownloads.SECTION_ID, new BrowseSection(VideoDownloads.SECTION_ID, getContext().getString(R.string.header_downloads), BrowseSection.TYPE_GRID, R.drawable.icon_downloads, false));
 
         if (getSidebarService().isSettingsSectionEnabled()) {
@@ -542,7 +542,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         super.onViewDestroyed();
         disposeActions();
         saveSelectedItems();
-        // NEWTUBE(feed-retry): never leave a network registration behind a dead view.
+        // POCKETTUBE(feed-retry): never leave a network registration behind a dead view.
         mViewResumed = false;
         mFeedNetworkWatcher.disarm();
     }
@@ -620,7 +620,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
-        // NEWTUBE(lazy-home): while Home's section list still has pages, the next page (already
+        // POCKETTUBE(lazy-home): while Home's section list still has pages, the next page (already
         // requested by onScrollNearEnd, which fires further from the end) is what extends the
         // grid; the shelf continuation below is for when the list is done. Remember this
         // scroll-end in case the walk ends without another page (see onHomeWalkCompleted).
@@ -629,7 +629,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
-        // NEWTUBE(shelf-tail): a row section's end is extended by onScrollNearEnd (which fires
+        // POCKETTUBE(shelf-tail): a row section's end is extended by onScrollNearEnd (which fires
         // further from the end, and again after every update), one shelf page at a time.
         if (getShelfTail() != null) {
             return;
@@ -641,10 +641,10 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     }
 
     /**
-     * NEWTUBE(lazy-home): the grid has less than a screen plus the view's lookahead of cards left
+     * POCKETTUBE(lazy-home): the grid has less than a screen plus the view's lookahead of cards left
      * (while scrolling, or after an update that added too little - e.g. a page of filtered rows).
      * Releases Home's next section page early enough that it lands before the reader gets there.
-     * NEWTUBE(shelf-tail): once the section list is done, the next shelf page instead.
+     * POCKETTUBE(shelf-tail): once the section list is done, the next shelf page instead.
      *
      * @param gridSize cards the grid shows now (-1: unknown) - how the shelf tail tells a page that
      *                 added cards from one the grid filtered away entirely
@@ -675,7 +675,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         // updateCurrentSection would dispose that load and resubscribe the same observable.
         if (sSkipRedundantRefocusLoad && mCurrentSection != null && mCurrentSection.getId() == sectionId
                 && RxHelper.isAnyActionRunning(mActions)) {
-            // NEWTUBE(lazy-home): a paced Home walk stays "in flight" while it waits for the grid
+            // POCKETTUBE(lazy-home): a paced Home walk stays "in flight" while it waits for the grid
             // to ask for its next page, long after its first page painted. A refocus then
             // (re-tapping the Home tab) has repainted the FeedCache snapshot, which IS the current
             // content: say so and keep the walk, or the view keeps waiting for fresh content and
@@ -695,7 +695,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
 
         saveSelectedItems(); // save previous state
         mCurrentSection = findSectionById(sectionId);
-        // NEWTUBE(feed-retry): another section is a new episode; its own load decides.
+        // POCKETTUBE(feed-retry): another section is a new episode; its own load decides.
         if (mFeedRetry.isInError() && !mFeedRetry.isInError(sectionId)) {
             clearFeedRetry("section-change");
         }
@@ -862,7 +862,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     }
 
     /**
-     * NEWTUBE(#36): a video was added to or removed from one of the user's playlists. The
+     * POCKETTUBE(#36): a video was added to or removed from one of the user's playlists. The
      * sections that list playlist content - pinned playlists such as the You tab's Watch later,
      * and the Playlists section (video counts) - would otherwise keep painting their snapshot
      * for up to {@link #SECTION_FRESH_MS}; drop their freshness so the next visit refetches.
@@ -874,7 +874,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     private void markSectionFetched(int sectionId) {
         mSectionFetchTimeMs.put(sectionId, System.currentTimeMillis());
 
-        // NEWTUBE(feed-retry): content arrived - the error episode (if any) is over.
+        // POCKETTUBE(feed-retry): content arrived - the error episode (if any) is over.
         int failures = mFeedRetry.getFailures();
         if (mFeedRetry.onSuccess()) {
             NetPath.log(FEED_RETRY_LOG + " recovered section=" + sectionId + " failures=" + failures);
@@ -997,7 +997,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             groups = prefetched;
         }
 
-        // NEWTUBE(shelf-tail): this load's shelves, continued in turn once its section list is done.
+        // POCKETTUBE(shelf-tail): this load's shelves, continued in turn once its section list is done.
         ShelfTail<VideoGroup> shelfTail = sShelfTailEnabled ? new ShelfTail<>(shelf -> shelf.getNextPageKey() != null) : null;
         if (shelfTail != null) {
             mShelfTails.put(section.getId(), shelfTail);
@@ -1009,7 +1009,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     /**
      * Subscribes a row section's section list and hands its rows to the view.
      *
-     * @param append NEWTUBE(shelf-tail): a further round of an already painted section - rows are
+     * @param append POCKETTUBE(shelf-tail): a further round of an already painted section - rows are
      *               appended (the grid drops the cards it already shows), nothing is cleared, and a
      *               failure leaves the grid alone instead of showing the error screen
      */
@@ -1061,13 +1061,13 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
                                 continueGroupIfNeeded(videoGroup, false);
                             }
 
-                            // NEWTUBE(lazy-home): a page with no rows at all never reaches the grid,
+                            // POCKETTUBE(lazy-home): a page with no rows at all never reaches the grid,
                             // so the grid cannot ask for more on its behalf - it did not add runway.
                             HomeSectionPacer pacer = sHomePacer;
                             if (pacedHome && !pageHadRows && pacer != null) {
                                 pacer.demand();
                             }
-                            // NEWTUBE(shelf-tail): likewise a pending shelf-tail demand stays for the
+                            // POCKETTUBE(shelf-tail): likewise a pending shelf-tail demand stays for the
                             // walk's end unless this page reached the grid, whose runway check (posted
                             // after the update) asks again if it is still short.
                             if (pageHadRows) {
@@ -1195,7 +1195,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     }
 
     /**
-     * NEWTUBE(shelf-tail): the section's own load is done. A grid that ran short meanwhile gets its
+     * POCKETTUBE(shelf-tail): the section's own load is done. A grid that ran short meanwhile gets its
      * next page from the tail now - it will not ask again by itself: with nothing new at the bottom
      * it cannot scroll, and without a scroll it never reports the end.
      */
@@ -1230,7 +1230,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
         return section.getType() == BrowseSection.TYPE_ROW || section.getType() == BrowseSection.TYPE_GRID;
     }
 
-    /** NEWTUBE(shelf-tail): the grid is short - fetch the next shelf page, if one is due. */
+    /** POCKETTUBE(shelf-tail): the grid is short - fetch the next shelf page, if one is due. */
     private void requestShelfPage(ShelfTail<VideoGroup> tail, int gridSize) {
         if (getView() == null || mCurrentSection == null) {
             return;
@@ -1338,7 +1338,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
             return;
         }
 
-        // NEWTUBE(shelf-tail): the grid's one group, paged whenever the grid runs short - also after
+        // POCKETTUBE(shelf-tail): the grid's one group, paged whenever the grid runs short - also after
         // a page the grid filtered away entirely (all Shorts), which used to stall the section: no
         // new card, no scroll, no scroll-end. It replaces the size-based top-up below
         // (continueGroupIfNeeded), which counted the page's raw items, Shorts included.
@@ -1821,7 +1821,7 @@ public class BrowsePresenter extends BasePresenter<BrowseView> implements Sectio
     }
 
     /**
-     * NEWTUBE(feed-retry): the failed section re-polls on an escalating delay (30/60/120/300 s,
+     * POCKETTUBE(feed-retry): the failed section re-polls on an escalating delay (30/60/120/300 s,
      * reset by content arriving), and only while the view is resumed; a failure that lands while
      * paused waits for {@link #resumeFeedRetry}. Alongside the timer, a default-network callback
      * retries at once when a validated network appears after an outage - edge-triggered, so an

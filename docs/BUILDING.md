@@ -1,4 +1,4 @@
-# Building NewTube
+# Building PocketTube
 
 Requirements: JDK 17 and Android SDK 37 (the app runs on Android 7 / API 24 and later).
 Point `local.properties` at your SDK (`sdk.dir=...`), and clone with submodules:
@@ -7,7 +7,7 @@ Point `local.properties` at your SDK (`sdk.dir=...`), and clone with submodules:
 git clone --recurse-submodules https://github.com/aleixrodriala/newtube.git
 ```
 
-`MediaServiceCore` and `SharedModules` are NewTube's forks of SmartTube's modules
+`MediaServiceCore` and `SharedModules` are PocketTube's forks of SmartTube's modules
 (`upstream` = yuliskov/<name>).
 
 ```bash
@@ -25,7 +25,7 @@ git clone --recurse-submodules https://github.com/aleixrodriala/newtube.git
 Install on a connected device, always naming the device:
 
 ```bash
-adb -s DEVICE_SERIAL install -r smarttubetv/build/outputs/renamed_apks/stmobileDebug/NewTube_<version>_universal.apk
+adb -s DEVICE_SERIAL install -r smarttubetv/build/outputs/renamed_apks/stmobileDebug/PocketTube_<version>_universal.apk
 ```
 
 On an x86_64 emulator, add `-PemulatorAbi` so Cronet and J2V8 run natively.

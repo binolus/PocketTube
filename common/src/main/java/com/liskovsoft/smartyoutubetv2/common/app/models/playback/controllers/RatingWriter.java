@@ -9,7 +9,7 @@ import java.util.Map;
 import io.reactivex.rxjava3.core.Observable;
 
 /**
- * NEWTUBE(phone): the phone's rating writes (like, dislike, remove), sent one at a time in tap
+ * POCKETTUBE(phone): the phone's rating writes (like, dislike, remove), sent one at a time in tap
  * order. RxHelper runs every call on its own pooled thread, so like, then dislike, then Undo could
  * reach YouTube in any order and leave a rating the screen does not show. Every write asks for an
  * absolute rating, so sending them in order leaves the last tap's.

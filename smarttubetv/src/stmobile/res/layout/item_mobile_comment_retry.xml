@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NEWTUBE(comments-panel): the end of a list whose next page failed - the rows stay, this offers
+<!-- POCKETTUBE(comments-panel): the end of a list whose next page failed - the rows stay, this offers
      the page again. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

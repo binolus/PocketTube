@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  NEWTUBE(write-comments): the composer (CommentComposer), a dialog docked above the keyboard:
+  POCKETTUBE(write-comments): the composer (CommentComposer), a dialog docked above the keyboard:
   the person's avatar, the text (up to 6 lines, then it scrolls), and Post. While a post is on its
   way the arrow gives way to a small spinner.
 -->

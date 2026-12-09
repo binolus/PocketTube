@@ -18,12 +18,12 @@ import time
 import uuid
 
 
-TEST_PACKAGE = 'io.github.aleixrodriala.arc.benchmark'
+TEST_PACKAGE = 'io.github.binolus.pockettube.benchmark'
 FIXTURE_PROPERTY = 'debug.arc.benchmark_fixture'
-FIXTURE_ACTIVITY = 'com.newtube.mobile.player.BenchmarkPlaybackActivity'
+FIXTURE_ACTIVITY = 'com.pockettube.mobile.player.BenchmarkPlaybackActivity'
 CLASSES = {
-    'fixture': 'com.newtube.benchmark.PlaybackStartupBenchmark',
-    'profile': 'com.newtube.benchmark.PlaybackBaselineProfileGenerator',
+    'fixture': 'com.pockettube.benchmark.PlaybackStartupBenchmark',
+    'profile': 'com.pockettube.benchmark.PlaybackBaselineProfileGenerator',
 }
 
 
@@ -49,9 +49,9 @@ def main():
     parser.add_argument('--mode', choices=CLASSES, default='fixture')
     parser.add_argument('--compilation', choices=('keep', 'none', 'baseline'), default='keep')
     parser.add_argument('--iterations', type=int, default=5)
-    parser.add_argument('--package', choices=('io.github.aleixrodriala.arc',
-                                            'io.github.aleixrodriala.arc.debug'),
-                        default='io.github.aleixrodriala.arc')
+    parser.add_argument('--package', choices=('io.github.binolus.pockettube',
+                                            'io.github.binolus.pockettube.debug'),
+                        default='io.github.binolus.pockettube')
     args = parser.parse_args()
     if not 1 <= args.iterations <= 30:
         parser.error('iterations must be between 1 and 30')

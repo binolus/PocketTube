@@ -1,4 +1,4 @@
-# NewTube — F-Droid / IzzyOnDroid store metadata
+# PocketTube — F-Droid / IzzyOnDroid store metadata
 
 Fastlane-style metadata for the **IzzyOnDroid** repo (fast path) and an
 **F-Droid RFP** (slow path, high trust). Written to F-Droid's house style:
@@ -41,7 +41,7 @@ Notes that trip people up:
 ## 2. `title.txt`
 
 ```
-NewTube
+PocketTube
 ```
 
 ## 3. `short_description.txt`  (78 / 80 chars)
@@ -53,7 +53,7 @@ Ad-free YouTube client for phones/tablets, forked from SmartTube (Android TV).
 ## 4. `full_description.txt`
 
 ```
-NewTube is a free, open-source, ad-free YouTube client for Android phones and
+PocketTube is a free, open-source, ad-free YouTube client for Android phones and
 tablets. It is a touch-first fork of SmartTube (the ad-free YouTube app for
 Android TV, MIT-licensed, by yuliskov), rebuilt around a phone-native UI
 instead of a D-pad one. It is not a NewPipe fork.
@@ -79,17 +79,17 @@ Features:
   save-to-playlist, queue, playback stats
 * Shorts is a section you can unpin or hide
 
-Sign-in is optional. NewTube works fully signed-out with local watch history.
+Sign-in is optional. PocketTube works fully signed-out with local watch history.
 If you want subscriptions, history and likes to sync, you can sign in with your
 Google account using YouTube's device-code (TV) flow — no microG and no Google
 Play Services required.
 
-About the NonFreeNet flag: NewTube talks to YouTube's servers, which are a
+About the NonFreeNet flag: PocketTube talks to YouTube's servers, which are a
 proprietary, non-free network service. That is why it carries F-Droid's
 NonFreeNet anti-feature. The app itself is MIT-licensed and contains no ads,
 no tracking and no non-free code of its own.
 
-NewTube is not affiliated with, sponsored by, or endorsed by Google LLC.
+PocketTube is not affiliated with, sponsored by, or endorsed by Google LLC.
 "YouTube" is a trademark of Google LLC.
 
 Built on SmartTube by yuliskov (https://github.com/yuliskov/SmartTube), MIT.

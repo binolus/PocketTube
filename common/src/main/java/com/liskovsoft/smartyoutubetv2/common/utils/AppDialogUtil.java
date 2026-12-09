@@ -108,7 +108,7 @@ public class AppDialogUtil {
 
         dialogPresenter.appendSingleButton(
                 UiOptionItem.from(context.getString(R.string.share_link), optionItem -> {
-                    // NEWTUBE(share): on the phone the menu has done its job once the share sheet opens.
+                    // POCKETTUBE(share): on the phone the menu has done its job once the share sheet opens.
                     if (PhoneUi.isEnabled()) {
                         dialogPresenter.closeDialog();
                     }
@@ -269,7 +269,7 @@ public class AppDialogUtil {
     }
 
     /**
-     * NEWTUBE(background-mode): the phone list (player menu and Settings &gt; General) holds only the
+     * POCKETTUBE(background-mode): the phone list (player menu and Settings &gt; General) holds only the
      * two choices that behave differently on a phone - see {@link PhoneBackgroundMode}. "Disabled"
      * and the "by pressing BACK" rows are gone; a stored value is shown as the choice it acts as
      * and is only rewritten when the user picks a row. Without PiP on the device only the audio row
@@ -378,7 +378,7 @@ public class AppDialogUtil {
         return UiOptionItem.from(
                 context.getString(titleResId),
                 optionItem -> {
-                    // NEWTUBE(buffer-knob): a user pick - remembered so no default alignment overrides it.
+                    // POCKETTUBE(buffer-knob): a user pick - remembered so no default alignment overrides it.
                     playerData.setVideoBufferTypeByUser(context, type);
                     onBufferSelected.run();
                 },
@@ -512,7 +512,7 @@ public class AppDialogUtil {
 
         List<OptionItem> options = new ArrayList<>();
 
-        // NEWTUBE(loudness): up to 100%. The player's volume stops at 1.0, so the 105-300% "boost"
+        // POCKETTUBE(loudness): up to 100%. The player's volume stops at 1.0, so the 105-300% "boost"
         // rows changed nothing; a value saved by one of them plays, and shows, as 100%.
         float current = Math.min(playerData.getPlayerVolume(), 1f);
         for (int scalePercent : Helpers.range(0, 100, 5)) {
@@ -645,7 +645,7 @@ public class AppDialogUtil {
                     playerData.getResizeMode() == pair[1]));
         }
 
-        // NEWTUBE(settings): no 50%-300% list, the phone never implemented it (setZoomPercents is
+        // POCKETTUBE(settings): no 50%-300% list, the phone never implemented it (setZoomPercents is
         // empty); a fit mode picked above clears a percentage stored before.
 
         String videoZoomTitle = context.getString(R.string.video_zoom);
@@ -1102,7 +1102,7 @@ public class AppDialogUtil {
     }
 
     public static void showAddToPlaylistDialog(Context context, Video video, VideoMenuCallback callback, List<PlaylistInfo> playlistInfos, Runnable onFinish) {
-        // NEWTUBE(mobile): an EMPTY list is the signed-out answer, not just the null one - the
+        // POCKETTUBE(mobile): an EMPTY list is the signed-out answer, not just the null one - the
         // service short-circuits /playlist/get_add_to_playlist while signed out because it 401s.
         // An empty list built an empty sheet: a titled dialog with nothing in it and no hint that
         // signing in is what's missing, which reads as "there is no way to save a video".
@@ -1118,7 +1118,7 @@ public class AppDialogUtil {
     }
 
     /**
-     * NEWTUBE(mobile): "New playlist" belongs in the Save sheet, not only in the card menu -
+     * POCKETTUBE(mobile): "New playlist" belongs in the Save sheet, not only in the card menu -
      * on YouTube the save sheet is where you create one, and a user with no playlist yet had
      * nowhere to go from here.
      */
@@ -1192,7 +1192,7 @@ public class AppDialogUtil {
 
         // Handle error: Maximum playlist size exceeded (> 5000 items)
         RxHelper.execute(editObserve, error -> MessageHelpers.showLongMessage(context, error.getMessage()),
-                // NEWTUBE(#36): pinned playlists (Watch later on the You tab) refetch on next visit.
+                // POCKETTUBE(#36): pinned playlists (Watch later on the You tab) refetch on next visit.
                 () -> BrowsePresenter.instance(context).onPlaylistEdited());
     }
 

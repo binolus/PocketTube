@@ -155,7 +155,7 @@ public class VideoGroup {
     }
 
     /**
-     * NEWTUBE(not-interested): one NetPath line per Home shelf (and shelf page) - how many cards
+     * POCKETTUBE(not-interested): one NetPath line per Home shelf (and shelf page) - how many cards
      * carry what "Not interested" / "Don't recommend channel" need: the old per-card feedback
      * tokens, or the long-press panel endpoint that today's TV answers carry instead. No token or
      * endpoint value is logged.
@@ -510,7 +510,7 @@ public class VideoGroup {
         mVideos.add(idx, video);
     }
 
-    /** Whether the user blocked {@code video}'s channel. NEWTUBE(shorts): also autoplay's rule. */
+    /** Whether the user blocked {@code video}'s channel. POCKETTUBE(shorts): also autoplay's rule. */
     static boolean isChannelBlocked(Video video) {
         if (video == null || video.isChapter || GlobalPreferences.context() == null) {
             return false;

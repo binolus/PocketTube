@@ -1,0 +1,517 @@
+> Task :smarttubetv:preBuild UP-TO-DATE
+> Task :smarttubetv:preStmobileDebugBuild UP-TO-DATE
+> Task :smarttubetv:mergeStmobileDebugNativeDebugMetadata NO-SOURCE
+> Task :appupdatechecker2:preBuild UP-TO-DATE
+> Task :appupdatechecker2:preDebugBuild UP-TO-DATE
+> Task :appupdatechecker2:generateDebugResources
+> Task :appupdatechecker2:packageDebugResources
+> Task :appupdatechecker2:processDebugNavigationResources
+> Task :sharedutils:preBuild UP-TO-DATE
+> Task :sharedutils:preDebugBuild UP-TO-DATE
+> Task :sharedutils:generateDebugResources
+> Task :appupdatechecker2:parseDebugLocalResources
+> Task :sharedutils:packageDebugResources
+> Task :sharedutils:processDebugNavigationResources
+> Task :sharedutils:generateDebugBuildConfig
+> Task :sharedutils:javaPreCompileDebug
+> Task :common:preBuild UP-TO-DATE
+> Task :sharedutils:parseDebugLocalResources
+> Task :appupdatechecker2:javaPreCompileDebug
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugBuildConfig
+> Task :common:generateDebugResources
+> Task :sharedutils:generateDebugRFile
+> Task :common:packageDebugResources
+> Task :appupdatechecker2:generateDebugRFile
+> Task :common:processDebugNavigationResources
+> Task :filepicker-lib:preBuild UP-TO-DATE
+> Task :filepicker-lib:preDebugBuild UP-TO-DATE
+> Task :filepicker-lib:generateDebugResources
+> Task :common:parseDebugLocalResources
+> Task :filepicker-lib:packageDebugResources
+> Task :filepicker-lib:processDebugNavigationResources
+> Task :mediaserviceinterfaces:preBuild UP-TO-DATE
+> Task :mediaserviceinterfaces:preDebugBuild UP-TO-DATE
+> Task :mediaserviceinterfaces:generateDebugResources
+> Task :mediaserviceinterfaces:packageDebugResources
+> Task :filepicker-lib:parseDebugLocalResources
+> Task :mediaserviceinterfaces:processDebugNavigationResources
+> Task :slidableactivity:preBuild UP-TO-DATE
+> Task :slidableactivity:preDebugBuild UP-TO-DATE
+> Task :slidableactivity:generateDebugResources
+> Task :mediaserviceinterfaces:parseDebugLocalResources
+> Task :slidableactivity:packageDebugResources
+> Task :slidableactivity:processDebugNavigationResources
+> Task :j2v8:preBuild UP-TO-DATE
+> Task :j2v8:preDebugBuild UP-TO-DATE
+> Task :slidableactivity:parseDebugLocalResources
+> Task :mediaserviceinterfaces:generateDebugRFile
+> Task :j2v8:generateDebugResources
+> Task :filepicker-lib:generateDebugRFile
+> Task :j2v8:packageDebugResources
+> Task :j2v8:processDebugNavigationResources
+> Task :youtubeapi:preBuild UP-TO-DATE
+> Task :youtubeapi:preDebugBuild UP-TO-DATE
+> Task :slidableactivity:generateDebugRFile
+> Task :youtubeapi:generateDebugResources
+> Task :j2v8:parseDebugLocalResources
+> Task :j2v8:generateDebugRFile
+> Task :youtubeapi:packageDebugResources
+> Task :youtubeapi:processDebugNavigationResources
+> Task :youtubeapi:parseDebugLocalResources
+> Task :filepicker-lib:compileDebugKotlin NO-SOURCE
+> Task :filepicker-lib:javaPreCompileDebug
+> Task :mediaserviceinterfaces:javaPreCompileDebug
+> Task :youtubeapi:generateDebugRFile
+> Task :sharedutils:compileDebugKotlin
+
+> Task :filepicker-lib:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :sharedutils:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :sharedutils:bundleLibCompileToJarDebug
+> Task :appupdatechecker2:compileDebugKotlin NO-SOURCE
+> Task :common:generateDebugRFile
+
+> Task :appupdatechecker2:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :appupdatechecker2:bundleLibCompileToJarDebug
+> Task :filepicker-lib:bundleLibCompileToJarDebug
+> Task :mediaserviceinterfaces:compileDebugKotlin NO-SOURCE
+> Task :mediaserviceinterfaces:compileDebugJavaWithJavac
+> Task :slidableactivity:compileDebugKotlin NO-SOURCE
+> Task :mediaserviceinterfaces:bundleLibCompileToJarDebug
+> Task :slidableactivity:javaPreCompileDebug
+> Task :j2v8:compileDebugKotlin NO-SOURCE
+
+> Task :slidableactivity:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :j2v8:javaPreCompileDebug
+> Task :youtubeapi:javaPreCompileDebug
+> Task :slidableactivity:bundleLibCompileToJarDebug
+
+> Task :j2v8:compileDebugJavaWithJavac
+Note: D:\opencode\PocketTube\SharedModules\j2v8\src\main\java\com\eclipsesource\v8\utils\V8ObjectUtils.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :doubletapplayerview-media3:preBuild UP-TO-DATE
+> Task :doubletapplayerview-media3:preDebugBuild UP-TO-DATE
+> Task :common:javaPreCompileDebug
+> Task :doubletapplayerview-media3:generateDebugResources
+> Task :j2v8:bundleLibCompileToJarDebug
+> Task :doubletapplayerview-media3:packageDebugResources
+> Task :doubletapplayerview-media3:processDebugNavigationResources
+> Task :sabr-media3:preBuild UP-TO-DATE
+> Task :sabr-media3:preDebugBuild UP-TO-DATE
+> Task :doubletapplayerview-media3:javaPreCompileDebug
+> Task :sabr-media3:generateDebugResources
+> Task :doubletapplayerview-media3:parseDebugLocalResources
+> Task :sabr-media3:packageDebugResources
+> Task :sabr-media3:processDebugNavigationResources
+> Task :doubletapplayerview-media3:generateDebugRFile
+> Task :sabr-media3:parseDebugLocalResources
+
+> Task :sabr-media3:generateSabrProto
+sabr/videostreaming/streamer_context.proto:5:1: warning: Import sabr/videostreaming/playback_cookie.proto is unused.
+
+> Task :sabr-media3:javaPreCompileDebug
+> Task :sabr-media3:generateDebugRFile
+> Task :smarttubetv:generateStmobileDebugBuildConfig
+> Task :sabr-media3:compileDebugKotlin NO-SOURCE
+> Task :doubletapplayerview-media3:compileDebugKotlin
+
+Note: D:\opencode\PocketTube\sabr-media3\src\main\java\com\pockettube\sabr\SabrMediaSource.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+> Task :sabr-media3:compileDebugJavaWithJavac
+
+> Task :doubletapplayerview-media3:compileDebugJavaWithJavac
+> Task :doubletapplayerview-media3:bundleLibCompileToJarDebug
+> Task :smarttubetv:generateStmobileDebugResources
+> Task :sabr-media3:bundleLibCompileToJarDebug
+> Task :smarttubetv:packageStmobileDebugResources
+> Task :smarttubetv:processStmobileDebugNavigationResources
+> Task :appupdatechecker2:generateDebugAssets UP-TO-DATE
+> Task :smarttubetv:javaPreCompileStmobileDebug
+> Task :appupdatechecker2:mergeDebugAssets
+> Task :common:generateDebugAssets UP-TO-DATE
+> Task :common:mergeDebugAssets
+> Task :doubletapplayerview-media3:generateDebugAssets UP-TO-DATE
+> Task :doubletapplayerview-media3:mergeDebugAssets
+> Task :filepicker-lib:generateDebugAssets UP-TO-DATE
+> Task :filepicker-lib:mergeDebugAssets
+> Task :j2v8:generateDebugAssets UP-TO-DATE
+> Task :j2v8:mergeDebugAssets
+> Task :mediaserviceinterfaces:generateDebugAssets UP-TO-DATE
+> Task :mediaserviceinterfaces:mergeDebugAssets
+> Task :sabr-media3:generateDebugAssets UP-TO-DATE
+> Task :sabr-media3:generateSabrLegalAssets
+> Task :sabr-media3:mergeDebugAssets
+> Task :sharedutils:generateDebugAssets UP-TO-DATE
+> Task :sharedutils:mergeDebugAssets
+> Task :slidableactivity:generateDebugAssets UP-TO-DATE
+> Task :slidableactivity:mergeDebugAssets
+> Task :smarttubetv:generateStmobileDebugAssets UP-TO-DATE
+> Task :youtubeapi:generateDebugAssets UP-TO-DATE
+> Task :smarttubetv:parseStmobileDebugLocalResources
+> Task :youtubeapi:mergeDebugAssets
+> Task :smarttubetv:mergeStmobileDebugAssets
+> Task :smarttubetv:generateStmobileDebugRFile
+> Task :smarttubetv:compressStmobileDebugAssets
+> Task :smarttubetv:generateStmobileDebugGlobalSynthetics
+> Task :smarttubetv:desugarStmobileDebugFileDependencies
+> Task :smarttubetv:checkStmobileDebugDuplicateClasses
+> Task :appupdatechecker2:bundleLibRuntimeToDirDebug
+> Task :mediaserviceinterfaces:bundleLibRuntimeToDirDebug
+> Task :filepicker-lib:bundleLibRuntimeToDirDebug
+> Task :sharedutils:bundleLibRuntimeToDirDebug
+> Task :doubletapplayerview-media3:bundleLibRuntimeToDirDebug
+> Task :appupdatechecker2:mapDebugSourceSetPaths
+> Task :slidableactivity:bundleLibRuntimeToDirDebug
+> Task :j2v8:bundleLibRuntimeToDirDebug
+> Task :appupdatechecker2:compileDebugLibraryResources
+> Task :common:mapDebugSourceSetPaths
+> Task :doubletapplayerview-media3:mapDebugSourceSetPaths
+> Task :sabr-media3:bundleLibRuntimeToDirDebug
+> Task :filepicker-lib:mapDebugSourceSetPaths
+> Task :doubletapplayerview-media3:compileDebugLibraryResources
+> Task :j2v8:mapDebugSourceSetPaths
+> Task :j2v8:compileDebugLibraryResources
+> Task :mediaserviceinterfaces:mapDebugSourceSetPaths
+> Task :mediaserviceinterfaces:compileDebugLibraryResources
+> Task :sabr-media3:mapDebugSourceSetPaths
+> Task :sabr-media3:compileDebugLibraryResources
+> Task :sharedutils:mapDebugSourceSetPaths
+> Task :slidableactivity:mapDebugSourceSetPaths
+> Task :appupdatechecker2:writeDebugAarMetadata
+> Task :common:writeDebugAarMetadata
+> Task :slidableactivity:compileDebugLibraryResources
+> Task :doubletapplayerview-media3:writeDebugAarMetadata
+> Task :j2v8:writeDebugAarMetadata
+> Task :filepicker-lib:compileDebugLibraryResources
+> Task :filepicker-lib:writeDebugAarMetadata
+> Task :common:compileDebugLibraryResources
+> Task :mediaserviceinterfaces:writeDebugAarMetadata
+> Task :sabr-media3:writeDebugAarMetadata
+> Task :sharedutils:writeDebugAarMetadata
+> Task :sharedutils:compileDebugLibraryResources
+> Task :youtubeapi:writeDebugAarMetadata
+> Task :slidableactivity:writeDebugAarMetadata
+> Task :smarttubetv:mapStmobileDebugSourceSetPaths
+> Task :smarttubetv:compileStmobileDebugNavigationResources
+> Task :smarttubetv:checkStmobileDebugAarMetadata
+
+> Task :smarttubetv:mergeStmobileDebugResources
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hi\values-hi.xml:56:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-zh\values-zh.xml:74:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ar\values-ar.xml:75:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hr\values-hr.xml:54:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-in\values-in.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hr\values-hr.xml:333:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hr\values-hr.xml:334:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hr\values-hr.xml:335:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-zh\values-zh.xml:539:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-zh\values-zh.xml:540:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-zh\values-zh.xml:541:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hu\values-hu.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hu\values-hu.xml:512:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hu\values-hu.xml:513:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hu\values-hu.xml:514:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hi\values-hi.xml:382:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ar\values-ar.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hi\values-hi.xml:383:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ar\values-ar.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ar\values-ar.xml:522:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-in\values-in.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ja\values-ja.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-in\values-in.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-in\values-in.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ja\values-ja.xml:512:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ja\values-ja.xml:513:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ja\values-ja.xml:514:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pt-rPT\values-pt-rPT.xml:66:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sq\values-sq.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sr\values-sr.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sq\values-sq.xml:486:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sq\values-sq.xml:487:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sq\values-sq.xml:488:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pt-rPT\values-pt-rPT.xml:503:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pt-rPT\values-pt-rPT.xml:504:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pt-rPT\values-pt-rPT.xml:505:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-hi\values-hi.xml:384:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ro\values-ro.xml:83:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sr\values-sr.xml:487:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sr\values-sr.xml:488:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sr\values-sr.xml:489:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+
+> Task :smarttubetv:createStmobileDebugCompatibleScreenManifests
+> Task :appupdatechecker2:extractDeepLinksDebug
+> Task :common:extractDeepLinksDebug
+> Task :doubletapplayerview-media3:extractDeepLinksDebug
+> Task :appupdatechecker2:processDebugManifest
+> Task :common:processDebugManifest
+> Task :filepicker-lib:extractDeepLinksDebug
+> Task :doubletapplayerview-media3:processDebugManifest
+> Task :j2v8:extractDeepLinksDebug
+> Task :mediaserviceinterfaces:extractDeepLinksDebug
+> Task :j2v8:processDebugManifest
+> Task :filepicker-lib:processDebugManifest
+> Task :sabr-media3:extractDeepLinksDebug
+> Task :mediaserviceinterfaces:processDebugManifest
+> Task :sharedutils:extractDeepLinksDebug
+> Task :sabr-media3:processDebugManifest
+> Task :slidableactivity:extractDeepLinksDebug
+> Task :sharedutils:processDebugManifest
+> Task :slidableactivity:processDebugManifest
+> Task :smarttubetv:extractDeepLinksStmobileDebug
+> Task :youtubeapi:extractDeepLinksDebug
+> Task :youtubeapi:processDebugManifest
+> Task :youtubeapi:mapDebugSourceSetPaths
+> Task :smarttubetv:processStmobileDebugMainManifest
+> Task :smarttubetv:processStmobileDebugManifest
+> Task :youtubeapi:compileDebugLibraryResources
+> Task :appupdatechecker2:processDebugJavaRes NO-SOURCE
+> Task :doubletapplayerview-media3:processDebugJavaRes
+> Task :filepicker-lib:processDebugJavaRes NO-SOURCE
+> Task :j2v8:processDebugJavaRes
+> Task :mediaserviceinterfaces:processDebugJavaRes NO-SOURCE
+> Task :sabr-media3:processDebugJavaRes NO-SOURCE
+> Task :sharedutils:processDebugJavaRes
+> Task :slidableactivity:processDebugJavaRes NO-SOURCE
+> Task :appupdatechecker2:mergeDebugJniLibFolders
+> Task :appupdatechecker2:mergeDebugNativeLibs NO-SOURCE
+> Task :appupdatechecker2:copyDebugJniLibsProjectOnly
+> Task :common:mergeDebugJniLibFolders
+> Task :common:mergeDebugNativeLibs NO-SOURCE
+> Task :common:copyDebugJniLibsProjectOnly
+> Task :doubletapplayerview-media3:mergeDebugJniLibFolders
+> Task :doubletapplayerview-media3:mergeDebugNativeLibs NO-SOURCE
+> Task :doubletapplayerview-media3:copyDebugJniLibsProjectOnly
+> Task :filepicker-lib:mergeDebugJniLibFolders
+> Task :filepicker-lib:mergeDebugNativeLibs NO-SOURCE
+> Task :filepicker-lib:copyDebugJniLibsProjectOnly
+
+> Task :smarttubetv:mergeStmobileDebugResources
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-de\values-de.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-iw\values-iw.xml:75:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-de\values-de.xml:504:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-de\values-de.xml:505:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-de\values-de.xml:506:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sl\values-sl.xml:37:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-lt\values-lt.xml:49:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pt-rBR\values-pt-rBR.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values\values.xml:339:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-lt\values-lt.xml:282:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-lt\values-lt.xml:283:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pt-rBR\values-pt-rBR.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pt-rBR\values-pt-rBR.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-lt\values-lt.xml:284:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pt-rBR\values-pt-rBR.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ro\values-ro.xml:535:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ro\values-ro.xml:536:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ro\values-ro.xml:537:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-da\values-da.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-it\values-it.xml:78:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-tr\values-tr.xml:78:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-da\values-da.xml:486:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-da\values-da.xml:487:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-da\values-da.xml:488:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-it\values-it.xml:527:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-it\values-it.xml:528:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-it\values-it.xml:529:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-tr\values-tr.xml:525:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-tr\values-tr.xml:526:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-tr\values-tr.xml:527:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values\values.xml:810:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values\values.xml:811:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-iw\values-iw.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-iw\values-iw.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-iw\values-iw.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values\values.xml:812:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-et\values-et.xml:59:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-et\values-et.xml:420:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-gl-rES\values-gl-rES.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-et\values-et.xml:421:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-et\values-et.xml:422:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-gl-rES\values-gl-rES.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-gl-rES\values-gl-rES.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-gl-rES\values-gl-rES.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-bg\values-bg.xml:58:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fa-rIR\values-fa-rIR.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-te\values-te.xml:13:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fi\values-fi.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fa-rIR\values-fa-rIR.xml:476:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fa-rIR\values-fa-rIR.xml:477:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fa-rIR\values-fa-rIR.xml:478:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-el\values-el.xml:66:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pl\values-pl.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-el\values-el.xml:496:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-el\values-el.xml:497:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-el\values-el.xml:498:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-az\values-az.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-vi\values-vi.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fi\values-fi.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fi\values-fi.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fi\values-fi.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-vi\values-vi.xml:511:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-az\values-az.xml:497:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-vi\values-vi.xml:512:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-az\values-az.xml:498:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-vi\values-vi.xml:513:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-az\values-az.xml:499:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ca\values-ca.xml:54:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ca\values-ca.xml:348:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ca\values-ca.xml:349:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ca\values-ca.xml:350:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ru\values-ru.xml:79:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-cs\values-cs.xml:78:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-bg\values-bg.xml:399:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-bg\values-bg.xml:400:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-bg\values-bg.xml:401:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ru\values-ru.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ru\values-ru.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ru\values-ru.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pl\values-pl.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pl\values-pl.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-pl\values-pl.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sk\values-sk.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sk\values-sk.xml:504:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sk\values-sk.xml:505:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sk\values-sk.xml:506:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sv\values-sv.xml:66:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sv\values-sv.xml:496:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sv\values-sv.xml:497:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-sv\values-sv.xml:498:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ko\values-ko.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ko\values-ko.xml:492:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ko\values-ko.xml:493:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-ko\values-ko.xml:494:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-th\values-th.xml:37:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-zh-rTW\values-zh-rTW.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-zh-rTW\values-zh-rTW.xml:504:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fr\values-fr.xml:70:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-cs\values-cs.xml:523:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-zh-rTW\values-zh-rTW.xml:505:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-zh-rTW\values-zh-rTW.xml:506:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-cs\values-cs.xml:524:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-cs\values-cs.xml:525:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fr\values-fr.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fr\values-fr.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-fr\values-fr.xml:521:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-he\values-he.xml:75:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-es\values-es.xml:82:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-nb\values-nb.xml:65:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-he\values-he.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-he\values-he.xml:519:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-he\values-he.xml:520:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-nb\values-nb.xml:485:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-nb\values-nb.xml:486:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-nb\values-nb.xml:487:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-es\values-es.xml:547:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-es\values-es.xml:548:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-es\values-es.xml:549:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-uk\values-uk.xml:79:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-uk\values-uk.xml:516:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-uk\values-uk.xml:517:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-uk\values-uk.xml:518:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-nl\values-nl.xml:67:4: Multiple substitutions specified in non-positional format of string resource string/auto_frame_rate_applying. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-nl\values-nl.xml:498:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_error. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-nl\values-nl.xml:499:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_start. Did you mean to add the formatted="false" attribute?
+D:\opencode\PocketTube\common\build\intermediates\packaged_res\debug\packageDebugResources\values-nl\values-nl.xml:500:4: Multiple substitutions specified in non-positional format of string resource string/proxy_test_status. Did you mean to add the formatted="false" attribute?
+
+> Task :j2v8:mergeDebugJniLibFolders
+> Task :mediaserviceinterfaces:mergeDebugJniLibFolders
+> Task :mediaserviceinterfaces:mergeDebugNativeLibs NO-SOURCE
+> Task :mediaserviceinterfaces:copyDebugJniLibsProjectOnly
+> Task :sabr-media3:mergeDebugJniLibFolders
+> Task :sabr-media3:mergeDebugNativeLibs NO-SOURCE
+> Task :sabr-media3:copyDebugJniLibsProjectOnly
+> Task :sharedutils:mergeDebugJniLibFolders
+> Task :sharedutils:mergeDebugNativeLibs NO-SOURCE
+> Task :sharedutils:copyDebugJniLibsProjectOnly
+> Task :smarttubetv:processStmobileDebugManifestForPackage
+> Task :slidableactivity:mergeDebugJniLibFolders
+> Task :slidableactivity:mergeDebugNativeLibs NO-SOURCE
+> Task :slidableactivity:copyDebugJniLibsProjectOnly
+> Task :smarttubetv:mergeStmobileDebugJniLibFolders
+> Task :youtubeapi:mergeDebugJniLibFolders
+> Task :youtubeapi:mergeDebugNativeLibs NO-SOURCE
+> Task :youtubeapi:copyDebugJniLibsProjectOnly
+> Task :smarttubetv:validateSigningStmobileDebug
+> Task :smarttubetv:writeStmobileDebugAppMetadata
+> Task :smarttubetv:writeStmobileDebugSigningConfigVersions
+> Task :smarttubetv:mergeExtDexStmobileDebug
+> Task :j2v8:mergeDebugNativeLibs
+> Task :j2v8:copyDebugJniLibsProjectOnly
+> Task :smarttubetv:mergeStmobileDebugNativeLibs
+
+> Task :smarttubetv:stripStmobileDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libconscrypt_jni.so, libcronet.143.0.7445.0.so, libglide-webp.so, libj2v8.so. Run with --info option to learn more.
+
+> Task :youtubeapi:compileDebugKotlin
+w: file:///D:/opencode/PocketTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenV8.kt:350:13 Condition is always 'false'.
+w: file:///D:/opencode/PocketTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView.kt:357:13 Condition is always 'false'.
+w: file:///D:/opencode/PocketTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView2.kt:365:13 Condition is always 'false'.
+w: file:///D:/opencode/PocketTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView3.kt:367:13 Condition is always 'false'.
+
+> Task :smarttubetv:processStmobileDebugResources
+
+> Task :youtubeapi:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :youtubeapi:bundleLibCompileToJarDebug
+> Task :youtubeapi:processDebugJavaRes
+> Task :common:compileDebugKotlin
+> Task :youtubeapi:bundleLibRuntimeToDirDebug
+
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+> Task :common:compileDebugJavaWithJavac
+
+> Task :common:bundleLibCompileToJarDebug
+> Task :smarttubetv:compileStmobileDebugKotlin NO-SOURCE
+> Task :common:bundleLibRuntimeToDirDebug
+
+> Task :smarttubetv:compileStmobileDebugJavaWithJavac
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+Note: [1] Wrote GeneratedAppGlideModule with: [com.bumptech.glide.integration.webp.WebpGlideLibraryModule]
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+4 warnings
+
+> Task :smarttubetv:dexBuilderStmobileDebug
+> Task :common:processDebugJavaRes
+> Task :smarttubetv:processStmobileDebugJavaRes
+> Task :smarttubetv:mergeProjectDexStmobileDebug
+> Task :smarttubetv:mergeStmobileDebugJavaResource
+> Task :smarttubetv:mergeLibDexStmobileDebug
+> Task :smarttubetv:packageStmobileDebug
+> Task :smarttubetv:createStmobileDebugApkListingFileRedirect
+> Task :smarttubetv:copyRenamedApksForStmobileDebug
+> Task :smarttubetv:assembleStmobileDebug
+
+[Incubating] Problems report is available at: file:///D:/opencode/PocketTube/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 43s
+222 actionable tasks: 222 executed

@@ -48,7 +48,7 @@ No client, credential, visitor-source, or token policy was changed in this round
 
 ## Controlled matrix
 
-Pixel 9, Android app `io.github.aleixrodriala.arc`, debug arm64 build, Media3
+Pixel 9, Android app `io.github.binolus.pockettube`, debug arm64 build, Media3
 1.10.1, cellular 5G, thermal status 0 at checks. Only the Pixel was targeted.
 Three fixed video IDs: `Fo89b8zAIE4`, `u_vnA6nlDvs`, `yi0PiY1i3XU`.
 Both arms requested **t=1s** to avoid different saved-history positions. Media
@@ -131,7 +131,7 @@ is **unvalidated**, and the production default remains 1000 ms.
 ## PiP and final device state
 
 The floating video reported during the first exploratory run belonged to
-`app.revanced.android.youtube`, not a second NewTube player. An incorrectly
+`app.revanced.android.youtube`, not a second PocketTube player. An incorrectly
 quoted ad-hoc adb URL let Android resolve the link in that other app. The user
 dismissed its PiP. That contaminated exploratory run was discarded.
 
@@ -139,8 +139,8 @@ The reusable harness quotes Android's second shell, verifies the activity's
 package, and refuses to start while any pinned task is present. Regression
 tests cover the URL ampersand retaining the package restriction.
 
-Later, NewTube's own HOME → PiP → open another video flow passed: one pinned
-NewTube activity expanded into the selected video, decoded first frame 621 ms,
+Later, PocketTube's own HOME → PiP → open another video flow passed: one pinned
+PocketTube activity expanded into the selected video, decoded first frame 621 ms,
 one playback activity, and no remaining pinned task. Screenshots confirmed the
 selected video's header and picture. No duplicate-player PiP bug was reproduced.
 
@@ -167,9 +167,9 @@ a coverage gap; helper tests do not substitute for those lifecycle scenarios.
 ```sh
 ./gradlew :smarttubetv:assembleStmobileDebug \
   :smarttubetv:testStmobileDebugUnitTest \
-  --tests 'com.newtube.mobile.player.*' \
-  --tests 'com.newtube.mobile.SessionWarmupGateTest' \
-  --tests 'com.newtube.mobile.ui.playback.*' \
+  --tests 'com.pockettube.mobile.player.*' \
+  --tests 'com.pockettube.mobile.SessionWarmupGateTest' \
+  --tests 'com.pockettube.mobile.ui.playback.*' \
   :common:testDebugUnitTest --tests '*VideoStateControllerPositionTest'
 python3 -m unittest discover -s tools -p 'test_playback_benchmark.py' -v
 python3 tools/playback-benchmark.py --serial <PIXEL_SERIAL> \
@@ -203,4 +203,4 @@ uncommitted on `main`; submodules were not changed.
 
 Final rebuilt APK SHA-256 (installed with data preserved and verified on-device):
 `671bdddd172980ba33406b62ce6715defdc96334e266ef469e059682870ede80`.
-Handoff leaves NewTube's browse activity foreground with no pinned task.
+Handoff leaves PocketTube's browse activity foreground with no pinned task.

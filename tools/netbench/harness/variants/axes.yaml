@@ -54,7 +54,7 @@ axes:
         pages_config:
           home: {cookies: {SOCS: CAI}}
 
-  # devicePlaybackCapabilities.supportXhr (NewTube sends true on every non-TV client except
+  # devicePlaybackCapabilities.supportXhr (PocketTube sends true on every non-TV client except
   # WEB_EMBED; yt-dlp sends no devicePlaybackCapabilities block at all).
   xhr:
     "true":
@@ -73,7 +73,7 @@ axes:
     plus001: {tags: {sts: player+001}, sts: player+001}
     none: {tags: {sts: none}, sts: none}
 
-  # clientScreen (NewTube: WATCH everywhere but TV_EMBED; yt-dlp's embedded test uses EMBED).
+  # clientScreen (PocketTube: WATCH everywhere but TV_EMBED; yt-dlp's embedded test uses EMBED).
   # client_overrides applies even when a page context replaced `client` (ytdlp-*).
   screen:
     WATCH: {tags: {context: clientScreen=WATCH}, client_overrides: {clientScreen: WATCH}}

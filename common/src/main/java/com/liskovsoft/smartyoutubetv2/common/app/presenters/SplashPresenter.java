@@ -98,7 +98,7 @@ public class SplashPresenter extends BasePresenter<SplashView> {
     }
 
     /**
-     * NEWTUBE(share-link): a cold share-link open used to reach PlaybackPresenter.openVideo - where
+     * POCKETTUBE(share-link): a cold share-link open used to reach PlaybackPresenter.openVideo - where
      * the format fetch starts - only after the rest of Splash's one-time setup (the watch-history
      * restore, stream reminders, remote-control service, account checks): Pixel 9 release logs put
      * the in-app "tap" ~65 ms after SplashActivity.onCreate. The /player request needs none of that,
@@ -271,7 +271,7 @@ public class SplashPresenter extends BasePresenter<SplashView> {
 
             if (channelId != null) {
                 ChannelPresenter channelPresenter = ChannelPresenter.instance(getContext());
-                // NEWTUBE: a link has only an id; drop the card a previous channel was opened
+                // POCKETTUBE: a link has only an id; drop the card a previous channel was opened
                 // from, or the page takes that channel's name (the view names it once loaded).
                 channelPresenter.setChannel(null);
                 channelPresenter.openChannel(channelId);
@@ -343,7 +343,7 @@ public class SplashPresenter extends BasePresenter<SplashView> {
         // Should come last
         mIntentChain.add(intent -> {
             ViewManager viewManager = getViewManager();
-            // NEWTUBE(boot-prefetch): Home is about to open - start its first /browse now instead
+            // POCKETTUBE(boot-prefetch): Home is about to open - start its first /browse now instead
             // of after the Browse Activity has been created (see BrowsePresenter.prefetchBootSection).
             if (BrowsePresenter.isBootPrefetchEnabled()) {
                 BrowsePresenter.instance(getContext()).prefetchBootSection();

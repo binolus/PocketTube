@@ -1,4 +1,4 @@
-☎️ NEWTUBE 1.10.1 — EDICIÓN GILA
+☎️ POCKETTUBE 1.10.1 — EDICIÓN GILA
 
 —¿Oiga? ¿Es YouTube? Que se ponga el vídeo.
 —…
@@ -17,11 +17,11 @@ Medido en un Pixel 9, la versión de antes contra esta:
 La app abre antes, el Inicio se llena antes y ya no hace ese pantallazo en blanco al cambiar las tarjetas viejas por las nuevas. Y Android la deja optimizada al instalar, no a la noche siguiente.
 
 📶 CUANDO LA RED VA MAL
-Hay redes móviles que se atascan con algunos servidores de vídeo de YouTube. Antes te tocaba esperar, vídeo tras vídeo. Ahora NewTube cambia de camino en la misma petición, se apunta qué operador hace eso (aunque cierres la app) y los siguientes vídeos van directos por donde funciona. Cuando vuelve a ir bien, se le olvida. Como a mi cuñado lo que me debe.
+Hay redes móviles que se atascan con algunos servidores de vídeo de YouTube. Antes te tocaba esperar, vídeo tras vídeo. Ahora PocketTube cambia de camino en la misma petición, se apunta qué operador hace eso (aunque cierres la app) y los siguientes vídeos van directos por donde funciona. Cuando vuelve a ir bien, se le olvida. Como a mi cuñado lo que me debe.
 Sin conexión, el reproductor espera a que vuelva la red y lo intenta una vez, en vez de insistir como un vendedor de enciclopedias.
 
 🤖 «CONFIRMA QUE NO ERES UN BOT»
-Cuando YouTube se pone así, si tienes la sesión iniciada NewTube tira por una ruta de tele con tu cuenta y reproduce. Y se acuerda del bloqueo, en vez de preguntar a todo el mundo en cada vídeo. Los vídeos con restricción de edad, igual, si tu cuenta puede verlos.
+Cuando YouTube se pone así, si tienes la sesión iniciada PocketTube tira por una ruta de tele con tu cuenta y reproduce. Y se acuerda del bloqueo, en vez de preguntar a todo el mundo en cada vídeo. Los vídeos con restricción de edad, igual, si tu cuenta puede verlos.
 
 🎨 REPASO DE LA INTERFAZ
 • Avisos propios de la app, con «Deshacer» o «Ver», que no tapan el minirreproductor.
@@ -33,7 +33,7 @@ Cuando YouTube se pone así, si tienes la sesión iniciada NewTube tira por una 
 • Fuera de Ajustes: Frecuencia de fotogramas automática y Control remoto, que son cosas de tele.
 
 🥃 LA LETRA PEQUEÑA
-La primera vez que tu operador se atasca, ese vídeo aún tarda unos 7-8 s mientras NewTube lo aprende. Si eliges la misma descarga dos veces mientras baja, se pone dos veces en cola. Y YouTube sigue diciendo que no a algunos vídeos y cuentas; eso no lo arregla ni una llamada al enemigo.
+La primera vez que tu operador se atasca, ese vídeo aún tarda unos 7-8 s mientras PocketTube lo aprende. Si eliges la misma descarga dos veces mientras baja, se pone dos veces en cola. Y YouTube sigue diciendo que no a algunos vídeos y cuentas; eso no lo arregla ni una llamada al enemigo.
 
 Adjunto el APK firmado para ARM64, como siempre. Android 7 o superior. Instálalo encima del anterior, sin desinstalar ni borrar datos.
 

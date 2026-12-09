@@ -1,6 +1,6 @@
 > Copied from a private working folder on 2026-09-28: the tools it names (harness, appbench, recap, proxy, corpus) now live in `tools/netbench/`; the raw results and logs it cites are not in the repo.
 
-# NewTube /player engine inventory (ground truth for the source benchmark)
+# PocketTube /player engine inventory (ground truth for the source benchmark)
 
 Written 2026-09-28 by reading the code, READ-ONLY. Nothing was built or run in the repo.
 
@@ -8,7 +8,7 @@ Written 2026-09-28 by reading the code, READ-ONLY. Nothing was built or run in t
 - `MediaServiceCore` (MSC) at `795091f7`, plus the **uncommitted WEB_EMBED work** in 9 main and 3 test files.
 - `[WT]` marks a value or behaviour that the uncommitted working tree changed. The HEAD value is given next to it.
 - `[inferred]` marks a conclusion drawn from code or logs that no test or measurement confirms.
-- Paths are relative to `MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/` unless they start with `smarttubetv/`, `common/` or `~`. `VIS` = `videoinfo/V2/VideoInfoService.java`. `QB` = `common/helpers/QueryBuilder.kt`. `AC` = `common/helpers/AppClient.kt`. `MMA` = `smarttubetv/src/stmobile/java/com/newtube/mobile/MobileMainApplication.java`.
+- Paths are relative to `MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/` unless they start with `smarttubetv/`, `common/` or `~`. `VIS` = `videoinfo/V2/VideoInfoService.java`. `QB` = `common/helpers/QueryBuilder.kt`. `AC` = `common/helpers/AppClient.kt`. `MMA` = `smarttubetv/src/stmobile/java/com/pockettube/mobile/MobileMainApplication.java`.
 - Several source files are CRLF, and logcat dumps contain NUL bytes, so use `grep -a`.
 
 ---
@@ -441,7 +441,7 @@ Commits are from `git log --author=Aleix` in MSC and the `MobileMainApplication`
 
 **ANDROID_REEL**
 - In the upstream ring ("doesn't require pot and cipher"). Upstream now comments it out ("hangs on all engines").
-- No NewTube-specific evidence found. Pixel 2026-09-28: `OK usableAdaptive=0 sabr=y`.
+- No PocketTube-specific evidence found. Pixel 2026-09-28: `OK usableAdaptive=0 sabr=y`.
 
 **ANDROID, ANDROID_SDK_LESS, WEB_CREATOR, WEB_MUSIC, TV_KIDS, INITIAL**
 - Never on the phone ring.
@@ -503,7 +503,7 @@ Status key: "stands" = no contradicting evidence found; "re-test" = measured wit
 - `common/helpers/QueryBuilderTimestampTest.java` has a `ShadowAppService` that supplies sts, visitor and cpn with no network.
 - `VideoInfoBotWallTest.java:770-835` has `ShadowTokenGate` (it disables `PoTokenGate`'s static WebView init) and `ShadowWalk`.
 - `VideoInfoVisitorScopeTest.java` seeds the persisted app info via `MediaServiceData.setAppInfo(AppInfoCached.fromString(...))`.
-- `videoinfo/bench/PlayerOpenCpuBenchTest.java` is an env-gated opt-in test (`NEWTUBE_BENCH_DIR`).
+- `videoinfo/bench/PlayerOpenCpuBenchTest.java` is an env-gated opt-in test (`POCKETTUBE_BENCH_DIR`).
 
 **What the dumper must do:**
 1. Set the phone gates it depends on:

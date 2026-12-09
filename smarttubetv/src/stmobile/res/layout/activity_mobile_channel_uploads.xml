@@ -22,14 +22,14 @@
     android:id="@+id/mobile_channel_uploads_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/newtubeColorBackground"
+    android:background="?attr/pockettubeColorBackground"
     android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/mobile_channel_uploads_toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/mobile_title_bar_height"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/pockettubeColorBackground"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -90,7 +90,7 @@
         <!-- Pull-to-refresh reloads the list (ChannelUploadsPresenter.reload), like Home; the items
              on screen stay until fresh ones land. Also the retry gesture over the failure state,
              which doesn't consume touches. -->
-        <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
+        <com.pockettube.mobile.ui.common.HapticSwipeRefreshLayout
             android:id="@+id/mobile_channel_uploads_swipe"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -105,7 +105,7 @@
                 android:scrollbars="vertical"
                 tools:listitem="@layout/item_video_card" />
 
-        </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
+        </com.pockettube.mobile.ui.common.HapticSwipeRefreshLayout>
 
         <!-- First page failed / came back empty: message + Try again (PageLoadState). The grid
              (and with it the playlist header row) is GONE while this shows. -->

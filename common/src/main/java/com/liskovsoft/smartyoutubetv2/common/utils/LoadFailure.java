@@ -18,7 +18,7 @@ import java.net.UnknownHostException;
 import javax.net.ssl.SSLException;
 
 /**
- * NEWTUBE(page-load-errors): why a page's FIRST load put nothing on screen, in the three shapes a
+ * POCKETTUBE(page-load-errors): why a page's FIRST load put nothing on screen, in the three shapes a
  * phone user can act on. The channel and uploads/playlist pages used to log the failure and leave
  * a blank grid with no message and no retry - the "nothing loads" reports.
  *

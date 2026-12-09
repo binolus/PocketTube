@@ -4,7 +4,7 @@
         <profileable android:shell="true" />
         <!-- Shell-controlled fixture exists only in the non-distribution benchmark variant. -->
         <activity
-            android:name="com.newtube.mobile.player.BenchmarkPlaybackActivity"
+            android:name="com.pockettube.mobile.player.BenchmarkPlaybackActivity"
             android:exported="true"
             android:permission="android.permission.DUMP"
             android:theme="@android:style/Theme.Material.NoActionBar"

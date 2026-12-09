@@ -1,23 +1,23 @@
-# [APP][5.0+] NewTube — SmartTube for your Android phone (open-source, MIT)
+# [APP][5.0+] PocketTube — SmartTube for your Android phone (open-source, MIT)
 
-*Posted by the NewTube devs. Full disclosure up front: we make this. Not affiliated with Google, YouTube, or the upstream SmartTube project — this is a fork, credited below.*
+*Posted by the PocketTube devs. Full disclosure up front: we make this. Not affiliated with Google, YouTube, or the upstream SmartTube project — this is a fork, credited below.*
 
 ---
 
-Short version for the people who scroll: **NewTube is SmartTube with a real phone UI.** If you've ever sideloaded SmartTube onto a handset and put up with the 10-foot TV layout because nothing else keeps your actual Google login, this is the thread for you.
+Short version for the people who scroll: **PocketTube is SmartTube with a real phone UI.** If you've ever sideloaded SmartTube onto a handset and put up with the 10-foot TV layout because nothing else keeps your actual Google login, this is the thread for you.
 
-We didn't start from NewPipe. NewTube is built on **SmartTube's InnerTube engine** — the same thing that pulls streams straight from YouTube's internal API — and we bolted a touch-first, phone-native front end on top of it. So you get SmartTube's playback reliability and its real device-code Google sign-in, but with a seekbar you can actually drag, a two-column grid that fits a 6-inch screen, and gestures instead of a D-pad.
+We didn't start from NewPipe. PocketTube is built on **SmartTube's InnerTube engine** — the same thing that pulls streams straight from YouTube's internal API — and we bolted a touch-first, phone-native front end on top of it. So you get SmartTube's playback reliability and its real device-code Google sign-in, but with a seekbar you can actually drag, a two-column grid that fits a 6-inch screen, and gestures instead of a D-pad.
 
 ## Why bother when there are a dozen YouTube clients?
 
-Because every one of them makes you trade something away, and NewTube's whole reason to exist is to not make that trade:
+Because every one of them makes you trade something away, and PocketTube's whole reason to exist is to not make that trade:
 
-- **ReVanced** patches Google's own proprietary APK. Great when it works; it's also a moving target that breaks on YouTube-side changes and carries ban/DMCA baggage. NewTube ships as its own clean-room app — nothing to re-patch every time Google ships an update.
+- **ReVanced** patches Google's own proprietary APK. Great when it works; it's also a moving target that breaks on YouTube-side changes and carries ban/DMCA baggage. PocketTube ships as its own clean-room app — nothing to re-patch every time Google ships an update.
 - **NewPipe / Tubular** are excellent and we respect them, but they can't log in to a YouTube account. If you want your real subscriptions, watch history and Likes synced, you're stuck.
 - **LibreTube** leans on public Piped/Invidious instances — when those go down or get rate-limited, you feel it.
 - **SmartTube** itself is Android-TV-only by design. The maintainer has said (repeatedly, in closed issues) it isn't going to serve phones.
 
-NewTube's lane: **the SmartTube experience, on a phone, with your real account still attached — and optional.** Signed out, it works fine on local history. Sign in with the device-code flow (the "enter this code on youtube.com/activate" one — **no microG, no Google Play Services dependency**) and your subs/history/likes sync.
+PocketTube's lane: **the SmartTube experience, on a phone, with your real account still attached — and optional.** Signed out, it works fine on local history. Sign in with the device-code flow (the "enter this code on youtube.com/activate" one — **no microG, no Google Play Services dependency**) and your subs/history/likes sync.
 
 ## Features
 
@@ -61,7 +61,7 @@ NewTube's lane: **the SmartTube experience, on a phone, with your real account s
 
 ## Download
 
-Grab the APK from **GitHub Releases** (this is the canonical source; do not install a NewTube APK from a mirror you don't trust):
+Grab the APK from **GitHub Releases** (this is the canonical source; do not install a PocketTube APK from a mirror you don't trust):
 
 - **Latest release:** {{RELEASES_URL}}
 - **Landing page / install guide:** {{SITE_URL}}
@@ -77,7 +77,7 @@ Given what happened to SmartTube's official APK in December 2025 (it was comprom
 - Published with a **SHA-256** in the release notes. Verify before you install:
 
   ```
-  sha256sum NewTube-<version>-arm64-v8a.apk
+  sha256sum PocketTube-<version>-arm64-v8a.apk
   ```
 
   and compare against the hash on the release page.
@@ -87,7 +87,7 @@ Given what happened to SmartTube's official APK in December 2025 (it was comprom
 - **Source:** {{REPO_URL}}
 - **License: MIT.** Do what you like with it; keep the notice.
 - **Built on SmartTube** by **@yuliskov** — huge credit, none of this exists without that engine: https://github.com/yuliskov/SmartTube
-- "YouTube" is a trademark of Google LLC. NewTube is not affiliated with, endorsed by, or sponsored by Google/YouTube.
+- "YouTube" is a trademark of Google LLC. PocketTube is not affiliated with, endorsed by, or sponsored by Google/YouTube.
 
 ## FAQ
 

@@ -34,7 +34,7 @@ public class DeArrowSettingsPresenter extends BasePresenter<Void> {
         AppDialogPresenter settingsPresenter = AppDialogPresenter.instance(getContext());
         
         appendSwitches(settingsPresenter);
-        // NEWTUBE(settings): on the phone the thumbnail-source picker lives only under User
+        // POCKETTUBE(settings): on the phone the thumbnail-source picker lives only under User
         // interface ("Where to grab card thumbnails") - it is the same MainUIData setting.
         if (!PhoneUi.isEnabled()) {
             appendThumbQuality(settingsPresenter);

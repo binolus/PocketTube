@@ -1,4 +1,4 @@
-Nova versió: NewTube 1.12.0 (Paco Martínez Soria Edition) 🎬
+Nova versió: PocketTube 1.12.0 (Paco Martínez Soria Edition) 🎬
 
 • Tema clar: Configuració → Interfície d'usuari → Tema
 • Els comentaris s'obren en un panell sota el vídeo, i el vídeo continua

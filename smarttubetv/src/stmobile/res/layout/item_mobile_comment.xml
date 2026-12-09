@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  NEWTUBE(comments-panel): one comment (CommentsAdapter). 28dp avatar, the text column at 52dp;
+  POCKETTUBE(comments-panel): one comment (CommentsAdapter). 28dp avatar, the text column at 52dp;
   an optional "Pinned by" line, handle + time on one 12sp line, the comment folded at 4 lines
   (CommentTextView draws "Read more"), then a 36dp action row: like + count, and "N replies" on a
   top-level comment. The action row is 48dp tall to the finger (bg_comment_action draws the 36dp
   pill); its negative margins keep the 36dp look. The replies page's comment reuses this layout
   on a lighter ground (CommentsAdapter.TYPE_PARENT).
-  NEWTUBE(write-comments): a Reply button after the like, and a ⋮ at the end of the person's own
+  POCKETTUBE(write-comments): a Reply button after the like, and a ⋮ at the end of the person's own
   comments (Delete).
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -75,7 +75,7 @@
             android:lineHeight="16sp"
             tools:text="\@author • 2 days ago" />
 
-        <com.newtube.mobile.ui.playback.CommentTextView
+        <com.pockettube.mobile.ui.playback.CommentTextView
             android:id="@+id/comment_message"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"

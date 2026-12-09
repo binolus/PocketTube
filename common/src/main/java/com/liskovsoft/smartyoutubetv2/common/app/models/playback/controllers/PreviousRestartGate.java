@@ -1,7 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
 /**
- * NEWTUBE(prev-restart): decides whether the previous action (player button, notification, media
+ * POCKETTUBE(prev-restart): decides whether the previous action (player button, notification, media
  * session) restarts the current video or goes to the previous one.
  * <p>
  * The inherited rule compared the raw position with 10 s. A restart that SponsorBlock follows

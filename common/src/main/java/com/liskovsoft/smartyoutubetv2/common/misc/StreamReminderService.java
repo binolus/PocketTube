@@ -33,7 +33,7 @@ public class StreamReminderService implements TickleListener {
     private final GeneralData mGeneralData;
     private Disposable mReminderAction;
     /**
-     * NEWTUBE(reminder-backoff): the service is ticked every minute for as long as the process
+     * POCKETTUBE(reminder-backoff): the service is ticked every minute for as long as the process
      * lives, and each tick used to cost one /player walk per reminder no matter when the stream
      * was due. Each reminder is now only checked once its {@link LiveStartPollPolicy#REMINDER}
      * delay has run out: minutes apart while the scheduled start is far away or unknown for long,
@@ -91,7 +91,7 @@ public class StreamReminderService implements TickleListener {
             return;
         }
 
-        // NEWTUBE(reminder-backoff): a slow check is still walking the client ring - let it land
+        // POCKETTUBE(reminder-backoff): a slow check is still walking the client ring - let it land
         // instead of disposing it (the answer would be lost and the reminder asked again at once).
         if (RxHelper.isAnyActionRunning(mReminderAction)) {
             NetPath.log("reminder-check skip (previous check in flight)");
@@ -128,7 +128,7 @@ public class StreamReminderService implements TickleListener {
         Video origin = metadata.first;
         MediaItemFormatInfo formatInfo = metadata.second;
         if (formatInfo == null) {
-            // NEWTUBE(reminder-backoff): this reminder's check failed (no network, ring exhausted).
+            // POCKETTUBE(reminder-backoff): this reminder's check failed (no network, ring exhausted).
             // Says nothing about the stream, but must not be re-asked every minute either.
             long delayMs = mSchedule.onNotLive(origin.videoId, checkAtMs, 0);
             NetPath.log("reminder-check failed video=" + origin.videoId + " next-in=" + delayMs);
@@ -161,7 +161,7 @@ public class StreamReminderService implements TickleListener {
             mSchedule.remove(origin.videoId);
             startStop();
         } else {
-            // NEWTUBE(reminder-backoff): not live yet - back off according to the schedule.
+            // POCKETTUBE(reminder-backoff): not live yet - back off according to the schedule.
             long delayMs = mSchedule.onNotLive(origin.videoId, checkAtMs,
                     LiveStartPollPolicy.scheduledStartMs(formatInfo));
             NetPath.log("reminder-check not-live video=" + origin.videoId
@@ -177,7 +177,7 @@ public class StreamReminderService implements TickleListener {
         List<Observable<Pair<Video, MediaItemFormatInfo>>> result = new ArrayList<>();
 
         for (Video item : items) {
-            // NEWTUBE(reminder-backoff): a failed check becomes a (video, null) answer so it can be
+            // POCKETTUBE(reminder-backoff): a failed check becomes a (video, null) answer so it can be
             // backed off per reminder (mergeDelayError alone only reports one error at the end).
             result.add(mMediaItemService.getFormatInfoObserve(item.videoId)
                     .map(info -> new Pair<>(item, info))

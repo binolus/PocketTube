@@ -72,7 +72,7 @@ public class VideoStateController extends BasePlayerController {
         enableIncognitoIfNeeded(item);
 
         // Don't do reset on videoLoaded state because this will influences minimized music videos.
-        // NEWTUBE(prev-resume): going back to the previous video resumes where the user left it
+        // POCKETTUBE(prev-resume): going back to the previous video resumes where the user left it
         // (YouTube does), even for a short/music video, whose position is otherwise not kept.
         boolean fromPrevious = item.fromPrevious;
         item.fromPrevious = false;
@@ -86,7 +86,7 @@ public class VideoStateController extends BasePlayerController {
             return false;
         }
 
-        // NEWTUBE(prev-restart): seek to the start on prev, but only once the user has watched
+        // POCKETTUBE(prev-restart): seek to the start on prev, but only once the user has watched
         // this video for a while since it (re)started - see PreviousRestartGate. The raw position
         // alone kept restarting a video whose intro SponsorBlock skips past the threshold.
         long positionMs = getPlayer().getPositionMs();
@@ -458,9 +458,9 @@ public class VideoStateController extends BasePlayerController {
             return;
         }
 
-        // NEWTUBE(pin-rescue): the session override wins, like restoreVideoFormat above - this is
+        // POCKETTUBE(pin-rescue): the session override wins, like restoreVideoFormat above - this is
         // how the error fixer's audio rescue survives the reload's format restore.
-        // NEWTUBE(issues #52/#53): then a manual pick made on THIS video (survives its reloads),
+        // POCKETTUBE(issues #52/#53): then a manual pick made on THIS video (survives its reloads),
         // else only the stored codec preference - never another video's language pick.
         FormatItem videoPick = getPlayerData().getVideoAudioFormat(
                 getVideo() != null ? getVideo().videoId : null);
@@ -537,7 +537,7 @@ public class VideoStateController extends BasePlayerController {
         // 2) Pause on end enabled
         // 3) Watching live stream in real time
         long durationMs = getPlayer().getDurationMs();
-        long positionMs = getPlayer().getHistoryPositionMs(); // NEWTUBE(resume-seek): see PlayerEngine
+        long positionMs = getPlayer().getHistoryPositionMs(); // POCKETTUBE(resume-seek): see PlayerEngine
         long remainsMs = durationMs - positionMs;
         boolean isPositionActual = remainsMs > 1_000;
         boolean isLiveBroken = video.isLive && durationMs <= 30_000; // the live without a history
@@ -587,7 +587,7 @@ public class VideoStateController extends BasePlayerController {
             if (item.isLive) {
                 getPlayer().setPositionMs(state.positionMs); // live edge / DVR offset: exact
             } else {
-                // NEWTUBE(resume-seek): continue watching may land on the keyframe before the saved
+                // POCKETTUBE(resume-seek): continue watching may land on the keyframe before the saved
                 // spot (YouTube does too) instead of decoding up to it before the first frame.
                 getPlayer().setResumePositionMs(state.positionMs);
             }
@@ -675,7 +675,7 @@ public class VideoStateController extends BasePlayerController {
             return;
         }
 
-        // NEWTUBE(loudness): only the master volume. "Auto volume adjustment" is YouTube's loudness
+        // POCKETTUBE(loudness): only the master volume. "Auto volume adjustment" is YouTube's loudness
         // normalization now, applied by the engine on top of this so it can follow audio track
         // switches (Media3PlayerController). The inherited formula halved every track, and the
         // Shorts halving on top had no YouTube counterpart (issue #15).

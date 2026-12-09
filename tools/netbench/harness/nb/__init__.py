@@ -1,6 +1,6 @@
 """netbench: which InnerTube /player request shapes actually yield playable media.
 
-Host-side harness for NewTube (see README.md). Signed-out only, no cookies from disk, no
+Host-side harness for PocketTube (see README.md). Signed-out only, no cookies from disk, no
 yt-dlp config: every request it sends is built from the declarative variant files.
 """
 

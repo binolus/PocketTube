@@ -10,7 +10,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * NEWTUBE(downloads): the seam between the shared menus and the phone-only download stack.
+ * POCKETTUBE(downloads): the seam between the shared menus and the phone-only download stack.
  *
  * <p>The card context menu and the player live in shared code; the downloader (format picker,
  * foreground service, storage) is a phone feature. The application installs a {@link Handler}

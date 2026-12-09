@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recap of every YouTube /player source measured for NewTube (offline: reads files, writes two).
+"""Recap of every YouTube /player source measured for PocketTube (offline: reads files, writes two).
 
 Inputs (paths relative to the data root: --data, else $NETBENCH_DATA, else tools/netbench, the
 parent of this directory):
@@ -1503,7 +1503,7 @@ def render_md(ctx):
                 seen[a['client']] += 1
                 pot[a['client']] += a['pot'] == 'y'
     pot_txt = ', '.join(f'{c} {pot[c]}/{seen[c]}' for c in sorted(seen))
-    L.append('`nt-*` = NewTube\'s own request for that AppClient (MSC working tree 2026-09-28, per '
+    L.append('`nt-*` = PocketTube\'s own request for that AppClient (MSC working tree 2026-09-28, per '
              'harness/variants/newtube.yaml), `~axis` = one field changed, `ytdlp-*` = yt-dlp\'s anonymous request, '
              '`x-*` = experiments. Device results are the app\'s real request for the forced AppClient, shown in the '
              'matching `nt-*` row. Device answers that carried the app\'s player PO token (`player-context '

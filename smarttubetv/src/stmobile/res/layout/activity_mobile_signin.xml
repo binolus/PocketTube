@@ -22,14 +22,14 @@
     android:id="@+id/mobile_signin_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/newtubeColorBackground"
+    android:background="?attr/pockettubeColorBackground"
     android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/mobile_signin_toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/mobile_title_bar_height"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/pockettubeColorBackground"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -116,7 +116,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/mobile_signin_retry_button"
-                    style="@style/Widget.NewTube.Button.Pill"
+                    style="@style/Widget.PocketTube.Button.Pill"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="24dp"
@@ -332,12 +332,12 @@
                     android:textColor="@color/mobile_color_on_surface_secondary"
                     android:textSize="11sp" />
 
-                <!-- NEWTUBE(buttons): the app's main-action pill (Widget.NewTube.Button.Pill),
+                <!-- POCKETTUBE(buttons): the app's main-action pill (Widget.PocketTube.Button.Pill),
                      full width and a step taller here as the screen's one action. Was a red
                      all-caps box, the only red button in the app. -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/mobile_signin_open_button"
-                    style="@style/Widget.NewTube.Button.Pill"
+                    style="@style/Widget.PocketTube.Button.Pill"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="28dp"

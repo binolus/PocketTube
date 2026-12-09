@@ -1,4 +1,4 @@
-# NewTube 1.13.0 release artwork
+# PocketTube 1.13.0 release artwork
 
 Final asset: `images/release_1.13.0.png` (1080×1350, portrait 4:5).
 
@@ -12,7 +12,7 @@ phone playing a video whose seek bar shows chapter gaps, a "2×" badge and a
 comment box under it. It uses the same navy, cream, gold and red palette as the
 1.8.0 to 1.12.0 posters.
 
-Text, exactly and only: "NewTube 1.13.0", "EDICIÓN FAEMINO Y CANSADO",
+Text, exactly and only: "PocketTube 1.13.0", "EDICIÓN FAEMINO Y CANSADO",
 "Tú dices una cosa…", "…y yo te contesto otra.", "2×", footer
 "PARODIA · HOMENAJE NO OFICIAL". No claims, no logos, no watermark.
 

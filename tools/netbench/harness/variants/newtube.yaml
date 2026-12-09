@@ -1,4 +1,4 @@
-# NewTube's CURRENT /player request shapes, one per AppClient (MediaServiceCore fork, working tree
+# PocketTube's CURRENT /player request shapes, one per AppClient (MediaServiceCore fork, working tree
 # of 2026-09-28 INCLUDING the uncommitted web-embed-identity changes: WEB_EMBED uses the embed
 # page's visitor + encryptedHostFlags and the Safari UA; supportXhr=false for TV* and embedded).
 #

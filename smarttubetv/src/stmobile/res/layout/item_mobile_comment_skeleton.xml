@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NEWTUBE(comments-panel): a comment-shaped loading row (a shimmer sweeps it, ShimmerLinearLayout): the
+<!-- POCKETTUBE(comments-panel): a comment-shaped loading row (a shimmer sweeps it, ShimmerLinearLayout): the
      avatar, then a handle line and two lines of text at 34%, 92% and 70% of the column. -->
-<com.newtube.mobile.ui.common.ShimmerLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.pockettube.mobile.ui.common.ShimmerLinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:importantForAccessibility="noHideDescendants"
@@ -41,4 +41,4 @@
 
     </LinearLayout>
 
-</com.newtube.mobile.ui.common.ShimmerLinearLayout>
+</com.pockettube.mobile.ui.common.ShimmerLinearLayout>

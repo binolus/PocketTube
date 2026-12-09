@@ -1,4 +1,4 @@
-# NewTube — Product Hunt launch kit
+# PocketTube — Product Hunt launch kit
 
 *Channel notes (from `docs/gtm/engagement-plan.md` §3 + `research/demand-communities.md`):
 Product Hunt is **P3 — launch when polished**, not the tip of the spear. This audience is
@@ -11,7 +11,7 @@ We disclose we're the makers in the first comment. Do not badmouth NewPipe / Lib
 
 ## Product name
 
-**NewTube**
+**PocketTube**
 
 (subtitle/one-liner used under the name: *Ad-free YouTube for Android phones — open source*)
 
@@ -24,7 +24,7 @@ We disclose we're the makers in the first comment. Do not badmouth NewPipe / Lib
 
 ## Description (2–3 sentences)
 
-NewTube is a free, open-source (MIT) YouTube app for Android phones and tablets — it's a
+PocketTube is a free, open-source (MIT) YouTube app for Android phones and tablets — it's a
 touch-first port of SmartTube, the beloved ad-free client that until now only ran on Android
 TV. You get no ads, SponsorBlock, DeArrow, background play, PiP, up to 4K/HDR, and — the part
 nobody else nails — your **real** YouTube account via optional Google sign-in (no microG, no
@@ -54,7 +54,7 @@ reproducible builds on the way).
 > flow if you want your subs/likes/history to sync, or don't — it's genuinely fine signed-out.
 >
 > One thing I care about a lot: after SmartTube's official APK got hit with malware in Dec 2025,
-> "just trust the APK" isn't good enough. So NewTube is MIT, every release is built in CI from
+> "just trust the APK" isn't good enough. So PocketTube is MIT, every release is built in CI from
 > tagged source and signed with a stable key, and you can read exactly what's in it. Reproducible
 > builds — where you rebuild and byte-match the APK yourself — are the piece I'm still wiring up;
 > I'll shout about it the day it lands rather than claim it early.
@@ -66,7 +66,7 @@ reproducible builds on the way).
 > player feel on *your* phone? Any device where a stream caps at low res or the seek gesture
 > feels off? Which section would you reach for that's missing? I'll be in the comments all day.
 > And huge thanks to @yuliskov, whose SmartTube (https://github.com/yuliskov/SmartTube) this
-> stands on. NewTube isn't affiliated with Google or YouTube; "YouTube" is a trademark of
+> stands on. PocketTube isn't affiliated with Google or YouTube; "YouTube" is a trademark of
 > Google LLC.
 
 ---
@@ -96,7 +96,7 @@ scroll. Order matters — lead with motion, then the money shots, then proof.
    Android emulator, exported at 1270×760. Show, in order: tap a card on the home grid → player
    opens → double-tap-right to seek +10s → a SponsorBlock segment auto-skips (with the yellow
    marker visible) → press home, audio keeps playing with lock-screen controls. This single GIF
-   sells more than any bullet list. (Emulator-verify commands are in the NewTube port memory
+   sells more than any bullet list. (Emulator-verify commands are in the PocketTube port memory
    notes.)
 
 2. **Slide 2 — Home screen (real emulator screenshot).** The lean two-column video grid with

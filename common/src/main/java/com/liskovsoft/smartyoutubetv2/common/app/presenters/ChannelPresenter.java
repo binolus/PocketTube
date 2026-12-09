@@ -107,7 +107,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
 
     @Override
     public void onVideoItemClicked(Video item) {
-        // NEWTUBE(kids-channel): a channel page's cards carry no channel of their own (the page is
+        // POCKETTUBE(kids-channel): a channel page's cards carry no channel of their own (the page is
         // the channel), so the tap named none before its /player and the kids channel memory never
         // hinted the one place a second video of a channel is opened from (v21 on the emulator:
         // "kids-channel named" came from /next, after the walk). Named for the engine only: the
@@ -206,7 +206,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
     }
 
     /**
-     * NEWTUBE(page-load-errors): the first-page load. It used to handle only onError - and only
+     * POCKETTUBE(page-load-errors): the first-page load. It used to handle only onError - and only
      * with a log line - while the channel observable reports most failures as a plain onComplete
      * with nothing emitted (a {@code null} answer, see {@link LoadFailure}), which left the
      * spinner up over a blank page forever. Both ends now reach {@link #finishLoad}.
@@ -281,7 +281,7 @@ public class ChannelPresenter extends BasePresenter<ChannelView> implements Vide
     }
 
     /**
-     * NEWTUBE(page-load-errors): runs this page's first load again for the same channel - the
+     * POCKETTUBE(page-load-errors): runs this page's first load again for the same channel - the
      * failure state's Try again and pull-to-refresh. The previous load and any in-flight next page
      * are dropped first, and the fresh first page brings its own continuation keys, so nothing is
      * appended twice.

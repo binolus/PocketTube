@@ -1,4 +1,4 @@
-# NewTube 1.10.2 release artwork
+# PocketTube 1.10.2 release artwork
 
 Final asset: `images/release_1.10.2.png` (1080×1350, portrait 4:5).
 
@@ -11,7 +11,7 @@ highlighted settings row shows a document, with a paper plane leaving it. It
 uses the same navy stage and cream, gold and red lettering palette as the 1.8.0
 to 1.10.1 posters.
 
-Text, exactly and only: "NewTube 1.10.2", "EDICIÓN TIP Y COLL",
+Text, exactly and only: "PocketTube 1.10.2", "EDICIÓN TIP Y COLL",
 "Se coge el móvil…", "…y se manda el registro.", footer
 "PARODIA · HOMENAJE NO OFICIAL". No numbers, no claims, no logos, no watermark.
 

@@ -55,21 +55,21 @@ public class SuggestionsController extends BasePlayerController {
     private static final int MAX_PLAYLIST_CONTINUATIONS = 20;
     private static final int CHAPTER_NOTIFICATION_Id = 565;
 
-    // NEWTUBE(mobile): the touch watch page flattens every suggestion row into one scrolling list
+    // POCKETTUBE(mobile): the touch watch page flattens every suggestion row into one scrolling list
     // that pages itself on scroll (onScrollEnd), so the TV-style "top up small rows right away"
     // continuations are pure waste there - observed as ~9 parallel continueGroup calls per video
     // that all fail with "fromNullable result is null" and compete with the stream fetch for
     // bandwidth right at open. Set from MobileMainApplication only; TV keeps the default (false)
     // and is byte-for-byte unchanged.
     private static volatile boolean sRowContinuationsDisabled;
-    // NEWTUBE(mobile): start the metadata/suggestions fetch at onNewVideo (parallel with the video
+    // POCKETTUBE(mobile): start the metadata/suggestions fetch at onNewVideo (parallel with the video
     // format fetch + engine load) instead of after onVideoLoaded. The watch page (title, counts,
     // related list) fills ~1 video-load earlier. The other controllers still get onMetadata at the
     // usual time (see mPendingListenerMetadata) because some of them touch the engine (e.g.
     // VideoStateController.onMetadata restores position/speed) and must not run before the new
     // stream is actually loaded. Set from MobileMainApplication only; TV default false.
     private static volatile boolean sEagerSuggestionsEnabled;
-    // NEWTUBE(mobile): a COLD open (deep link, notification, a launch that starts on the player)
+    // POCKETTUBE(mobile): a COLD open (deep link, notification, a launch that starts on the player)
     // runs onNewVideo BEFORE the playback Activity exists, so the eager fetch above used to be
     // skipped there - exactly the open that needs it most, because nothing else is on the wire.
     // Firing it that early means the metadata can land while getPlayer() is still null, and every
@@ -85,7 +85,7 @@ public class SuggestionsController extends BasePlayerController {
     private String mLoadedVideoId;
     private MediaItemMetadata mPendingViewMetadata;
     private Video mPendingViewVideo;
-    private String mPendingViewKey; // NEWTUBE(reopen-related): the parked document's request key
+    private String mPendingViewKey; // POCKETTUBE(reopen-related): the parked document's request key
     /**
      * Park and replay both run on the main thread as things stand: the metadata callback is
      * delivered through {@code RxHelper.create}, which ends in
@@ -97,7 +97,7 @@ public class SuggestionsController extends BasePlayerController {
      */
     private final Object mPendingViewLock = new Object();
     /**
-     * NEWTUBE(live-refresh): the live watch page re-fetches /next once a minute (onTickle) to keep
+     * POCKETTUBE(live-refresh): the live watch page re-fetches /next once a minute (onTickle) to keep
      * the view count and title current. That is only worth ~65 KB a minute while somebody can read
      * it: it used to keep running in background audio, PiP and with the screen off. The playback
      * view's own pause/resume is the signal (PiP pauses it too; isInPIPMode covers a resumed PiP
@@ -106,14 +106,14 @@ public class SuggestionsController extends BasePlayerController {
     private boolean mWatchPageResumed = true;
     private boolean mLiveRefreshSkipped;
     /**
-     * NEWTUBE(ryd-cache): Return YouTube Dislike counts for the current video. syncCurrentVideo
+     * POCKETTUBE(ryd-cache): Return YouTube Dislike counts for the current video. syncCurrentVideo
      * runs on every open AND on every live refresh; each run used to ask the third-party host
      * again for the same video. Two attempts per video, then give up until the next video.
      */
     private static final int MAX_DISLIKE_FETCHES_PER_VIDEO = 2;
     private final PerVideoResultCache<DislikeData> mDislikeCache = new PerVideoResultCache<>(MAX_DISLIKE_FETCHES_PER_VIDEO);
     /**
-     * NEWTUBE(upcoming-poll): the video whose /next document already reached the CURRENT watch
+     * POCKETTUBE(upcoming-poll): the video whose /next document already reached the CURRENT watch
      * page (or was parked for it; forgotten with that view), and the video of the /next in
      * flight. Lets the upcoming-stream poll ask for suggestions once per video instead of once
      * per poll - see {@link #loadSuggestionsOnce}.
@@ -121,7 +121,7 @@ public class SuggestionsController extends BasePlayerController {
     private String mSuggestionsDeliveredVideoId;
     private String mMetadataFetchVideoId;
     /**
-     * NEWTUBE(reopen-related): the watch page (view instance) the current document was painted
+     * POCKETTUBE(reopen-related): the watch page (view instance) the current document was painted
      * into, and the last delivered document. The playback controllers outlive the playback
      * Activity, so "this video's document was delivered" alone cannot tell an in-place reload of
      * the page that shows it (keep it) from a brand-new page for the same video (it is empty) -
@@ -129,13 +129,13 @@ public class SuggestionsController extends BasePlayerController {
      */
     private WeakReference<PlaybackView> mDocumentView = new WeakReference<>(null);
     /**
-     * NEWTUBE(reopen-related): what the document on mDocumentView was requested for - video,
+     * POCKETTUBE(reopen-related): what the document on mDocumentView was requested for - video,
      * playlist context and account, as of the request's START (see contextOf).
      */
     private String mDocumentViewKey;
     private final WatchDocumentCache<MediaItemMetadata> mDocumentCache = new WatchDocumentCache<>();
     /**
-     * NEWTUBE(reopen-related): bumped whenever the user subscribes/unsubscribes or rates a video,
+     * POCKETTUBE(reopen-related): bumped whenever the user subscribes/unsubscribes or rates a video,
      * wherever that happens (watch page, card menu, the subscriptions list). A kept document
      * records the subscribe/like state it was fetched with, so the generation is part of its key:
      * after any such action no older document is reused. Process-wide on purpose - the card menus
@@ -156,7 +156,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(reopen-related): the user subscribed/unsubscribed to a channel or rated a video
+     * POCKETTUBE(reopen-related): the user subscribed/unsubscribed to a channel or rated a video
      * somewhere. Every kept /next document may now show a stale button state - see
      * {@link #sUserStateGeneration}.
      */
@@ -178,7 +178,7 @@ public class SuggestionsController extends BasePlayerController {
         mMediaItemService = YouTubeServiceManager.instance().getMediaItemService();
         mContentService = YouTubeServiceManager.instance().getContentService();
 
-        // NEWTUBE(mobile): the player view exists now (the Activity sets it right before calling
+        // POCKETTUBE(mobile): the player view exists now (the Activity sets it right before calling
         // this), so hand over anything the cold-open fetch had to park. See mPendingViewMetadata.
         onPageAttached();
     }
@@ -190,7 +190,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(reopen-related): a NEW page for the video whose document was already delivered,
+     * POCKETTUBE(reopen-related): a NEW page for the video whose document was already delivered,
      * without a new open. A dark/light switch recreates the playback Activity, and the engine then
      * reloads the same video from onEngineInitialized - no onNewVideo - so nothing ever gave the
      * new page its title, channel row or related list (observed: empty for 25+ s). Re-bind the
@@ -220,7 +220,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(mobile): the services are cached in {@link #onInit}, but the eager fetch can run
+     * POCKETTUBE(mobile): the services are cached in {@link #onInit}, but the eager fetch can run
      * before that on a cold open. Resolving them on demand costs nothing - the service manager
      * hands back process-wide singletons - and keeps every call site null-safe.
      */
@@ -250,14 +250,14 @@ public class SuggestionsController extends BasePlayerController {
 
     @Override
     public void onNewVideo(Video video) {
-        // NEWTUBE(mobile): an error-recovery reload re-enters here with the SAME video (see
+        // POCKETTUBE(mobile): an error-recovery reload re-enters here with the SAME video (see
         // VideoLoaderController.mReloadVideo: 403 url-regen, engine restarts...). Its metadata is
         // already delivered and rendered - a re-fetch would visibly wipe and repopulate the related
         // list in the middle of the recovery, for identical data. Keep the suggestions; the engine
         // reload path doesn't need them repeated (position restore runs off the state service).
         // If the metadata never arrived (mEagerDelivered false) this doesn't trigger and the
         // classic dispose+reload below runs as always. TV (flag off) is untouched.
-        // NEWTUBE(reopen-related): ...but only while the page that SHOWS the document is still up.
+        // POCKETTUBE(reopen-related): ...but only while the page that SHOWS the document is still up.
         // Open a video, go back to Home, tap the same card again: the controllers still remember
         // the delivered document, the new playback Activity has an empty related list, and this
         // return used to leave it empty for good (no /next, the page ended at the channel row).
@@ -279,7 +279,7 @@ public class SuggestionsController extends BasePlayerController {
         //mCurrentGroup = video.getGroup(); // disable garbage collected
         //appendNextSectionVideoIfNeeded(video); // ConcurrentModificationException error
 
-        // NEWTUBE(mobile): kick the metadata fetch NOW, in parallel with the format fetch and
+        // POCKETTUBE(mobile): kick the metadata fetch NOW, in parallel with the format fetch and
         // engine load, instead of waiting for onVideoLoaded. See sEagerSuggestionsEnabled docs.
         // mMediaItemService null = onInit hasn't run yet, i.e. this is a COLD open (the playback
         // view is started right after this callback). That used to be skipped; it is now covered
@@ -291,7 +291,7 @@ public class SuggestionsController extends BasePlayerController {
         boolean canFetch = mMediaItemService != null || sEagerColdOpenEnabled;
         if (sEagerSuggestionsEnabled && video != null && video.hasVideo() && canFetch) {
             mEagerVideoId = video.videoId;
-            // NEWTUBE(reopen-related): the same video re-opened within minutes - bind the document
+            // POCKETTUBE(reopen-related): the same video re-opened within minutes - bind the document
             // the last page got, instantly and without a /next. It goes through the normal
             // delivery (parked until the new page exists, controllers' onMetadata still held until
             // onVideoLoaded), so the page cannot tell it from a very fast network answer.
@@ -310,7 +310,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(reopen-related): is the document for the current video painted on a page that is
+     * POCKETTUBE(reopen-related): is the document for the current video painted on a page that is
      * still alive? True for an error-recovery reload or engine restart inside the same playback
      * Activity (and for a tap on the video already docked in the mini-player); false once that
      * Activity is gone, even though getPlayer() still hands back the dead view.
@@ -321,7 +321,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(reopen-related): keep this document for a later page of the same video.
+     * POCKETTUBE(reopen-related): keep this document for a later page of the same video.
      * {@code requestKey} is the key captured when its /next was STARTED: if the account (or a
      * subscribe/like, see sUserStateGeneration) changed while it was in flight, the answer
      * describes the old state and must not be filed under the new one.
@@ -385,11 +385,11 @@ public class SuggestionsController extends BasePlayerController {
      */
     @Override
     public void onVideoLoaded(Video item) {
-        // NEWTUBE(mobile): normally onInit already replayed this (it runs a whole video-load
+        // POCKETTUBE(mobile): normally onInit already replayed this (it runs a whole video-load
         // earlier); this covers the case where the view arrived without an onInit of its own.
         deliverPendingViewMetadata();
 
-        // NEWTUBE(mobile): the eager fetch from onNewVideo is either still in flight or already
+        // POCKETTUBE(mobile): the eager fetch from onNewVideo is either still in flight or already
         // delivered for this exact video - don't fetch the same document twice. If it FAILED
         // (not delivered, nothing running) fall through and reload the classic way.
         if (sEagerSuggestionsEnabled && item != null && Helpers.equals(item.videoId, mEagerVideoId)) {
@@ -424,12 +424,12 @@ public class SuggestionsController extends BasePlayerController {
     @Override
     public void onFinish() {
         disposeActions();
-        mSuggestionsDeliveredVideoId = null; // NEWTUBE(upcoming-poll): that watch page is going away
+        mSuggestionsDeliveredVideoId = null; // POCKETTUBE(upcoming-poll): that watch page is going away
     }
 
     @Override
     public void onViewDestroyed() {
-        // NEWTUBE(upcoming-poll): the document lived on this view; a new one must fetch its own.
+        // POCKETTUBE(upcoming-poll): the document lived on this view; a new one must fetch its own.
         mSuggestionsDeliveredVideoId = null;
     }
 
@@ -442,7 +442,7 @@ public class SuggestionsController extends BasePlayerController {
 
         VideoGroup group = item.getGroup();
 
-        // NEWTUBE(related-more): on the touch watch page this is the related list's next page. The
+        // POCKETTUBE(related-more): on the touch watch page this is the related list's next page. The
         // player's progress bar is the buffering spinner over the video there - a video that plays
         // fine would look stalled while more related videos load - so page it quietly.
         continueGroup(group, !sRowContinuationsDisabled);
@@ -455,7 +455,7 @@ public class SuggestionsController extends BasePlayerController {
 
     @Override
     public void onButtonClicked(int buttonId, int buttonState) {
-        // NEWTUBE(reopen-related): the kept document records the like/dislike/subscribe state it was
+        // POCKETTUBE(reopen-related): the kept document records the like/dislike/subscribe state it was
         // fetched with. Once the user changes one, a later page must fetch the real state.
         if (buttonId == R.id.action_thumbs_up || buttonId == R.id.action_thumbs_down
                 || buttonId == R.id.action_subscribe) {
@@ -502,7 +502,7 @@ public class SuggestionsController extends BasePlayerController {
     public void onViewResumed() {
         mWatchPageResumed = true;
 
-        // NEWTUBE(live-refresh): at least one minute tick was skipped while the page was hidden -
+        // POCKETTUBE(live-refresh): at least one minute tick was skipped while the page was hidden -
         // refresh once now instead of showing stale counts until the next tick.
         if (mLiveRefreshSkipped) {
             mLiveRefreshSkipped = false;
@@ -516,7 +516,7 @@ public class SuggestionsController extends BasePlayerController {
         mWatchPageResumed = false;
     }
 
-    /** NEWTUBE(live-refresh): can anybody read the watch page (title, counts) right now? */
+    /** POCKETTUBE(live-refresh): can anybody read the watch page (title, counts) right now? */
     private boolean isWatchPageVisible() {
         PlaybackView player = getPlayer();
         return mWatchPageResumed && player != null && !player.isInPIPMode();
@@ -533,7 +533,7 @@ public class SuggestionsController extends BasePlayerController {
             return;
         }
 
-        // NEWTUBE(live-refresh): background audio / PiP / screen off - nobody can see the result.
+        // POCKETTUBE(live-refresh): background audio / PiP / screen off - nobody can see the result.
         if (!isWatchPageVisible()) {
             if (!mLiveRefreshSkipped) { // one line per hidden stint, not one per minute
                 NetPath.log(NetPath.context() + " live-refresh skip hidden pip="
@@ -569,7 +569,7 @@ public class SuggestionsController extends BasePlayerController {
 
         MediaGroup mediaGroup = group.getMediaGroup();
 
-        // NEWTUBE(related-more): on the touch watch page the player's progress bar is the video's
+        // POCKETTUBE(related-more): on the touch watch page the player's progress bar is the video's
         // buffering spinner; a quiet page must not hide it when the video happens to be buffering.
         boolean hideWhenDone = showLoading || !sRowContinuationsDisabled;
 
@@ -614,10 +614,10 @@ public class SuggestionsController extends BasePlayerController {
         }
 
         video.sync(mediaItemMetadata);
-        // NEWTUBE(kids-channel): /next names the channel of a video opened by its id alone (a
+        // POCKETTUBE(kids-channel): /next names the channel of a video opened by its id alone (a
         // share link), for a kids-channel proof whose /player answers named none.
         MediaServiceManager.noteChannel(video);
-        // NEWTUBE(ryd-cache): sync(metadata) just replaced the counts with /next's estimate; put
+        // POCKETTUBE(ryd-cache): sync(metadata) just replaced the counts with /next's estimate; put
         // this video's cached RYD counts back BEFORE painting, so a live refresh neither flickers
         // nor re-asks the third-party host.
         boolean dislikesCached = applyCachedDislikes(video);
@@ -641,13 +641,13 @@ public class SuggestionsController extends BasePlayerController {
         }
 
         clearSuggestionsIfNeeded(video);
-        // NEWTUBE(reopen-related): the key as of NOW, when the request starts - see rememberDocument.
+        // POCKETTUBE(reopen-related): the key as of NOW, when the request starts - see rememberDocument.
         String requestKey = sEagerSuggestionsEnabled && video != null ? documentKey(video) : null;
         loadMetadata(video, metadata -> updateSuggestions(metadata, video, requestKey));
     }
 
     /**
-     * NEWTUBE(upcoming-poll): {@link #loadSuggestions} unless this video's /next document is
+     * POCKETTUBE(upcoming-poll): {@link #loadSuggestions} unless this video's /next document is
      * already on the watch page (or parked for it) or in flight. The upcoming-stream poll re-runs
      * the whole open every poll; it used to add one /next per /player to it, for a document that
      * was already showing (and, on the first poll, raced the eager fetch of the same video).
@@ -674,7 +674,7 @@ public class SuggestionsController extends BasePlayerController {
      */
     public void cancelPendingSuggestions() {
         disposeActions();
-        mDocumentCache.invalidate(mEagerVideoId); // NEWTUBE(reopen-related): never re-bind onto a denial
+        mDocumentCache.invalidate(mEagerVideoId); // POCKETTUBE(reopen-related): never re-bind onto a denial
         mDocumentView = new WeakReference<>(null);
         mDocumentViewKey = null;
         mEagerVideoId = null;
@@ -706,7 +706,7 @@ public class SuggestionsController extends BasePlayerController {
                 .subscribe(
                         callback::onMetadata,
                         error -> {
-                            // NEWTUBE(no-raw-toasts): this used to throw the raw exception text
+                            // POCKETTUBE(no-raw-toasts): this used to throw the raw exception text
                             // over the video ("loadSuggestions error: java.lang.IllegalStateException:
                             // java.net.UnknownHostException: ..."). It is the call site the
                             // remove-the-raw-toasts round missed, and it is the worst of them: it
@@ -763,7 +763,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(prev-restart): whether {@link #getPrevious()} would return a video, without its
+     * POCKETTUBE(prev-restart): whether {@link #getPrevious()} would return a video, without its
      * side effect (it flags the Playlist item {@code fromQueue}).
      */
     public boolean hasPrevious() {
@@ -811,7 +811,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     private void updateSuggestions(MediaItemMetadata mediaItemMetadata, Video video, String requestKey) {
-        // NEWTUBE(mobile): cold open - the playback Activity isn't up yet, so syncCurrentVideo,
+        // POCKETTUBE(mobile): cold open - the playback Activity isn't up yet, so syncCurrentVideo,
         // appendSuggestions and onWatchMetadata below would all no-op against a null player and
         // the document would be lost. Park it; onInit replays this exact call. See the field docs.
         // isPlayerAlive() (not getPlayer() != null) because a view whose Activity is already
@@ -836,7 +836,7 @@ public class SuggestionsController extends BasePlayerController {
         syncCurrentVideo(mediaItemMetadata, video);
         if (mediaItemMetadata != null && video != null && getPlayer() != null) {
             mSuggestionsDeliveredVideoId = video.videoId;
-            mDocumentView = new WeakReference<>(getPlayer()); // NEWTUBE(reopen-related)
+            mDocumentView = new WeakReference<>(getPlayer()); // POCKETTUBE(reopen-related)
             mDocumentViewKey = contextOf(requestKey);
             rememberDocument(mediaItemMetadata, video, requestKey);
         }
@@ -844,7 +844,7 @@ public class SuggestionsController extends BasePlayerController {
         appendSuggestions(video, mediaItemMetadata);
 
         // After video suggestions.
-        // NEWTUBE(mobile): on the eager path the metadata can arrive BEFORE the engine has loaded
+        // POCKETTUBE(mobile): on the eager path the metadata can arrive BEFORE the engine has loaded
         // the new stream. The UI work above is safe early, but the controller chain is not (e.g.
         // VideoStateController.onMetadata seeks/sets speed on the engine), so hold the callback
         // until onVideoLoaded releases it. Classic path (TV / eager off) is unchanged.
@@ -859,7 +859,7 @@ public class SuggestionsController extends BasePlayerController {
             callListener(mediaItemMetadata);
         }
 
-        // NEWTUBE(mobile-ttff): hand the SAME metadata document to the View so the touch watch-header
+        // POCKETTUBE(mobile-ttff): hand the SAME metadata document to the View so the touch watch-header
         // can bind from it instead of issuing a duplicate getMetadataObserve. No-op on TV (default
         // View method). Delivered via this callback (not MediaServiceManager's shared Disposable), so
         // the earlier watch-header race fix is preserved.
@@ -873,7 +873,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(mobile): replay a metadata document that landed before the playback view existed.
+     * POCKETTUBE(mobile): replay a metadata document that landed before the playback view existed.
      * Called from {@link #onInit} (the normal case, one whole video-load before the classic path
      * would even start fetching) and defensively from {@link #onVideoLoaded}. Nothing is cleared
      * unless it can actually be delivered, so a still-viewless call is a no-op rather than a drop.
@@ -921,7 +921,7 @@ public class SuggestionsController extends BasePlayerController {
 
         appendChaptersIfNeeded(mediaItemMetadata);
 
-        // NEWTUBE(reopen-related): a COPY of the rows. The remote-queue merge removes its row from
+        // POCKETTUBE(reopen-related): a COPY of the rows. The remote-queue merge removes its row from
         // the list it is given, and this document may be kept and bound again (WatchDocumentCache):
         // removing from the document itself made every re-bind drop one more row.
         List<MediaGroup> suggestions = mediaItemMetadata.getSuggestions() != null
@@ -1094,7 +1094,7 @@ public class SuggestionsController extends BasePlayerController {
     private void appendChaptersIfNeeded(MediaItemMetadata mediaItemMetadata) {
         mChapters = mediaItemMetadata.getChapters();
 
-        // NEWTUBE(chapters, issue #13): no chapter ticks through setSeekBarSegments any more. That
+        // POCKETTUBE(chapters, issue #13): no chapter ticks through setSeekBarSegments any more. That
         // slot holds ONE list and SponsorBlockController fills it too, so whichever arrived second
         // wiped the other (the ticks usually lost, and were 1/10000 of the video wide in black).
         // The phone marks chapters on its time bar itself, from the chapters row appended below.
@@ -1165,7 +1165,7 @@ public class SuggestionsController extends BasePlayerController {
             return;
         }
 
-        // NEWTUBE(mobile): the touch related list pages itself on scroll - see field docs.
+        // POCKETTUBE(mobile): the touch related list pages itself on scroll - see field docs.
         if (sRowContinuationsDisabled) {
             return;
         }
@@ -1259,7 +1259,7 @@ public class SuggestionsController extends BasePlayerController {
         boolean found = false;
 
         for (Video current : videos) {
-            // NEWTUBE(shorts): the phone has no Shorts - autoplay through a playlist skips them
+            // POCKETTUBE(shorts): the phone has no Shorts - autoplay through a playlist skips them
             // the way its queue card leaves them out.
             if (found && current.hasVideo() && !current.isUpcoming && !(PhoneUi.isEnabled() && current.isShorts)) {
                 mNextRetryCount = 0;
@@ -1371,7 +1371,7 @@ public class SuggestionsController extends BasePlayerController {
         RxHelper.disposeActions(mActions);
         mChapters = null;
         mNextSectionVideo = null;
-        mPendingListenerMetadata = null; // NEWTUBE(mobile): never deliver a stale held-back callback
+        mPendingListenerMetadata = null; // POCKETTUBE(mobile): never deliver a stale held-back callback
         synchronized (mPendingViewLock) { // ...nor a parked document from an abandoned open
             mPendingViewMetadata = null;
             mPendingViewVideo = null;
@@ -1394,7 +1394,7 @@ public class SuggestionsController extends BasePlayerController {
             return;
         }
 
-        // NEWTUBE(ryd-opt-in): without Return YouTube Dislike there is no real dislike count, only
+        // POCKETTUBE(ryd-opt-in): without Return YouTube Dislike there is no real dislike count, only
         // /next's estimate (likes x 3.2%). Show YouTube's like count and no dislike number rather
         // than a made-up one.
         if (!getPlayerTweaksData().isReturnYouTubeDislikeEnabled()) {
@@ -1403,7 +1403,7 @@ public class SuggestionsController extends BasePlayerController {
             return;
         }
 
-        // NEWTUBE(ryd-cache): at most MAX_DISLIKE_FETCHES_PER_VIDEO asks per video.
+        // POCKETTUBE(ryd-cache): at most MAX_DISLIKE_FETCHES_PER_VIDEO asks per video.
         String videoId = video.videoId;
         if (!mDislikeCache.tryBeginFetch(videoId)) {
             return;
@@ -1427,7 +1427,7 @@ public class SuggestionsController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(ryd-cache): folds this video's cached RYD counts back in.
+     * POCKETTUBE(ryd-cache): folds this video's cached RYD counts back in.
      *
      * @return true if the counts came from the cache (nothing to fetch)
      */

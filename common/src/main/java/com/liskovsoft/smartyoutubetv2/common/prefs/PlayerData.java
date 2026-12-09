@@ -30,9 +30,9 @@ import java.util.Map;
 
 public class PlayerData extends DataChangeBase implements PlayerConstants, ProfileChangeListener {
     private static final String VIDEO_PLAYER_DATA = "video_player_data";
-    /** NEWTUBE(buffer-knob): the mobile player's own small prefs file (Media3PlayerInitializer). */
-    public static final String NEWTUBE_PLAYER_PREFS = "newtube_player";
-    /** NEWTUBE(buffer-knob): set once the user picks a "Video buffer" value; see {@link #setVideoBufferTypeByUser}. */
+    /** POCKETTUBE(buffer-knob): the mobile player's own small prefs file (Media3PlayerInitializer). */
+    public static final String POCKETTUBE_PLAYER_PREFS = "newtube_player";
+    /** POCKETTUBE(buffer-knob): set once the user picks a "Video buffer" value; see {@link #setVideoBufferTypeByUser}. */
     public static final String KEY_BUFFER_USER_CHOSEN = "buffer_user_chosen";
     public static final int OK_ONLY_UI = 0;
     public static final int OK_UI_AND_PAUSE = 1;
@@ -45,7 +45,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     public static final int SEEK_PREVIEW_CAROUSEL_FAST = 3;
     @SuppressLint("StaticFieldLeak")
     private static PlayerData sInstance;
-    // NEWTUBE(mobile-ttff): mobile-only cap on the DEFAULT video quality. When the touch flavor turns
+    // POCKETTUBE(mobile-ttff): mobile-only cap on the DEFAULT video quality. When the touch flavor turns
     // this on (see MobileMainApplication), getDefaultVideoFormat() caps its ceiling at 1080p instead of
     // the fixed ~4K rung, so the first media segment + decode is <=1080p (a 4K VP9 first frame dominates
     // click-to-play time) and never 1440p/2160p. In SmartTube the DEFAULT is a *preset* whose resolution
@@ -66,7 +66,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     private FormatItem mVideoFormat;
     private FormatItem mTempVideoFormat;
     private FormatItem mAudioFormat;
-    // NEWTUBE(pin-rescue): session-scoped audio override, mirrors mTempVideoFormat (never persisted).
+    // POCKETTUBE(pin-rescue): session-scoped audio override, mirrors mTempVideoFormat (never persisted).
     private FormatItem mTempAudioFormat;
     private FormatItem mVideoAudioFormat;
     private String mVideoAudioFormatVideoId;
@@ -433,7 +433,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         return mTempVideoFormat;
     }
 
-    // NEWTUBE(pin-rescue): session-scoped audio override, mirrors the video pair above.
+    // POCKETTUBE(pin-rescue): session-scoped audio override, mirrors the video pair above.
     public void setTempAudioFormat(FormatItem format) {
         mTempAudioFormat = format;
     }
@@ -443,7 +443,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     }
 
     /**
-     * NEWTUBE(issues #52/#53): a manual Audio track pick belongs to the video it was made on. It is
+     * POCKETTUBE(issues #52/#53): a manual Audio track pick belongs to the video it was made on. It is
      * kept in memory for that video id only (so a reload of the same video keeps it) and never
      * persisted: the next video starts on its own original track again, like YouTube.
      */
@@ -458,7 +458,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     }
 
     /**
-     * NEWTUBE(issues #52/#53): the persisted audio format as it may apply to ANY video: a codec
+     * POCKETTUBE(issues #52/#53): the persisted audio format as it may apply to ANY video: a codec
      * preference only. A concrete track stored by older versions (a language pick from the gear
      * sheet, saved app-wide) is replaced by the default preset, so it no longer drags every later
      * dubbed video onto that language.
@@ -527,7 +527,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     }
 
     /**
-     * NEWTUBE(buffer-knob): an explicit pick on the "Video buffer" radio (Settings and the in-player
+     * POCKETTUBE(buffer-knob): an explicit pick on the "Video buffer" radio (Settings and the in-player
      * sheet). Also records {@link #KEY_BUFFER_USER_CHOSEN}, so the mobile player's one-time
      * MEDIUM->HIGH default alignment never overrides a deliberate MEDIUM. The value is persisted
      * now and the marker queued behind it on the same (main) looper - the marker can never be
@@ -538,7 +538,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
         setVideoBufferType(type);
         persistNow();
         SharedPreferences prefs = context.getApplicationContext()
-                .getSharedPreferences(NEWTUBE_PLAYER_PREFS, Context.MODE_PRIVATE);
+                .getSharedPreferences(POCKETTUBE_PLAYER_PREFS, Context.MODE_PRIVATE);
         Utils.post(() -> prefs.edit().putBoolean(KEY_BUFFER_USER_CHOSEN, true).apply());
     }
 
@@ -802,7 +802,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
     }
 
     /**
-     * NEWTUBE(mobile-ttff): let the mobile flavor cap the DEFAULT video quality at 1080p.
+     * POCKETTUBE(mobile-ttff): let the mobile flavor cap the DEFAULT video quality at 1080p.
      * TV never calls this, so its default stays unchanged.
      */
     public static void setDefaultVideoFormatMax1080(boolean enable) {
@@ -826,7 +826,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
 
         FormatItem result = formatItem != null ? formatItem : FormatItem.VIDEO_HD_AVC_30;
 
-        // NEWTUBE(mobile-ttff): cap the mobile DEFAULT ceiling at 1080p (see setDefaultVideoFormatMax1080).
+        // POCKETTUBE(mobile-ttff): cap the mobile DEFAULT ceiling at 1080p (see setDefaultVideoFormatMax1080).
         // Only downgrades a 4K/2160p default to a 1080p60 preset; everything <=1080p is left untouched, so
         // the per-device / codec logic above is preserved. TV never sets the flag -> TV default unchanged.
         if (sDefaultVideoFormatMax1080 && result.getHeight() > 1080) {
@@ -890,7 +890,7 @@ public class PlayerData extends DataChangeBase implements PlayerConstants, Profi
 
         String[] split = Helpers.splitData(data);
 
-        // NEWTUBE: default caption look = white on semi-transparent scrim (initSubtitleStyles
+        // POCKETTUBE: default caption look = white on semi-transparent scrim (initSubtitleStyles
         // index 1), matching the official mobile app. The TV default was yellow-on-semi (4).
         int whiteOnSemiBgSubIdx = 1;
         mOKButtonBehavior = Helpers.parseInt(split, 0, OK_ONLY_UI);

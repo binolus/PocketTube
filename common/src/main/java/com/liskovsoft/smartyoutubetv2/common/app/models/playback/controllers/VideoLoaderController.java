@@ -46,10 +46,10 @@ public class VideoLoaderController extends BasePlayerController {
     private Disposable mFormatInfoAction;
     private long mPlaybackGeneration;
     private final PreMediaRetryGate mPreMediaRetry = new PreMediaRetryGate();
-    // NEWTUBE(autoplay-budget): see UnplayableAutoplayBudget.
+    // POCKETTUBE(autoplay-budget): see UnplayableAutoplayBudget.
     private final UnplayableAutoplayBudget mUnplayableBudget = new UnplayableAutoplayBudget();
     /**
-     * NEWTUBE(upcoming-poll): a scheduled live stream / premiere is re-opened until /player answers
+     * POCKETTUBE(upcoming-poll): a scheduled live stream / premiere is re-opened until /player answers
      * with media. That used to happen every 30 s regardless of the schedule, visibility or how long
      * it had been waiting, and every poll also re-fetched /next. The delay now comes from
      * {@link LiveStartPollPolicy#PLAYER} (scheduled start when known, else the not-live streak),
@@ -105,7 +105,7 @@ public class VideoLoaderController extends BasePlayerController {
             getPlayer().showProgressBar(true);
         }
     };
-    /** NEWTUBE(next-prefetch): one-shot deadline timer, see {@link NextPrefetchPolicy}. */
+    /** POCKETTUBE(next-prefetch): one-shot deadline timer, see {@link NextPrefetchPolicy}. */
     private final Runnable mNextPrefetchDue = this::onNextPrefetchDue;
     /** What this playback may still spend on autoplay-next resolutions (targets, retries). */
     private final NextPrefetchLedger mNextPrefetchLedger = new NextPrefetchLedger();
@@ -129,7 +129,7 @@ public class VideoLoaderController extends BasePlayerController {
         mPreMediaRetry.clear();
         mUnplayableBudget.onOpen(mReloadDispatching, SystemClock.elapsedRealtime());
         if (!mReloadDispatching) {
-            mUpcomingVideoId = null; // NEWTUBE(upcoming-poll): a user open starts a fresh streak
+            mUpcomingVideoId = null; // POCKETTUBE(upcoming-poll): a user open starts a fresh streak
         }
         if (item == null) {
             return;
@@ -251,7 +251,7 @@ public class VideoLoaderController extends BasePlayerController {
 
         Video previous = mSuggestionsController.getPrevious();
         if (previous != null) {
-            previous.fromPrevious = true; // NEWTUBE(prev-resume): resume where the user left it
+            previous.fromPrevious = true; // POCKETTUBE(prev-resume): resume where the user left it
         }
         openVideoInt(previous);
 
@@ -324,7 +324,7 @@ public class VideoLoaderController extends BasePlayerController {
         preloadNextVideoIfNeeded(); // fallback only - the deadline timer below normally fires first
     }
 
-    // NEWTUBE(next-prefetch): keep the autoplay-next deadline in step with the playhead. Every
+    // POCKETTUBE(next-prefetch): keep the autoplay-next deadline in step with the playhead. Every
     // event that moves "wall time until the end" re-arms it; pause/end/open cancel it.
     @Override
     public void onPlay() {
@@ -419,7 +419,7 @@ public class VideoLoaderController extends BasePlayerController {
     private void loadVideo(Video item) {
         if (getPlayer() != null && item != null) {
             mPlaybackGeneration++;
-            mPlayedWallMs = 0; // NEWTUBE(next-prefetch): the short-clip guard counts per open
+            mPlayedWallMs = 0; // POCKETTUBE(next-prefetch): the short-clip guard counts per open
             mPlayingSinceMs = -1;
             NetPath.logOpen(item.videoId, item.getTitle()); // NetPath milestone 1: open requested
             mPlaylist.setCurrent(item);
@@ -474,7 +474,7 @@ public class VideoLoaderController extends BasePlayerController {
         Utils.post(mShowProgressBar);
         disposeActions();
 
-        // NEWTUBE(downloads): a downloaded video plays straight from its file. There is nothing to
+        // POCKETTUBE(downloads): a downloaded video plays straight from its file. There is nothing to
         // resolve and nothing to fail over to, so the whole /player path is skipped.
         if (video.isLocal()) {
             mPreMediaRetry.clear();
@@ -483,7 +483,7 @@ public class VideoLoaderController extends BasePlayerController {
             return;
         }
 
-        // NEWTUBE(kids-channel): the channel the card or the next-video slot carries.
+        // POCKETTUBE(kids-channel): the channel the card or the next-video slot carries.
         MediaServiceManager.noteChannel(video);
         MediaItemService mediaItemManager = getMediaItemService();
         mFormatInfoAction = mediaItemManager.getFormatInfoObserve(video.videoId)
@@ -491,7 +491,7 @@ public class VideoLoaderController extends BasePlayerController {
                            error -> {
                                mPreMediaRetry.clear(); // ordinary transport-error recovery owns this failure
                                getPlayer().showProgressBar(false);
-                               // NEWTUBE(downloads): the network path failed, but a downloaded
+                               // POCKETTUBE(downloads): the network path failed, but a downloaded
                                // copy of this very video is on the device - play that instead of
                                // showing an outage. Online, the download never pre-empts streaming.
                                String localCopy = VideoDownloads.localUriFor(video.videoId);
@@ -582,7 +582,7 @@ public class VideoLoaderController extends BasePlayerController {
                 if (mUnplayableBudget.onUnplayable()) {
                     loadNextVideoPastUnplayable(5_000);
                 } else {
-                    // NEWTUBE(autoplay-budget): the second unplayable video in a row autoplay
+                    // POCKETTUBE(autoplay-budget): the second unplayable video in a row autoplay
                     // reached - stop here instead of walking the related list (issue #5 storm).
                     NetPath.log(NetPath.context() + " autoplay-stop reason=unplayable-streak skips="
                             + mUnplayableBudget.skips());
@@ -595,7 +595,7 @@ public class VideoLoaderController extends BasePlayerController {
             //    scheduleNextVideoTimer(5_000);
             //}
         } else if (formatInfo.isLive() && (formatInfo.containsDashUrl() || formatInfo.containsHlsUrl())) {
-            // NEWTUBE(live): a live stream must ride a URL manifest - media3 refreshes it natively
+            // POCKETTUBE(live): a live stream must ride a URL manifest - media3 refreshes it natively
             // (live window, manifest reload, behind-live-window recovery). The generated MPD is a
             // static side-load that cannot refresh: on media3 it produced a fake ~48h static
             // window that ended playback instantly (zero media fetched). Prefer the DASH manifest
@@ -628,7 +628,7 @@ public class VideoLoaderController extends BasePlayerController {
             player.openHlsUrl(formatInfo.getHlsManifestUrl());
         } else if (formatInfo.isHlsVodSelected()
                 && !(getPlayerData().isLegacyCodecsForced() && formatInfo.containsUrlFormats())) {
-            // NEWTUBE(delivery): SABR-only adaptive formats, but the answer carries HLS (VodDelivery).
+            // POCKETTUBE(delivery): SABR-only adaptive formats, but the answer carries HLS (VodDelivery).
             Log.d(TAG, "Loading regular video in hls format (no adaptive links)...");
             player.openHlsVod(formatInfo);
         } else if (formatInfo.containsUrlFormats()) {
@@ -638,7 +638,7 @@ public class VideoLoaderController extends BasePlayerController {
             Log.d(TAG, "Empty format info received. Seems future live translation. No video data to pass to the player.");
             player.setTitle(formatInfo.getPlayabilityReason());
             player.showProgressBar(false);
-            // NEWTUBE(upcoming-poll): every poll re-runs the whole open; the watch page already
+            // POCKETTUBE(upcoming-poll): every poll re-runs the whole open; the watch page already
             // shows this video's /next from the first one (or its eager fetch is in flight).
             mSuggestionsController.loadSuggestionsOnce(getVideo());
             bgImageUrl = getVideo().getBackgroundUrl();
@@ -650,7 +650,7 @@ public class VideoLoaderController extends BasePlayerController {
     }
 
     private void reloadVideo(int delayMs) {
-        // NEWTUBE(upcoming-poll): any reload replaces a pending upcoming poll (same Runnable).
+        // POCKETTUBE(upcoming-poll): any reload replaces a pending upcoming poll (same Runnable).
         mUpcomingPollDueAtMs = 0;
 
         if (getPlayer() == null) {
@@ -666,7 +666,7 @@ public class VideoLoaderController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(upcoming-poll): schedules the next "has it started yet?" reload. See the field docs.
+     * POCKETTUBE(upcoming-poll): schedules the next "has it started yet?" reload. See the field docs.
      */
     private void scheduleUpcomingPoll(MediaItemFormatInfo formatInfo) {
         Video video = getVideo();
@@ -715,7 +715,7 @@ public class VideoLoaderController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(upcoming-poll): back on screen while a poll scheduled at the hidden (slowed) cadence
+     * POCKETTUBE(upcoming-poll): back on screen while a poll scheduled at the hidden (slowed) cadence
      * is still pending - bring it in to where the foreground cadence would have put it.
      */
     private void hastenUpcomingPollIfNeeded() {
@@ -764,7 +764,7 @@ public class VideoLoaderController extends BasePlayerController {
 
         disposeActions();
 
-        // NEWTUBE(switch-cancel): the same warm-and-cancel the browse tap does in
+        // POCKETTUBE(switch-cancel): the same warm-and-cancel the browse tap does in
         // PlaybackPresenter.openVideo, for the IN-PLAYER switch (related tap, queue tap, next).
         // That path used to reach neither half, and both matter on a slow link:
         //   - cancel: VideoInfoService.getVideoInfo is synchronized on the singleton for a whole
@@ -799,7 +799,7 @@ public class VideoLoaderController extends BasePlayerController {
         RxHelper.disposeActions(mFormatInfoAction);
         Utils.removeCallbacks(mReloadVideo, mLoadNext, mLoadNextPastUnplayable, mRestartEngine,
                 mMetadataSync, mNextPrefetchDue);
-        mUpcomingPollDueAtMs = 0; // NEWTUBE(upcoming-poll): its reload was just removed above
+        mUpcomingPollDueAtMs = 0; // POCKETTUBE(upcoming-poll): its reload was just removed above
     }
 
     public void restartEngine() {
@@ -1045,7 +1045,7 @@ public class VideoLoaderController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(next-prefetch): called by the deadline timer ({@link #scheduleNextPrefetch}, armed on
+     * POCKETTUBE(next-prefetch): called by the deadline timer ({@link #scheduleNextPrefetch}, armed on
      * play/seek/speed) and, as a fallback, the minute {@link #onTickle()}. Once
      * {@link NextPrefetchPolicy} says the end is near, prefetch the NEXT video's format info: it
      * lands in the media service's format cache (and the single-flight collapses a concurrent
@@ -1073,7 +1073,7 @@ public class VideoLoaderController extends BasePlayerController {
 
         if (NextPrefetchPolicy.isDue(getPlayer().getDurationMs(), getPlayer().getPositionMs(),
                 getPlayer().getSpeed(), playedWallMs())) {
-            // NEWTUBE(prepare-stash): once the next video's info lands, also pre-build its
+            // POCKETTUBE(prepare-stash): once the next video's info lands, also pre-build its
             // MediaSource (the MPD XML gen+parse the open path would otherwise pay) - but ONLY
             // when the open dispatch below (processFormatInfo) would take the plain
             // openDash(formatInfo) branch. The engine stashes it one-slot and consumes it on the
@@ -1125,7 +1125,7 @@ public class VideoLoaderController extends BasePlayerController {
     }
 
     /**
-     * NEWTUBE(prepare-stash): true only when {@link #processFormatInfo} would route this info
+     * POCKETTUBE(prepare-stash): true only when {@link #processFormatInfo} would route this info
      * through the plain {@code player.openDash(formatInfo)} branch (generated static MPD).
      * Mirrors that dispatch exactly: unplayable, live (URL-manifest routes AND the generated-MPD
      * live last resort), merged (high-bitrate + extended HLS), sabr and url-list routes must NOT

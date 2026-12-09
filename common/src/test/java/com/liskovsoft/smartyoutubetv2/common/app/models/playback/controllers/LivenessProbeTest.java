@@ -49,7 +49,7 @@ public class LivenessProbeTest {
     }
 
     /**
-     * NEWTUBE(offline-wait): an episode that began with no validated network already saw its
+     * POCKETTUBE(offline-wait): an episode that began with no validated network already saw its
      * failure, so the first answer is the recovery (a VPN / unvalidated network never fires a
      * network edge).
      */

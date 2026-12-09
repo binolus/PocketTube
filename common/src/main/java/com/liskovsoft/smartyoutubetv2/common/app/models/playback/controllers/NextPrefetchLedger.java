@@ -1,7 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
 /**
- * NEWTUBE(next-prefetch): how many autoplay-next /player resolutions one playback may spend, and
+ * POCKETTUBE(next-prefetch): how many autoplay-next /player resolutions one playback may spend, and
  * when. One ledger per controller, reset by a new playback generation (every open).
  *
  * <ul>

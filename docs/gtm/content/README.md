@@ -1,4 +1,4 @@
-# NewTube launch content — posting index
+# PocketTube launch content — posting index
 
 This folder holds the finished, per-channel launch copy. Each file is written for **one**
 venue and is deliberately distinct in structure, examples, and phrasing (the anti-slop rule —

@@ -4,7 +4,7 @@ import java.util.ArrayDeque;
 import java.util.Iterator;
 
 /**
- * NEWTUBE(shelf-tail): what a row section (Home, Music, News...) loads once its section list is
+ * POCKETTUBE(shelf-tail): what a row section (Home, Music, News...) loads once its section list is
  * done - the next page of its shelves, in turn.
  *
  * <p>The phone flattens a row section's shelves into one grid. A TV section list ends early: signed-in

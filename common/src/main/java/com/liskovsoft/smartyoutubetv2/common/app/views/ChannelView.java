@@ -10,7 +10,7 @@ public interface ChannelView {
     void clear();
 
     /**
-     * NEWTUBE(page-load-errors): the channel's first load put nothing on screen. {@code state} is a
+     * POCKETTUBE(page-load-errors): the channel's first load put nothing on screen. {@code state} is a
      * {@link LoadFailure} constant; the retry is
      * {@link com.liskovsoft.smartyoutubetv2.common.app.presenters.ChannelPresenter#reload}. If the
      * view still holds rows (a pull-to-refresh that failed), it keeps them. Dismissed by
@@ -20,7 +20,7 @@ public interface ChannelView {
     }
 
     /**
-     * NEWTUBE(page-load-errors): the NEXT page of a section failed. The rows on screen stay; the
+     * POCKETTUBE(page-load-errors): the NEXT page of a section failed. The rows on screen stay; the
      * retry is another {@code onScrollEnd} for the same section, which re-asks for the same page.
      */
     default void showLoadMoreFailure() {

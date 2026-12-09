@@ -181,7 +181,7 @@
     <string name="mobile_comments_unlike">Quitar me gusta</string>
     <string name="mobile_comments_liked">Te gusta</string>
     <string name="mobile_comments_sign_in_to_like">Inicia sesión para dar me gusta a los comentarios</string>
-    <!-- NEWTUBE(write-comments) -->
+    <!-- POCKETTUBE(write-comments) -->
     <string name="mobile_comments_add_hint">Añade un comentario&#8230;</string>
     <string name="mobile_comments_reply_hint">Añade una respuesta&#8230;</string>
     <string name="mobile_comments_reply">Responder</string>
@@ -371,7 +371,7 @@
     <string name="mobile_download_channel_name">Descargas</string>
     <string name="mobile_download_channel_desc">Progreso de las descargas de vídeo</string>
 
-    <!-- NEWTUBE(update-flow) -->
+    <!-- POCKETTUBE(update-flow) -->
     <string name="mobile_update_checking">Buscando actualizaciones…</string>
     <string name="mobile_update_up_to_date">PocketTube está actualizado</string>
     <string name="mobile_update_version">Versión %1$s</string>

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NEWTUBE(comments-panel): "12 replies" under the comment at the top of a replies page, lined up
+<!-- POCKETTUBE(comments-panel): "12 replies" under the comment at the top of a replies page, lined up
      with the comments' text column. -->
 <TextView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"

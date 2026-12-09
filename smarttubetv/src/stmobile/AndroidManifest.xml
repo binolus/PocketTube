@@ -78,37 +78,37 @@
          Instance reuse (what singleInstance used to provide) comes from
          FLAG_ACTIVITY_REORDER_TO_FRONT, added by ViewManager on the touch flavor
          (setReorderToFrontEnabled in MobileMainApplication) and by the notification intent. -->
-    <!-- NEWTUBE(ui-mode): every touch activity also lists uiMode in configChanges. A light/dark switch
+    <!-- POCKETTUBE(ui-mode): every touch activity also lists uiMode in configChanges. A light/dark switch
          - which a scheduled dark mode or battery saver does unattended - used to recreate them,
          which reloaded the playing video. With the Theme setting (System default / Light / Dark,
          ThemeMode) the app decides itself when a screen changes side: MobileActivity.checkTheme
          recreates an ordinary screen (Browse and Settings keep their state across it), and the
          player re-colours its watch page in place so the video never stops. -->
     <application
-        android:name="com.newtube.mobile.MobileMainApplication"
-        android:theme="@style/Theme.NewTube"
+        android:name="com.pockettube.mobile.MobileMainApplication"
+        android:theme="@style/Theme.PocketTube"
         tools:replace="android:name,android:theme">
 
         <!-- The TV manifest makes Splash singleInstance, which puts it in a separate task and
              forces Android's non-overridable cross-task slide when it routes into mobile Home.
              Keep the launcher and Home in the same normal phone task. -->
-        <!-- NEWTUBE(theme): uiMode too - the first launch after the Theme setting's migration applies
+        <!-- POCKETTUBE(theme): uiMode too - the first launch after the Theme setting's migration applies
              the app's night mode (ThemeMode, setApplicationNightMode on Android 12+) while this
              routing screen may still be starting; it draws nothing, so it must not be relaunched. -->
         <activity
             android:name="com.liskovsoft.smartyoutubetv2.tv.ui.main.SplashActivity"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|uiMode"
-            android:theme="@style/Theme.NewTube"
+            android:theme="@style/Theme.PocketTube"
             tools:replace="android:launchMode,android:configChanges" />
 
         <activity
-            android:name="com.newtube.mobile.ui.browse.MobileBrowseActivity"
+            android:name="com.pockettube.mobile.ui.browse.MobileBrowseActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.PocketTube" />
 
         <!--
           Touch player (Wave 2). configChanges covers orientation/screenSize/keyboardHidden so
@@ -122,7 +122,7 @@
           (portrait-only on Pixel) never rotated. MobilePlaybackActivity.FREE_ORIENTATION.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.playback.MobilePlaybackActivity"
+            android:name="com.pockettube.mobile.ui.playback.MobilePlaybackActivity"
             android:enableOnBackInvokedCallback="true"
             tools:targetApi="33"
             android:exported="false"
@@ -130,7 +130,7 @@
             android:supportsPictureInPicture="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="user"
-            android:theme="@style/Theme.NewTube.Player" />
+            android:theme="@style/Theme.PocketTube.Player" />
 
         <!--
           Background-playback foreground service (Background Audio + PiP wave). Reuses the single
@@ -140,7 +140,7 @@
           survives backgrounding / screen-off on API 34+.
         -->
         <service
-            android:name="com.newtube.mobile.ui.playback.MobilePlaybackService"
+            android:name="com.pockettube.mobile.ui.playback.MobilePlaybackService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
@@ -152,7 +152,7 @@
           (first startForeground reached from the foreground; API 31+ rejection tolerated).
         -->
         <service
-            android:name="com.newtube.mobile.casting.CastSessionService"
+            android:name="com.pockettube.mobile.casting.CastSessionService"
             android:exported="false"
             android:foregroundServiceType="mediaPlayback" />
 
@@ -163,14 +163,14 @@
           onStartCommand, stopped when the queue is empty.
         -->
         <service
-            android:name="com.newtube.mobile.downloads.MobileDownloadService"
+            android:name="com.pockettube.mobile.downloads.MobileDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
-        <!-- NEWTUBE(update-flow): holds the app in the foreground while an update APK downloads,
+        <!-- POCKETTUBE(update-flow): holds the app in the foreground while an update APK downloads,
              so leaving the app doesn't cut the transfer (UpdateDownloadService). -->
         <service
-            android:name="com.newtube.mobile.update.UpdateDownloadService"
+            android:name="com.pockettube.mobile.update.UpdateDownloadService"
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
@@ -182,26 +182,26 @@
           closures captured by it) would otherwise be lost on a config change.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.dialog.MobileAppDialogActivity"
+            android:name="com.pockettube.mobile.ui.dialog.MobileAppDialogActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.PocketTube.Dialog" />
 
         <!--
-          Update sheet (NEWTUBE update-flow): a transparent host for one bottom sheet, so About's
+          Update sheet (POCKETTUBE update-flow): a transparent host for one bottom sheet, so About's
           Check for updates, the You tab's update row and the update snackbars all open it, and it
           is still there to resume the install after Android's "Install unknown apps" screen.
           configChanges: a rotation keeps the sheet (the download state lives in AppUpdates).
         -->
         <activity
-            android:name="com.newtube.mobile.ui.update.MobileUpdateActivity"
+            android:name="com.pockettube.mobile.ui.update.MobileUpdateActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.PocketTube.Dialog" />
 
         <!--
           Touch Channel-Uploads list + Channel page (Wave 4a). Same singleInstance +
@@ -210,20 +210,20 @@
           content (and the presenter's in-flight Rx load) instead of recreating the screen.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.channel.MobileChannelUploadsActivity"
+            android:name="com.pockettube.mobile.ui.channel.MobileChannelUploadsActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.PocketTube" />
 
         <activity
-            android:name="com.newtube.mobile.ui.channel.MobileChannelActivity"
+            android:name="com.pockettube.mobile.ui.channel.MobileChannelActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.PocketTube" />
 
         <!--
           Touch Search screen (Wave 4b). Same singleInstance + configChanges pattern as the
@@ -233,13 +233,13 @@
           keyboard is up while typing a query.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.search.MobileSearchActivity"
+            android:name="com.pockettube.mobile.ui.search.MobileSearchActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
             android:windowSoftInputMode="adjustResize"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.PocketTube" />
 
         <!--
           Touch device-code sign-in screen (Wave 5, ARCHITECTURE.md section 7). Same
@@ -249,12 +249,12 @@
           and the already-rendered code/QR instead of restarting the whole sign-in flow.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.signin.MobileSignInActivity"
+            android:name="com.pockettube.mobile.ui.signin.MobileSignInActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.PocketTube" />
 
         <!--
           Sign-in keep-alive (shortService): keeps the device-code token poll's network alive
@@ -262,7 +262,7 @@
           behind the tab. Started on approval hand-off, stopped on success/error/exit.
         -->
         <service
-            android:name="com.newtube.mobile.ui.signin.MobileSignInKeepaliveService"
+            android:name="com.pockettube.mobile.ui.signin.MobileSignInKeepaliveService"
             android:exported="false"
             android:foregroundServiceType="shortService" />
 
@@ -273,12 +273,12 @@
           web page. Translucent dialog theme avoids a black flash on this finish-in-onCreate screen.
         -->
         <activity
-            android:name="com.newtube.mobile.ui.webbrowser.MobileWebBrowserActivity"
+            android:name="com.pockettube.mobile.ui.webbrowser.MobileWebBrowserActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog" />
+            android:theme="@style/Theme.PocketTube.Dialog" />
 
         <!--
           Companion-device / remote-control pairing (parity gap). Touch replacement for the Leanback
@@ -287,25 +287,25 @@
           pairing-code Rx subscription and the already-rendered code.
         -->
         <!--
-          Phone Settings (issue #2): the settings tree of com.newtube.mobile.ui.settings, one page
+          Phone Settings (issue #2): the settings tree of com.pockettube.mobile.ui.settings, one page
           at a time. Same shared task and configChanges as the other touch screens (a theme switch
           recreates it through MobileActivity.checkTheme, landing on the same page).
         -->
         <activity
-            android:name="com.newtube.mobile.ui.settings.MobileSettingsActivity"
+            android:name="com.pockettube.mobile.ui.settings.MobileSettingsActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.PocketTube" />
 
         <activity
-            android:name="com.newtube.mobile.ui.adddevice.MobileAddDeviceActivity"
+            android:name="com.pockettube.mobile.ui.adddevice.MobileAddDeviceActivity"
             android:exported="false"
             android:launchMode="singleTop"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube" />
+            android:theme="@style/Theme.PocketTube" />
 
     </application>
 

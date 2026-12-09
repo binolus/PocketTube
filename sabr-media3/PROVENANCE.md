@@ -1,7 +1,7 @@
 # Optional Media3 SABR VOD source
 
 This is an experimental production library, not the older debug delivery proof.
-NewTube's preference defaults off. It uses stock Media3 1.10.1; it does not restore
+PocketTube's preference defaults off. It uses stock Media3 1.10.1; it does not restore
 the vendored ExoPlayer fork or introduce a different decoder/client.
 
 ## Retained protocol definitions
@@ -9,7 +9,7 @@ the vendored ExoPlayer fork or introduce a different decoder/client.
 The schemas in `src/main/proto/sabr` derive from this repository's `tv-legacy`
 tag, commit `ccb01fc4ad6e573eec7c23bb0b590fa51947727d`, subtree
 `exoplayer-amzn-2.10.6/library/sabr/src/main/proto/sabr`. Their Java package is
-changed to `com.newtube.sabr.proto.*`; wire fields are preserved. The two context
+changed to `com.pockettube.sabr.proto.*`; wire fields are preserved. The two context
 policy schemas were checked against upstream and the same retained tag. Generated
 Java is a build artifact, using pinned protoc/protobuf-javalite 3.22.3.
 

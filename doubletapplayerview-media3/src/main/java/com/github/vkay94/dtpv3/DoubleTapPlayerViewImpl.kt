@@ -36,7 +36,7 @@ open class DoubleTapPlayerViewImpl @JvmOverloads constructor(
     private val gestureListener: DoubleTapGestureListener = DoubleTapGestureListener(this)
 
     /**
-     * NEWTUBE(motion): a single tap acts when the finger lifts, not once the double-tap timeout
+     * POCKETTUBE(motion): a single tap acts when the finger lifts, not once the double-tap timeout
      * has ruled out a second tap (~300 ms of "the tap did nothing"). A second tap then turns the
      * pair into a double tap after all: [doubleTapBeganListener] is told first, so the owner can
      * undo what the first tap did.
@@ -50,7 +50,7 @@ open class DoubleTapPlayerViewImpl @JvmOverloads constructor(
     var doubleTapBeganListener: DoubleTapBeganListener? = null
 
     /**
-     * NEWTUBE(hold-speed): press-and-hold on the video (YouTube's 2x). [onHoldStart] is asked when
+     * POCKETTUBE(hold-speed): press-and-hold on the video (YouTube's 2x). [onHoldStart] is asked when
      * a still finger passes the long-press timeout - not during a double-tap seek - and answers
      * whether it took the hold; [onHoldEnd] follows when that finger lifts or the touch is taken.
      */
@@ -198,7 +198,7 @@ open class DoubleTapPlayerViewImpl @JvmOverloads constructor(
         }
         if (isDoubleTapEnabled) {
             gestureDetector.onTouchEvent(ev)
-            // NEWTUBE(motion): a parent took the touch (drag, pinch) - the detector forgets its
+            // POCKETTUBE(motion): a parent took the touch (drag, pinch) - the detector forgets its
             // taps, and the double-tap mode must not outlive them to swallow the next tap.
             if (ev.actionMasked == MotionEvent.ACTION_CANCEL && gestureListener.isDoubleTapping) {
                 gestureListener.cancelInDoubleTapMode()

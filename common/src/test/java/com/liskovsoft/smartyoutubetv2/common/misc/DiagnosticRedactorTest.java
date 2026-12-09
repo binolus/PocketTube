@@ -126,7 +126,7 @@ public class DiagnosticRedactorTest {
                         + " nOut=0/0,unchanged=0,size=absent sOut=0/0,unchanged=0,size=absent ms=1",
                 "09-27 14:59:29.948  5327  5459 D NetPath : web-pot-session new reason=initial visitorSource=app"
                         + " visitor=75eab55d0f prevAgeMs=-1 buildMs=1867 binding=streaming:visitor,player:video",
-                "\tat com.newtube.mobile.player.Media3SourceFactory.fromDashFormatInfo(Media3SourceFactory.java:930)",
+                "\tat com.pockettube.mobile.player.Media3SourceFactory.fromDashFormatInfo(Media3SourceFactory.java:930)",
         };
         for (String line : lines) {
             assertEquals(line, DiagnosticRedactor.redact(line));

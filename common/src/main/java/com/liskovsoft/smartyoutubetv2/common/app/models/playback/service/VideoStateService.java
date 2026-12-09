@@ -228,7 +228,7 @@ public class VideoStateService implements ProfileChangeListener {
                 }
             }
 
-            // NEWTUBE(perf): this restore runs on the main thread inside SplashActivity.onCreate on
+            // POCKETTUBE(perf): this restore runs on the main thread inside SplashActivity.onCreate on
             // every cold start. Adding the ~300 persisted states one by one through the LRU list is
             // quadratic twice over: each add() scans the list with State.equals (two Video.hashCode
             // computations per comparison) and then copies the whole CopyOnWriteArrayList. Collapse

@@ -282,7 +282,7 @@
         "This action is turned off for content made for kids"
       ]
     },
-    "trouble_history": "GitHub issue #5 \"Unknown source error\" (newtube-launch/issue5/findings.md): NewTube ring of 9 clients all fail signed out. yt-dlp plays it ONLY through web_embedded.",
+    "trouble_history": "GitHub issue #5 \"Unknown source error\" (newtube-launch/issue5/findings.md): PocketTube ring of 9 clients all fail signed out. yt-dlp plays it ONLY through web_embedded.",
     "hls_formats_listed": true,
     "notes": "max 2160p30 SDR; protocols {'https': 27, 'm3u8_native': 6}; channel subscribers ~51,000",
     "verified_at": "2026-09-28T16:05:15Z"

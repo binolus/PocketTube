@@ -20,12 +20,12 @@
 
     <!-- Touch player controls -->
     <dimen name="mobile_player_center_button">64dp</dimen>
-    <!-- 48dp touch target around a 24dp glyph (12dp padding); was 40dp (NEWTUBE(touch)). -->
+    <!-- 48dp touch target around a 24dp glyph (12dp padding); was 40dp (POCKETTUBE(touch)). -->
     <dimen name="mobile_player_icon_button">48dp</dimen>
     <dimen name="mobile_player_top_scrim_height">112dp</dimen>
     <dimen name="mobile_player_bottom_scrim_height">128dp</dimen>
     <dimen name="mobile_player_time_text">13sp</dimen>
-    <!-- NEWTUBE(seek bar): the seek bar's box (its touch band; the track lies on its bottom edge in
+    <!-- POCKETTUBE(seek bar): the seek bar's box (its touch band; the track lies on its bottom edge in
          portrait), the bottom row's margin over it (the rows overlap by 8dp: only the band's
          lower part below the row's icons scrubs) and the dragged time/chapter pill's margin. -->
     <dimen name="mobile_player_bar_height">18dp</dimen>
@@ -37,7 +37,7 @@
     <dimen name="mobile_watch_avatar_size">40dp</dimen>
     <dimen name="mobile_watch_related_thumb_width">160dp</dimen>
     <dimen name="mobile_watch_related_thumb_height">90dp</dimen>
-    <!-- NEWTUBE(comments-panel): a comment's avatar; its text column starts 12dp after it. -->
+    <!-- POCKETTUBE(comments-panel): a comment's avatar; its text column starts 12dp after it. -->
     <dimen name="mobile_comment_avatar">28dp</dimen>
 
     <!-- Settings (issue #2): YouTube's measured list geometry - 16dp side inset, 24dp icons with

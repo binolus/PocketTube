@@ -45,7 +45,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     private static final int MAX_CONSECUTIVE_AUTO_FIXES = 3;
     private final BufferingDetector mBufferingDetector = new BufferingDetector(this);
     /**
-     * NEWTUBE(wall-swap): the recovery walk for a refused request the engine is holding (see
+     * POCKETTUBE(wall-swap): the recovery walk for a refused request the engine is holding (see
      * {@link #onMediaRefusedAhead}), and the video whose refusal it already blamed and recorded.
      * If the swap fails, the refusal reaches {@link #onEngineError} as a plain 403: the blame and
      * the wall are not recorded twice, and an answer the walk already cached is what the reload
@@ -61,7 +61,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     private int mConsecutiveAutoFixCount;
     private String mAutoFixVideoId;
     private boolean mAutoReloadPending;
-    // NEWTUBE(pin-rescue): one-shot-per-open guard. media3 pins an EXPLICIT video-quality rung
+    // POCKETTUBE(pin-rescue): one-shot-per-open guard. media3 pins an EXPLICIT video-quality rung
     // with a TrackSelectionOverride, which disables per-track exclusion - so a rung whose
     // googlevideo URL persistently 403s can never be dropped, and the reload loop just re-pins the
     // dead format until the cap surfaces an error (the legacy engine had TrackErrorFixer for this).
@@ -72,14 +72,14 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     // with the auto-fix cap (healthy playback or a user-initiated open).
     private boolean mPinRescueArmed;
     private String mPinRescueVideoId;
-    // NEWTUBE(pin-rescue): audio twin of the video pin rescue above. A persisted audio-language
+    // POCKETTUBE(pin-rescue): audio twin of the video pin rescue above. A persisted audio-language
     // pin maps to ONE concrete rendition (itag), and if that rendition's URL persistently 403s,
     // every reload re-pins it - observed on-device as an infinite loop replaying the same 41s
     // (the manifest's alternative audio codec of the same language was never tried). One rescue
     // per failing cycle: the video pin goes first, the audio pin on the next failing cycle.
     private boolean mAudioPinRescueArmed;
     private String mAudioPinRescueVideoId;
-    // NEWTUBE(decoder-fallback): a video/audio renderer error (a decoder that failed to init, e.g.
+    // POCKETTUBE(decoder-fallback): a video/audio renderer error (a decoder that failed to init, e.g.
     // after sleep or with another app holding the codec) used to persist FHD AVC / HQ MP4A as the
     // user's format, so one transient failure capped every later video. Now the fallback is
     // session-scoped like the pin rescue: armed for THIS video, re-asserted on our reload (whose
@@ -87,7 +87,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     // again (upstream eb3713bd, #6326).
     private String mVideoDecoderFallbackVideoId;
     private String mAudioDecoderFallbackVideoId;
-    // NEWTUBE(same-position cap): errors recurring at (nearly) the SAME media position count in
+    // POCKETTUBE(same-position cap): errors recurring at (nearly) the SAME media position count in
     // their own window that onPlay does NOT reset. After a reload most of the replayed span plays
     // from the disk cache, so reaching READY+playing proves nothing about the chunk that killed
     // the previous cycle - the plain consecutive cap resets on that false-healthy signal and the
@@ -122,7 +122,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     // The network callback owns a cancellable Runnable per registration. The timer stays separate
     // because Utils.post/postDelayed dedupe per instance; neither trigger may cancel the other.
     private final Runnable mScheduledRetry = () -> requestAutoRetry("timer", false);
-    // NEWTUBE(recovery-probe): pulls the next timer retry forward the moment the server answers
+    // POCKETTUBE(recovery-probe): pulls the next timer retry forward the moment the server answers
     // again after failing (see LivenessProbe). Spends the normal retry budget; never refills it.
     private LivenessProbe mLivenessProbe;
     private static volatile okhttp3.OkHttpClient sProbeClient;
@@ -140,7 +140,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             surfaceCappedError(error.getMessage(), error);
             return;
         }
-        // NEWTUBE(wall-swap): the reload below replaces a swap still in flight.
+        // POCKETTUBE(wall-swap): the reload below replaces a swap still in flight.
         disposeSwap();
         Log.e(TAG, "Player error occurred: %s. Trying to fix…", type);
         long positionMs = getPlayer() != null ? getPlayer().getPositionMs() : -1;
@@ -156,7 +156,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     @Override
     public void onLongBuffering() {
         if (mTerminalSourceCapped || getPlayer() != null && !getPlayer().allowsAutomaticSourceRecovery()) return;
-        // NEWTUBE(readiness): media held back for pre-roll ads is waiting as announced, not
+        // POCKETTUBE(readiness): media held back for pre-roll ads is waiting as announced, not
         // stalled - lowering the quality would buy nothing. Look again once more time has passed.
         long readinessHoldMs = getPlayer() != null ? getPlayer().getMediaReadinessHoldMs() : 0;
         if (readinessHoldMs > 0) {
@@ -166,7 +166,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
         }
         if (isStreamEnded()) {
             getMainController().onPlayEnd();
-        // NEWTUBE(buffer-rescue): a branch here used to read "VOD + subtitles on" as "the
+        // POCKETTUBE(buffer-rescue): a branch here used to read "VOD + subtitles on" as "the
         // subtitles are what's hanging", call disableSubtitles() and reload. On a slow link that
         // attribution is simply wrong - a subtitle sidecar is a few KB and is never why 20s of
         // buffering accumulated - and the price was permanent: disableSubtitles() writes two
@@ -232,7 +232,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             mAutoReloadPending = false; // our automatic reload landing - keep the count
             NetPath.log(NetPath.context() + " recovery-reload-landed video=" + videoId
                     + " attempt=" + mConsecutiveAutoFixCount);
-            // NEWTUBE(pin-rescue): VideoStateController (registered before us) has just cleared
+            // POCKETTUBE(pin-rescue): VideoStateController (registered before us) has just cleared
             // tempVideoFormat in its own onNewVideo; re-assert Auto here so the reopened source's
             // restoreVideoFormat reads it back instead of the failing persisted/temp pin.
             reassertPinRescueIfArmed(videoId);
@@ -272,7 +272,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
 
     @Override
     public void onViewResumed() {
-        // NEWTUBE(foreground-retry): the timer budget covers ~8 min of outage, after which nothing
+        // POCKETTUBE(foreground-retry): the timer budget covers ~8 min of outage, after which nothing
         // retries until the user acts. But the outage that outlasts the budget is the ordinary one
         // - a metro ride, a long tunnel, a dead-zone stretch - and what ends it is the user taking
         // the phone out again. Coming back to the foreground IS that user action in all but name,
@@ -320,7 +320,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     @Override
     public void onFinish() {
         mBufferingDetector.reset();
-        disposeSwap(); // NEWTUBE(wall-swap): the open it would re-point is gone
+        disposeSwap(); // POCKETTUBE(wall-swap): the open it would re-point is gone
         // Playback session ended: drop the dead-state listener so it can't leak or fire into a gone player.
         clearErrorCapped();
         // The activity is reused for the next video - never hand it a stale notice.
@@ -336,7 +336,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     @Override
     public void onEngineReleased() {
         mBufferingDetector.reset();
-        disposeSwap(); // NEWTUBE(wall-swap): the open it would re-point is gone
+        disposeSwap(); // POCKETTUBE(wall-swap): the open it would re-point is gone
         // A scheduled reload can't land after release (VideoLoaderController disposes its
         // callbacks), so drop the marker: a later re-open of the same video is a user action.
         // The count itself survives on purpose - restartEngine() fix cycles release+recreate the
@@ -369,7 +369,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
         String errorContent = error != null ? error.getMessage() : null;
         String errorTitle = getErrorTitle(type, rendererIndex);
 
-        // NEWTUBE(offline-wait): a media load failing with no network at all - wait for one.
+        // POCKETTUBE(offline-wait): a media load failing with no network at all - wait for one.
         if (type == PlayerEventListener.ERROR_TYPE_SOURCE && waitForNetworkInstead(errorTitle, error)) {
             return;
         }
@@ -384,7 +384,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
         if (Helpers.startsWithAny(errorContent, "Unable to connect to")) {
             // No internet connection or WRONG DATE on the device
             // Recently this message starting to show for other reasons
-            // NEWTUBE(recovery-blame): the rotation blames this video's client, not a prefetch's.
+            // POCKETTUBE(recovery-blame): the rotation blames this video's client, not a prefetch's.
             VideoInfoService.instance().anchorRouteToVideo(getVideo() != null ? getVideo().videoId : null);
             YouTubeServiceManager.instance().applyNoPlaybackFix(); // ?
             //switchNextEngine(); // ?
@@ -401,7 +401,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
                 getPlayerTweaksData().setSectionPlaylistEnabled(false);
                 restartEngine = false;
             }
-        // NEWTUBE(cronet-fallthrough): there used to be a branch here matching
+        // POCKETTUBE(cronet-fallthrough): there used to be a branch here matching
         // "Exception in CronetUrlRequest" AHEAD of the ERROR_TYPE_SOURCE branch below. Cronet
         // reports the whole common bad-link error family that way (ERR_TIMED_OUT,
         // ERR_CONNECTION_RESET, ERR_QUIC_PROTOCOL_ERROR, ERR_NETWORK_CHANGED), so on a flaky
@@ -440,14 +440,14 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             //    YouTubeServiceManager.instance().applyNoPlaybackFix(); // Response code: 403
             //}
 
-            // NEWTUBE(pin-rescue): an explicit video-quality pin can't be excluded on the media3
+            // POCKETTUBE(pin-rescue): an explicit video-quality pin can't be excluded on the media3
             // engine (see mPinRescueArmed) - fall it back to Auto for this video before the reload
             // below re-pins the dead format again. No-op when no explicit pin is active.
             maybeRescuePinnedFormat(errorContent, rendererIndex);
 
             boolean isGeneralError = Helpers.startsWithAny(errorContent, "Response code: 429", "Response code: 500");
             boolean gvsForbidden = hasHttpStatus(error, 403);
-            // NEWTUBE(startup-failover): the media host of a fresh source never answered on any
+            // POCKETTUBE(startup-failover): the media host of a fresh source never answered on any
             // transport the source layer tried (zero bytes, no HTTP status). That is a verdict on
             // the edge host/route, not on the /player client whose answer was fine: its
             // circuit-break (switchNextFormat) would also reset the PO-token cache and begin the
@@ -463,7 +463,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
                 com.liskovsoft.youtubeapi.service.YouTubeMediaItemService.instance().invalidateCache();
                 freshUrlsRequested = true;
             } else {
-                // NEWTUBE(recovery-blame): everything below reads the service's CURRENT client, which
+                // POCKETTUBE(recovery-blame): everything below reads the service's CURRENT client, which
                 // a next-video prefetch may have overwritten since this video resolved. Point it back
                 // at the client that actually served this video before blaming anything.
                 VideoInfoService.instance().anchorRouteToVideo(getVideo() != null ? getVideo().videoId : null);
@@ -471,13 +471,13 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
                 // default network. Recovery still remints immediately; later opens avoid selecting
                 // the same doomed carrier/client route first for a short self-healing window.
                 String videoId = getVideo() != null ? getVideo().videoId : null;
-                // NEWTUBE(wall-swap): a refusal the swap already blamed and recorded, which it could
+                // POCKETTUBE(wall-swap): a refusal the swap already blamed and recorded, which it could
                 // not answer (no answer in time, or one without the refused file).
                 boolean swapNoted = gvsForbidden && videoId != null && videoId.equals(mSwapNotedVideoId);
                 mSwapNotedVideoId = null;
                 if (gvsForbidden && !swapNoted) {
                     VideoInfoService.instance().markCurrentPlaybackRouteForbidden();
-                    // NEWTUBE(wall-memory): before the reload is planned - this video's recovery
+                    // POCKETTUBE(wall-memory): before the reload is planned - this video's recovery
                     // asks the sources whose media 403'd on it last, and a wall is remembered.
                     noteMedia403();
                 }
@@ -557,7 +557,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(wall-swap): the engine holds a request googlevideo refused past what the open played
+     * POCKETTUBE(wall-swap): the engine holds a request googlevideo refused past what the open played
      * (the one-minute wall, a stale link) and keeps playing its buffer. The same steps as the 403
      * branch of {@link #applyEngineErrorAction} (blame, wall memory, the recovery walk), but the
      * answer goes to {@code repointMedia} instead of a reload, so neither the stop nor the rewind
@@ -592,7 +592,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
         walkForSwap(videoId, token, 1, startedAtMs);
     }
 
-    /** NEWTUBE(wall-swap): one recovery walk for the held refusal; its answer re-points or gives up. */
+    /** POCKETTUBE(wall-swap): one recovery walk for the held refusal; its answer re-points or gives up. */
     private void walkForSwap(String videoId, int token, int attempt, long startedAtMs) {
         VideoInfoService service = VideoInfoService.instance();
         mSwapAction = getMediaItemService().getFormatInfoObserve(videoId).subscribe(formatInfo -> {
@@ -650,7 +650,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(wall-memory): a media 403 on this video, with what the engine saw of this open's media
+     * POCKETTUBE(wall-memory): a media 403 on this video, with what the engine saw of this open's media
      * requests: the service reads the one-minute wall's signature from them (a request at or past
      * 60 s of stream refused after earlier ones were served - on stream position, not elapsed time:
      * a seek or resume past 60 s is refused at once on a walled visitor).
@@ -734,7 +734,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
         // No toast here either (see applyEngineErrorAction): this one threw a whole stack trace on
         // screen for a failure the very next line usually reloads away.
 
-        // NEWTUBE(offline-wait): the open's /player fetch failed with no network at all.
+        // POCKETTUBE(offline-wait): the open's /player fetch failed with no network at all.
         if (waitForNetworkInstead(getContext().getString(R.string.unknown_source_error), error)) {
             return;
         }
@@ -747,7 +747,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
 
         if (Helpers.containsAny(message, "Unexpected token", "Syntax error", "invalid argument") || // temporal fix
                 Helpers.equalsAny(className, "PoTokenException", "BadWebViewException")) {
-            // NEWTUBE(recovery-blame): as in the source-error branch - an unresolved video leaves no
+            // POCKETTUBE(recovery-blame): as in the source-error branch - an unresolved video leaves no
             // anchor, and a stale one from another video must not steer this rotation.
             VideoInfoService.instance().anchorRouteToVideo(getVideo() != null ? getVideo().videoId : null);
             YouTubeServiceManager.instance().applyNoPlaybackFix();
@@ -776,7 +776,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             mAutoFixVideoId = videoId;
             mConsecutiveAutoFixCount = 0;
         }
-        // NEWTUBE(same-position cap): keyed on its OWN video id. It used to reset together with the
+        // POCKETTUBE(same-position cap): keyed on its OWN video id. It used to reset together with the
         // consecutive count above, and onPlay's resetAutoFixCap() nulls mAutoFixVideoId - so the
         // error after every cached replay looked like a NEW video and restarted the very window
         // that exists to survive that false-healthy onPlay: samePos never passed 1, and the
@@ -822,7 +822,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(offline-wait): whether an automatic reload/retry is pointless right now because the
+     * POCKETTUBE(offline-wait): whether an automatic reload/retry is pointless right now because the
      * device has NO validated default network at all (airplane mode, Wi-Fi and data off, out of
      * coverage). Measured on the Pixel 9 with both radios off: every reload failed in ~10 ms with
      * zero traffic ("fromNullable result is null", net=none), yet the open ran the full 4-reload
@@ -838,7 +838,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(offline-wait): a timer-driven retry waits while there is no network - but only when
+     * POCKETTUBE(offline-wait): a timer-driven retry waits while there is no network - but only when
      * the default-network callback is armed to take over (if registering it failed, the timer is
      * the only way back and keeps running). Network edges and an answering probe never wait.
      */
@@ -849,7 +849,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(offline-wait): with no network, skip the reload burst and go straight to the dead
+     * POCKETTUBE(offline-wait): with no network, skip the reload burst and go straight to the dead
      * state, whose default-network callback ({@link #armConnectivityRetry}) retries ONCE as soon as a
      * validated network appears (seeded "disconnected", so it fires on that very edge). A play tap
      * is still a manual retry in the meantime.
@@ -868,7 +868,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(offline-wait): only a failure that looks like the missing network may wait for one - a
+     * POCKETTUBE(offline-wait): only a failure that looks like the missing network may wait for one - a
      * transport failure (see {@link #hasConnectivityMarker}) or the open path's verdict-free null
      * result (see {@link #hasServerVerdict}). A failure with a known LOCAL cause keeps its own
      * recovery even offline: a player-JS parse / token failure ("Unexpected token", "is not
@@ -909,7 +909,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * @param observedOffline NEWTUBE(offline-wait): this dead state was entered because the device
+     * @param observedOffline POCKETTUBE(offline-wait): this dead state was entered because the device
      *                        had no validated network (see {@link #waitForNetworkInstead}). The
      *                        recovery triggers then treat "no network" as the outage already seen,
      *                        so the first sign of a working link - the network callback's replay of a
@@ -967,7 +967,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             return true;
         }
 
-        // NEWTUBE(cause-stripped outages): not every outage arrives carrying its cause. The
+        // POCKETTUBE(cause-stripped outages): not every outage arrives carrying its cause. The
         // service layer swallows a ConnectException to null and the open path then surfaces the
         // literal message "fromNullable result is null" with no cause at all - so the marker walk
         // above answers "no", and a whole class of real outages (no route: airplane-mode toggle,
@@ -982,7 +982,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             return true;
         }
 
-        // NEWTUBE(silent tunnel): and when the device claims a perfectly good network, believe the
+        // POCKETTUBE(silent tunnel): and when the device claims a perfectly good network, believe the
         // failure over the claim. A tunnel keeps the radio attached, so NET_CAPABILITY_VALIDATED
         // stays set for the whole outage - the check above answers "network is fine" precisely
         // during the outage this class's retry ladder was written for (see scheduleAutoRetry's
@@ -1094,7 +1094,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             return;
         }
 
-        // NEWTUBE(offline-wait): the timer ladder is for a network Android still calls VALIDATED
+        // POCKETTUBE(offline-wait): the timer ladder is for a network Android still calls VALIDATED
         // (a tunnel). With none at all a reload cannot succeed; the armed default-network callback
         // retries on the next validated network instead. Skipping spends no budget. Only the
         // timer defers: a network edge or an answering liveness probe is evidence the link is back.
@@ -1175,7 +1175,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(offline-wait): how the network callback is seeded. Normally from the network as it is
+     * POCKETTUBE(offline-wait): how the network callback is seeded. Normally from the network as it is
      * NOW (edge-only: a slow-but-alive validated link must not fire on its own registration replay,
      * see {@link #armConnectivityRetry}). But an episode entered because the device had no validated
      * network already saw the outage: if a network validates between that check and this
@@ -1231,7 +1231,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             // client/format/token recovery circuit used by other sources.
             com.liskovsoft.youtubeapi.service.YouTubeMediaItemService.instance().invalidateCache();
         } else {
-            // NEWTUBE(recovery-blame): see the source-error branch - rotate past THIS video's client.
+            // POCKETTUBE(recovery-blame): see the source-error branch - rotate past THIS video's client.
             VideoInfoService.instance().anchorRouteToVideo(getVideo() != null ? getVideo().videoId : null);
             YouTubeServiceManager.instance().applyNoPlaybackFix();
         }
@@ -1367,7 +1367,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
         mConsecutiveAutoFixCount = 0;
         mAutoFixVideoId = null;
         mAutoReloadPending = false;
-        // NEWTUBE(pin-rescue): healthy playback / a user-initiated open both disarm the rescue.
+        // POCKETTUBE(pin-rescue): healthy playback / a user-initiated open both disarm the rescue.
         // tempVideoFormat is left as-is (VideoStateController.onNewVideo clears it on the next
         // user open, which restores the untouched persisted pin) so recovered playback keeps Auto.
         mPinRescueArmed = false;
@@ -1377,7 +1377,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(pin-rescue): relax an EXPLICIT track pin only after a fresh URL/client remint failed
+     * POCKETTUBE(pin-rescue): relax an EXPLICIT track pin only after a fresh URL/client remint failed
      * too. An initial 403 commonly rejects every URL minted by one /player client; blaming whichever
      * audio/video loader happened to surface first produced a false "audio track failing" toast and
      * needlessly discarded the user's choice. A repeat at startup (consecutive count) or at the same
@@ -1436,7 +1436,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(pin-rescue): re-assert Auto as the per-session {@code tempVideoFormat} on our own
+     * POCKETTUBE(pin-rescue): re-assert Auto as the per-session {@code tempVideoFormat} on our own
      * reload. Runs after {@code VideoStateController.onNewVideo} (registered before us) has cleared
      * tempVideoFormat, and before the reopened source's {@code onSourceChanged -> restoreVideoFormat}
      * reads it, so the reloaded video selects Auto (the mobile-capped default ceiling, exactly the
@@ -1452,7 +1452,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
             // instead of the one concrete itag the persisted pin kept re-selecting.
             getPlayerData().setTempAudioFormat(getPlayerData().getDefaultAudioFormat());
         }
-        // NEWTUBE(decoder-fallback): after the pin rescue, so a decoder fallback wins over Auto.
+        // POCKETTUBE(decoder-fallback): after the pin rescue, so a decoder fallback wins over Auto.
         if (videoId != null && Helpers.equals(videoId, mVideoDecoderFallbackVideoId)) {
             getPlayerData().setTempVideoFormat(FormatItem.VIDEO_FHD_AVC_30);
         }
@@ -1562,7 +1562,7 @@ public class ErrorFixerController extends BasePlayerController implements OnLong
     }
 
     /**
-     * NEWTUBE(buffer-rescue): step the quality ceiling down one rung after a long stall.
+     * POCKETTUBE(buffer-rescue): step the quality ceiling down one rung after a long stall.
      *
      * <p>Two defects lived here, and both fired on exactly the bad link this rescue exists for.
      *

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Runs a netbench sweep over the Pixel's LTE: proxy on the phone (shell user, loopback only),
 # Wi-Fi off for the run, restored at the end. Follows the Pixel hard rules: the Wi-Fi toggle
-# needs guard.sh start (NewTube or launcher focused, no shade, awake, no call).
+# needs guard.sh start (PocketTube or launcher focused, no shade, awake, no call).
 #
 # Usage: NETBENCH_SERIAL=<adb serial> [NETBENCH_DATA=<dir>] pixel-lte-run.sh <run-id> <netbench run args...>
 # Needs proxy/netbench-proxy-arm64 (build it from proxy/main.go). Logs and results go to

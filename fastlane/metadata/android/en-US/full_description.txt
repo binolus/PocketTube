@@ -1,4 +1,4 @@
-NewTube is an unofficial YouTube client for Android phones and tablets, built on SmartTube, the Android TV client by yuliskov. It keeps SmartTube's engine and adds a touch interface in plain Material Design, its own Media3 player and offline saving.
+PocketTube is an unofficial YouTube client for Android phones and tablets, built on SmartTube, the Android TV client by yuliskov. It keeps SmartTube's engine and adds a touch interface in plain Material Design, its own Media3 player and offline saving.
 
 <b>Your account, in seconds</b>
 Sign in with a code, the way a TV does: Google's own page opens, you allow access, and you're back. Your subscriptions, history, playlists, Watch later and recommendations load from your account. It doesn't need microG, GmsCore, root or a patched app. Signing in is optional.
@@ -26,4 +26,4 @@ Pair with SmartTube on the TV using its Remote control code, play straight to a 
 
 SponsorBlock and DeArrow data © their contributors, CC BY-NC-SA 4.0.
 
-NewTube is an independent project. It is not affiliated with, sponsored or endorsed by Google, YouTube, or SmartTube's developer. YouTube and Android are trademarks of Google LLC.
+PocketTube is an independent project. It is not affiliated with, sponsored or endorsed by Google, YouTube, or SmartTube's developer. YouTube and Android are trademarks of Google LLC.

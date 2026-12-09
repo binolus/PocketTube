@@ -1,4 +1,4 @@
-# NewTube 1.12.0 release artwork
+# PocketTube 1.12.0 release artwork
 
 Final asset: `images/release_1.12.0.png` (1080×1350, portrait 4:5).
 
@@ -10,7 +10,7 @@ a street lamp switched on, a suitcase set down on the pavement, and a phone whos
 screen is half light and half dark, playing a video. It uses the same navy, cream,
 gold and red palette as the 1.8.0 to 1.11.0 posters.
 
-Text, exactly and only: "NewTube 1.12.0", "EDICIÓN PACO MARTÍNEZ SORIA",
+Text, exactly and only: "PocketTube 1.12.0", "EDICIÓN PACO MARTÍNEZ SORIA",
 "Cada cosa en su sitio…", "…y con la luz encendida.", footer
 "PARODIA · HOMENAJE NO OFICIAL". No numbers, no claims, no logos, no watermark.
 

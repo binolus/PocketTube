@@ -46,7 +46,7 @@ public class SearchSettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * NEWTUBE(settings): phone Search keeps only what the phone reads, as two plain switches (a
+     * POCKETTUBE(settings): phone Search keeps only what the phone reads, as two plain switches (a
      * "Misc" header over two rows was a list with nothing to group). Dropped here, stored values
      * untouched: the speech-engine picker (the phone always asks the system recognizer), typing
      * corrections, focus-on-results, keyboard auto-show and the G20s OK-key keyboard fix (no reader

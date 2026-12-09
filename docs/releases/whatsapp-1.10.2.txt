@@ -1,9 +1,9 @@
-📞 NEWTUBE 1.10.2 — EDICIÓN TIP Y COLL
+📞 POCKETTUBE 1.10.2 — EDICIÓN TIP Y COLL
 
 Hoy vamos a aprender a mandar un registro de diagnóstico.
 
 Se coge el móvil.
-Se abre NewTube.
+Se abre PocketTube.
 Se va a Ajustes. Se baja hasta «Acerca de».
 Se toca «Enviar registro de diagnóstico».
 Se elige WhatsApp. Se elige este grupo. Y se envía.

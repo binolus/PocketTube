@@ -4,7 +4,7 @@ import com.liskovsoft.mediaserviceinterfaces.data.MediaItemFormatInfo;
 import com.liskovsoft.sharedutils.helpers.DateHelper;
 
 /**
- * NEWTUBE(upcoming-poll): how long to wait before asking /player again whether a scheduled live
+ * POCKETTUBE(upcoming-poll): how long to wait before asking /player again whether a scheduled live
  * stream or premiere has started. Each ask is a full /player client-ring walk (an upcoming answer
  * carries no media, so no cache ever accepts it), and both callers used to ask on a fixed period
  * forever: the watch page every 30 s, every stream reminder every minute.

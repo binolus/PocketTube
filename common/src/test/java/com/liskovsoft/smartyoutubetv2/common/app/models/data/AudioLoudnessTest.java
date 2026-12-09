@@ -14,7 +14,7 @@ import java.util.Collections;
 import java.util.List;
 
 /**
- * NEWTUBE(loudness): issue #15. YouTube's rule (attenuate by the excess over the target, never
+ * POCKETTUBE(loudness): issue #15. YouTube's rule (attenuate by the excess over the target, never
  * amplify) and the choice of which loudness value applies to the playing track.
  */
 public class AudioLoudnessTest {

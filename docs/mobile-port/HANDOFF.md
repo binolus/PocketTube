@@ -1,4 +1,4 @@
-# NewTube — Deep handoff (engine, network, verification)
+# PocketTube — Deep handoff (engine, network, verification)
 
 Written 2026-07-12 after the live-DVR round + a 4-iteration improvement loop.
 Audience: a future working session (any device) picking this codebase up cold.
@@ -66,7 +66,7 @@ no-op seam, `NetPath` (common/.../misc) logging.
   `OkHttpCommons.enableProfiler` AND the no-arg `OkHttpManager.instance()`
   overload that overwrote it.
 - **Downloads (2026-09-11)** fetch googlevideo outside the player
-  (`com.newtube.mobile.downloads.StreamFetcher`): `MediaHttpClient` transport, 10 MiB
+  (`com.pockettube.mobile.downloads.StreamFetcher`): `MediaHttpClient` transport, 10 MiB
   `Range:` chunks, and the player's own media-403 recovery
   (`markCurrentPlaybackRouteForbidden` + `applyNoPlaybackFix` + re-resolve the same
   itags, up to 4 routes) - the first client's links were refused for the very video
@@ -212,8 +212,8 @@ never did, so none of this was visible before.
 
 **Debugging pitfalls that cost real time tonight (all reusable):**
 - `adb install -r` can print "Success" while installing a DIFFERENT package —
-  the appId was renamed mid-session (`301a936`, com.newtube.app →
-  io.github.aleixrodriala.arc) and every install/launch/dumpsys kept targeting
+  the appId was renamed mid-session (`301a936`, com.pockettube.app →
+  io.github.binolus.pockettube) and every install/launch/dumpsys kept targeting
   the old id, silently testing a stale build twice. ALWAYS verify
   `dumpsys package <id> | grep lastUpdateTime` (and md5 of `pm path` base.apk
   vs the local file) after installing; `monkey -p <old-id>` happily launches
@@ -239,7 +239,7 @@ never did, so none of this was visible before.
 ## 9. Second Pixel-9 round (2026-07-12 evening) — DVR/FGS/PiP verified, network-wedge post-mortem
 
 Same build as §8 (1.3.0 + pot fixes, installed 21:33). Serial `4A120DLAQ0049N`,
-package `io.github.aleixrodriala.arc`.
+package `io.github.binolus.pockettube`.
 
 **Live DVR (X4VbdwhkE10, ~2h16m window, real 5G): PASS.** 18+ min continuous
 soak — DASH manifest refresh every ~2 s, all HTTP 200 with `/pot/`, zero
@@ -425,7 +425,7 @@ automatic resume with `first-frame +4047` at the exact position it died
 `recovery-auto-retry trigger=timer|network`, `recovery-auto-retry-exhausted`,
 `recovery-recovered`, `recovery-retry-now user=`.
 
-## 12. Bad-network round (2026-08-06, emulator `NewTube_Network_Test`)
+## 12. Bad-network round (2026-08-06, emulator `PocketTube_Network_Test`)
 
 Field report: on LTE with poor signal the app is slow and fragile. Five parallel
 read-only audits were run (InnerTube/OkHttp path, media3 byte path, recovery
@@ -453,7 +453,7 @@ Other rig facts worth keeping:
   (`pm list packages -U`). Buckets refresh lazily, so a mid-run sample reads 0 -
   compare whole runs, not phases.
 - `am start -a android.intent.action.VIEW -d <watch url>` opens the REAL YouTube
-  app on a Play-services AVD. Always pass `-p io.github.aleixrodriala.arc`.
+  app on a Play-services AVD. Always pass `-p io.github.binolus.pockettube`.
 - `pgrep -f <script>` inside a wrapper whose own command line contains that
   string matches ITSELF - a wait loop built on it never terminates. Cost ~15 min.
 - Reproducing the long-buffering rescue: open throttled (`throttle_kbps 250`),
@@ -667,7 +667,7 @@ OkHttp `result=ok` means transport completion; inspect HTTP status for 403.
 [`BOT-CHECK-2026-09-07.md`](BOT-CHECK-2026-09-07.md) records the preserved Pixel
 screen and HTTP200/LOGIN_REQUIRED response for Rusowsky. No media preparation
 occurred. The owner confirmed the video plays in the official YouTube app;
-that does not establish the cause of NewTube's denial. The existing challenge
+that does not establish the cause of PocketTube's denial. The existing challenge
 cooldown stays intact. No fingerprint/client-identity changes or external-player
 flow were added.
 
@@ -939,7 +939,7 @@ describes a multi-MB parse, but treat that as unconfirmed.
 On this device (11.8 GB) it is invisible and self-correcting. It matters only
 on a low-RAM phone, where a 471 MB peak at second five of every cold start -
 before the user has touched anything - lands exactly when the LMK is most
-willing to kill a young process. If NewTube ever targets 3-4 GB devices, gating
+willing to kill a young process. If PocketTube ever targets 3-4 GB devices, gating
 the warmup on `ActivityManager.isLowRamDevice()` is the cheap mitigation. Not
 done: no low-RAM device to measure on, and guessing at the threshold is how you
 ship a regression to the machines you cannot test.
@@ -1039,7 +1039,7 @@ about a second of first-play latency on this Pixel.
 The apparent second PiP belonged to ReVanced, opened by an incorrectly quoted
 ad-hoc adb URL; the owner dismissed it. The harness now quotes and verifies the
 target package, refuses existing PiP, and tests the quoting regression. The
-later NewTube PiP → different video test left one activity and no pinned task.
+later PocketTube PiP → different video test left one activity and no pinned task.
 Further rapid-card/lifecycle and normal sustained validation is pending server
 playback availability, not a license to change credentials or client behavior.
 
@@ -1321,7 +1321,7 @@ return zero formats with URLs — they are SABR-only today. `VISIONOS` and
 keeps playback possible when VISIONOS follows them.
 
 **Shipped as a second source in 1.8.1** (versionCode 10801, signed with the
-NewTube release key, `releases/1.8.1/`). DASH stays the default and the toggle
+PocketTube release key, `releases/1.8.1/`). DASH stays the default and the toggle
 stays off until the user turns it on; the SABR module's runtime classes are in
 the release DEX and its proof/fixture code is not. This supersedes the 1.8.0
 `sabr-experimental` candidate under `releases/experimental-sabr-2026-09-08/`,
@@ -1540,9 +1540,9 @@ the method, the traps, and the NetPath lines to grep.
   by up to ~400 ms in activity bring-up alone.
 - The AVD clock ran ~32 s behind WSL's. When correlating netshape actions with
   logcat, poll the device log for the trigger line instead of comparing clocks.
-- `NewTube_Network_Test` (emulator-5558) had an unvalidated Wi-Fi where every
+- `PocketTube_Network_Test` (emulator-5558) had an unvalidated Wi-Fi where every
   app request hung; it was shut down. `emulator-5554` (Medium_Phone) and
-  `emulator-5556` (NewTube_Verify) were used. Scratch harnesses (card taps, cold
+  `emulator-5556` (PocketTube_Verify) were used. Scratch harnesses (card taps, cold
   deep links, fresh-data Home paint, per-UID bytes) are session-local; the
   logic is simple enough to rebuild from the NetPath lines below.
 
@@ -1607,7 +1607,7 @@ Results are in STATUS (top section). This is the method, the traps and the lines
 ### Rig and method
 - **Time only release builds, compiled.** Install in place (`keystore.properties` signs every
   build type with the release key, so debug/release replace each other without wiping the
-  signed-in data), then `cmd package compile -m speed-profile -f io.github.aleixrodriala.arc`.
+  signed-in data), then `cmd package compile -m speed-profile -f io.github.binolus.pockettube`.
   A debug build runs with `compilation-filter=run-from-apk`: pure-Java Brotli + JsonPath made
   the cold VISIONOS parse 1.3 s instead of 25-60 ms, and V8 warm-up 2.4 s instead of
   0.15-0.26 s. Debug builds are for the extra NetPath lines (track selection, chunk loads,
@@ -2021,11 +2021,11 @@ With `botwall anon` a signed-in walk has one anonymous hit (VISIONOS -> TV_TIZEN
 - **The link router has its own task** (`IntentRouterActivity`, `taskAffinity ":router"`): starting
   it leaves a playing player with auto-enter PiP armed, so the system enters PiP first.
 - **Harness incidents on the owner's phone (three).** A heads-up can reach y~650, so a scripted tap there opens
-  WhatsApp through SystemUI and later taps land inside it; BACK at NewTube's task root hands the
-  screen to the previous app. The harness now checks before every tap, swipe or key that NewTube
+  WhatsApp through SystemUI and later taps land inside it; BACK at PocketTube's task root hands the
+  screen to the previous app. The harness now checks before every tap, swipe or key that PocketTube
   has focus and no `StatusBar`/`NotificationShade` input window reaches below y=180 (`dumpsys
   input`), waits otherwise, never sends BACK at our root or HOME (launcher by intent), collapses an
-  idle shade, checks `mCallState` before each open, and only dumps/screenshots with NewTube in front.
+  idle shade, checks `mCallState` before each open, and only dumps/screenshots with PocketTube in front.
   Third, 20:13 (r3e): an incoming call arrived mid-run; the guard checked focus and banners only,
   so once the call banner left it tapped the mini X and turned **mobile data and Wi-Fi off for ~30 s
   during the call** (the call held; it ended normally at 20:32). Every input, intent and network
@@ -2041,7 +2041,7 @@ them human-paced; `psum.py runs/base runs/<label>` gives median/p90 and deltas; 
 frame -> READY, and whether the title was opened before, i.e. a resume); `benchlib.py` holds the
 device helpers and the input guard. r3d checks: `r3dlte.py`, `resume.py`; wall: `botwall_pixel.py`.
 ```bash
-px install -r 'C:\Temp\newtube\<dir>\<apk>'; px shell cmd package compile -m speed-profile -f io.github.aleixrodriala.arc
+px install -r 'C:\Temp\newtube\<dir>\<apk>'; px shell cmd package compile -m speed-profile -f io.github.binolus.pockettube
 ./runall.sh candA; python3 pbench.py --suite chain --label candA --hops 16 --fresh     # Wi-Fi
 px shell svc wifi disable; ./runall.sh candA; px shell svc wifi enable                 # LTE
 python3 psum.py runs/base runs/candA
@@ -2081,7 +2081,7 @@ python3 psum.py runs/base runs/candA
 whole APK in silence (69 MB for 1.10.4), then pinned a TV-style "Update" section that the phone put
 under You -> Explore and rendered as a blank page. Settings -> About -> Check for updates gave no
 feedback at all while it downloaded the APK (`LoadingManager` has no case for the settings screen),
-then opened a settings level titled "NewTube 1.10.4" with the changelog as checkbox rows. Android's
+then opened a settings level titled "PocketTube 1.10.4" with the changelog as checkbox rows. Android's
 "Install unknown apps" detour returned to that page without installing, and after the update nothing
 said it had happened.
 
@@ -2101,7 +2101,7 @@ said it had happened.
   is in the background it posts "Update ready to install", which opens the installer.
 - A known update puts a dot on the You tab (until its sheet is opened) and a row at the top of You;
   both persist across launches (prefs `newtube_app_updates`) while automatic checks are on.
-- The first launch at the version handed to the installer shows "Updated to NewTube X · What's new".
+- The first launch at the version handed to the installer shows "Updated to PocketTube X · What's new".
 - The manifest now carries `downloadSize_<abi>` / `downloadSize` inside `package`
   (`tools/update_manifest.py`); the sheet shows the size when present. Every top-level key but
   `package` is read as a version by 1.10.3 and older, so new fields must stay inside `package`.
@@ -2434,7 +2434,7 @@ obeyed". Three causes, all measured on the Pixel 9 with a benchmark `.check` bui
 and for an app whose per-app "Background data" is off (`REJECT_METERED_BACKGROUND`; measured:
 the system's Restrict background was false while `.check`, once on that list, logged
 `dataSaver=y`). Public APIs cannot tell the two apart. So a user who turned background data off
-for NewTube got the data-saving caps on mobile data: the portrait box capped at 720p (the quality
+for PocketTube got the data-saving caps on mobile data: the portrait box capped at 720p (the quality
 row read "Auto (720p)") and the 30 s cellular buffer. The owner's own Pixel has background data
 off for the daily app, `.debug` and ~40 other apps. No public route to the global state exists:
 toggling Data Saver changes no readable setting (only the Quick Settings tile lists, emulator

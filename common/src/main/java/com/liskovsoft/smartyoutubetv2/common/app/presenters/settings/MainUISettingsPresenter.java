@@ -72,7 +72,7 @@ public class MainUISettingsPresenter extends BasePresenter<Void> {
         settingsPresenter.showDialog(getContext().getString(R.string.dialog_main_ui), mOnFinish);
     }
 
-    /** NEWTUBE(theme): rows the phone app puts at the top of User interface (its Theme setting). */
+    /** POCKETTUBE(theme): rows the phone app puts at the top of User interface (its Theme setting). */
     public interface ExtraRows {
         void append(Context context, AppDialogPresenter settingsPresenter);
     }

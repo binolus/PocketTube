@@ -10,7 +10,7 @@ import java.util.List;
 import io.reactivex.rxjava3.core.Observable;
 import io.reactivex.rxjava3.subjects.PublishSubject;
 
-/** NEWTUBE(phone): rating writes go out in tap order, and a failure puts back what YouTube took. */
+/** POCKETTUBE(phone): rating writes go out in tap order, and a failure puts back what YouTube took. */
 public class RatingWriterTest {
     private static final String VIDEO = "abc";
 

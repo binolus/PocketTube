@@ -92,14 +92,14 @@ jobs:
           <head>
             <meta charset="utf-8">
             <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>NewTube has moved</title>
+            <title>PocketTube has moved</title>
             <link rel="canonical" href="https://newtube.org/">
             <meta name="robots" content="noindex">
             <meta http-equiv="refresh" content="0; url=https://newtube.org/">
             <script>location.replace("https://newtube.org/" + location.hash);</script>
           </head>
           <body>
-            <p>NewTube's site is now at <a href="https://newtube.org/">newtube.org</a>.</p>
+            <p>PocketTube's site is now at <a href="https://newtube.org/">newtube.org</a>.</p>
           </body>
           </html>
           HTML

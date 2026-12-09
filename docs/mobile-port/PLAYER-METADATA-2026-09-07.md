@@ -29,7 +29,7 @@ values. Session preservation and parser tests from the preceding round remain.
 
 ## Actual device result
 
-Target: Pixel 9 `4A120DLAQ0049N`, package `io.github.aleixrodriala.arc`.
+Target: Pixel 9 `4A120DLAQ0049N`, package `io.github.binolus.pockettube`.
 Installed debug APK SHA-256, verified against the device:
 `96ad46cc0315fbc797213d3b21ba973a4381609a8dbcb02d447e314ae6663c95`.
 Install preserved app/account data; no test override was enabled.

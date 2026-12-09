@@ -134,7 +134,7 @@ tests, four load-policy tests and two local playback-failure tests.
 ```sh
 ./gradlew :smarttubetv:assembleStmobileDebug
 ./gradlew :smarttubetv:testStmobileDebugUnitTest \
-  --tests 'com.newtube.mobile.player.*' \
+  --tests 'com.pockettube.mobile.player.*' \
   :common:testDebugUnitTest \
   --tests com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers.DefaultNetworkRecoveryCallbackTest \
   :youtubeapi:testDebugUnitTest \

@@ -22,7 +22,7 @@ import org.robolectric.util.ReflectionHelpers.ClassParameter;
 import java.lang.reflect.Proxy;
 
 /**
- * NEWTUBE(same-position cap): errors recurring at the same media position must reach the cap even
+ * POCKETTUBE(same-position cap): errors recurring at the same media position must reach the cap even
  * though every reload "plays" from the disk cache in between (onPlay). Codex C1, 2026-09-25: onPlay
  * nulls mAutoFixVideoId, and the window used to reset with it, so samePos never passed 1.
  */

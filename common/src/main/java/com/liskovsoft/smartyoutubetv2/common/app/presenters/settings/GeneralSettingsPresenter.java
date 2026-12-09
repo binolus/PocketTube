@@ -79,7 +79,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
         appendEnabledSections(settingsPresenter);
         appendContextMenuItemsCategory(settingsPresenter);
         appendHideContent(settingsPresenter);
-        // NEWTUBE(settings): not on the phone (stored values untouched). The app-exit shortcut has
+        // POCKETTUBE(settings): not on the phone (stored values untouched). The app-exit shortcut has
         // no reader outside GeneralData (phone Back is MobileActivity's); screen dimming belongs to
         // the screensaver the phone build does not create; key remapping is D-pad/remote handling.
         if (!PhoneUi.isEnabled()) {
@@ -110,7 +110,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
                 continue;
             }
 
-            // NEWTUBE(shorts): the phone has no Shorts - no section, and none in any list - so the
+            // POCKETTUBE(shorts): the phone has no Shorts - no section, and none in any list - so the
             // row would do nothing there.
             if (PhoneUi.isEnabled() && sectionId == MediaGroup.TYPE_SHORTS) {
                 continue;
@@ -125,7 +125,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * NEWTUBE(settings): the section list keys Live by badge_live, the upper-case "LIVE" painted on
+     * POCKETTUBE(settings): the section list keys Live by badge_live, the upper-case "LIVE" painted on
      * live thumbnails; the phone's You tab and nav say "Live" (header_live), so its settings do too.
      */
     private static int sectionTitleRes(int resId) {
@@ -134,7 +134,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
 
     private void appendHideContent(AppDialogPresenter settingsPresenter) {
         List<OptionItem> options = new ArrayList<>();
-        // NEWTUBE(shorts): the phone has no Shorts at all (its lists drop them unconditionally), so
+        // POCKETTUBE(shorts): the phone has no Shorts at all (its lists drop them unconditionally), so
         // none of the Shorts rows is shown there; the stored prefs are left untouched.
         boolean shortsRows = !PhoneUi.isEnabled();
 
@@ -163,7 +163,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
                 option -> mMediaServiceData.setContentHidden(MediaServiceData.CONTENT_WATCHED_SUBSCRIPTIONS, option.isSelected()),
                 mMediaServiceData.isContentHidden(MediaServiceData.CONTENT_WATCHED_SUBSCRIPTIONS)));
 
-        // NEWTUBE(notifications): the phone has no Notifications section (SidebarService), so its
+        // POCKETTUBE(notifications): the phone has no Notifications section (SidebarService), so its
         // hide-watched row would do nothing there.
         if (!PhoneUi.isEnabled()) {
             options.add(UiOptionItem.from(getContext().getString(R.string.hide_watched_from_notifications),
@@ -308,7 +308,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
         Map<Integer, Integer> sections = mSidebarService.getDefaultSections();
 
         for (Entry<Integer, Integer> section : sections.entrySet()) {
-            // NEWTUBE(settings): on the phone, only sections it can actually open at boot - the
+            // POCKETTUBE(settings): on the phone, only sections it can actually open at boot - the
             // enabled ones, never Shorts (retired on the phone) or Settings (not a feed). The current
             // pick stays listed even if hidden since, so the radio group never loses its checked row.
             int sectionId = section.getValue();
@@ -648,7 +648,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
                 option -> mGeneralData.setOkButtonLongPressDisabled(option.isSelected()),
                 mGeneralData.isOkButtonLongPressDisabled()));
 
-        // NEWTUBE(settings): the player/search double-back exits are read by nothing but the settings
+        // POCKETTUBE(settings): the player/search double-back exits are read by nothing but the settings
         // screens (phone Back is MobileActivity's), so the phone doesn't offer them.
         if (!PhoneUi.isEnabled()) {
             options.add(UiOptionItem.from( getContext().getString(R.string.player_exit_shortcut) + ": " + getContext().getString(R.string.app_double_back_exit),
@@ -822,7 +822,7 @@ public class GeneralSettingsPresenter extends BasePresenter<Void> {
         menuNames.put(MainUIData.MENU_ITEM_ADD_TO_QUEUE, R.string.add_remove_from_playback_queue);
         menuNames.put(MainUIData.MENU_ITEM_SHOW_QUEUE, R.string.action_playback_queue);
         menuNames.put(MainUIData.MENU_ITEM_STREAM_REMINDER, R.string.set_stream_reminder);
-        // NEWTUBE(settings): the phone names the menu row plainly (its label flips with the state).
+        // POCKETTUBE(settings): the phone names the menu row plainly (its label flips with the state).
         menuNames.put(MainUIData.MENU_ITEM_SUBSCRIBE, PhoneUi.isEnabled()
                 ? R.string.subscribe_to_channel : R.string.subscribe_unsubscribe_from_channel);
         menuNames.put(MainUIData.MENU_ITEM_SAVE_REMOVE_PLAYLIST, R.string.save_remove_playlist);

@@ -43,7 +43,7 @@ public final class Video {
     public int id;
     public String title;
     public String deArrowTitle; // DeArrow's crowd-sourced title (wins over everything)
-    public String unlocalizedTitle; // NEWTUBE(#45): the uploader's title, untranslated (Original titles)
+    public String unlocalizedTitle; // POCKETTUBE(#45): the uploader's title, untranslated (Original titles)
     public CharSequence secondTitle;
     private String metadataTitle;
     private CharSequence metadataSecondTitle;
@@ -89,7 +89,7 @@ public final class Video {
     public boolean fromQueue;
     public boolean fromCrashRestorer;
     /**
-     * NEWTUBE(prev-resume): opened by the previous action (player button, notification, media
+     * POCKETTUBE(prev-resume): opened by the previous action (player button, notification, media
      * session). Tells the state controller to resume where the user left it, even below the
      * short/music-video length that otherwise starts at 0:00. Consumed on open.
      */
@@ -100,21 +100,21 @@ public final class Video {
     public String likeCount;
     public String dislikeCount;
     public String subscriberCount;
-    public AudioLoudness loudness; // NEWTUBE(loudness): null = unknown, played at unity
+    public AudioLoudness loudness; // POCKETTUBE(loudness): null = unknown, played at unity
     public boolean deArrowProcessed;
-    // NEWTUBE(#45): one flag per processor. They used to share deArrowProcessed, so DeArrow
+    // POCKETTUBE(#45): one flag per processor. They used to share deArrowProcessed, so DeArrow
     // (which runs first) claimed every video and the Original titles step skipped them all.
     public boolean unlocalizedTitleProcessed;
     public boolean isLiveEnd;
     public boolean isShuffled;
     public String searchQuery;
     /**
-     * NEWTUBE(downloads): a file on this device (content:// or file://) that plays instead of the
+     * POCKETTUBE(downloads): a file on this device (content:// or file://) that plays instead of the
      * network formats. Never serialized: a downloaded item is recreated from the download registry.
      */
     public String localUri;
     /**
-     * NEWTUBE(downloads): the download registry entry this card stands for (set only on the
+     * POCKETTUBE(downloads): the download registry entry this card stands for (set only on the
      * Downloads section's items). Part of the identity so two downloads of one video - say the
      * audio track and the 720p file - stay two cards.
      */
@@ -519,12 +519,12 @@ public final class Video {
         return videoId != null;
     }
 
-    /** NEWTUBE(downloads): plays from a local file, no format-info fetch needed. */
+    /** POCKETTUBE(downloads): plays from a local file, no format-info fetch needed. */
     public boolean isLocal() {
         return localUri != null;
     }
 
-    /** NEWTUBE(downloads): a Downloads card whose file is not ready yet (queued, fetching, failed). */
+    /** POCKETTUBE(downloads): a Downloads card whose file is not ready yet (queued, fetching, failed). */
     public boolean isPendingDownload() {
         return downloadId != null && localUri == null;
     }
@@ -583,7 +583,7 @@ public final class Video {
     }
 
     /**
-     * NEWTUBE(#56): a card that stands for a whole playlist (Playlists section, search, a channel's
+     * POCKETTUBE(#56): a card that stands for a whole playlist (Playlists section, search, a channel's
      * playlists), not one video. Channel actions - subscription groups, Block the channel - have
      * nothing to act on there. Search results deliver playlists as lockups with no type and no
      * playlistId - only the playlist's browse id ("VL" + playlist id) in channelId.
@@ -924,7 +924,7 @@ public final class Video {
             }
         }
 
-        // NEWTUBE(shorts): no Shorts on the phone - autoplay never lands on one (ShortsAutoplay).
+        // POCKETTUBE(shorts): no Shorts on the phone - autoplay never lands on one (ShortsAutoplay).
         if (PhoneUi.isEnabled()) {
             nextVideo = ShortsAutoplay.pick(nextVideo, metadata.getSuggestions(), videoId,
                     item -> VideoGroup.isChannelBlocked(Video.from(item)));
@@ -1006,13 +1006,13 @@ public final class Video {
      */
     public boolean isSectionPlaylistEnabled(Context context) {
         return PlayerTweaksData.instance(context).isSectionPlaylistEnabled() && !belongsToSuggestions() && !belongsToPlaybackQueue()
-                && isRealPlaylistSection() // NEWTUBE(mobile): a browse row is not a playlist - see below
+                && isRealPlaylistSection() // POCKETTUBE(mobile): a browse row is not a playlist - see below
                 && (!checkAllVideosHasPlaylist() || nextMediaItem == null || !isMix()) // skip hidden playlists (music videos usually)
                 && (!isRemote || remotePlaylistId == null);
     }
 
     /**
-     * NEWTUBE(mobile): is the row this video was opened from an actual playlist?
+     * POCKETTUBE(mobile): is the row this video was opened from an actual playlist?
      *
      * <p>The section playlist turns the browse row you opened a video from into the playback
      * queue. On a TV that is a feature (the D-pad row keeps playing); on a phone it made every

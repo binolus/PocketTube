@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NEWTUBE(chapters): press feedback for the current-chapter button above the seek bar. Nothing is
+<!-- POCKETTUBE(chapters): press feedback for the current-chapter button above the seek bar. Nothing is
      drawn at rest (the title sits on the controls scrim like the times do); a pressed rounded
      highlight, the same in both themes since the player stays dark. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"

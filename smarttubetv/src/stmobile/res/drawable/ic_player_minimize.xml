@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- NEWTUBE(motion): the player's top-left button minimizes to the mini player (Back does too,
+<!-- POCKETTUBE(motion): the player's top-left button minimizes to the mini player (Back does too,
      like YouTube), so it is a chevron-down rather than a back arrow. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

@@ -21,7 +21,7 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 ---
-This module (doubletapplayerview-media3) is NewTube's fork of
+This module (doubletapplayerview-media3) is PocketTube's fork of
 DoubleTapPlayerView by Vincent Kammerer (https://github.com/vkay94/DoubleTapPlayerView),
 rebased onto androidx.media3 and repackaged as com.github.vkay94.dtpv3.
 The original project is MIT-licensed; this copy preserves that license.

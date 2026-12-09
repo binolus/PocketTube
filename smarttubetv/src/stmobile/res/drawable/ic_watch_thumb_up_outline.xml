@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Outlined thumb (Material "thumb_up", outlined set). NEWTUBE(icons): a passive like COUNT
+<!-- Outlined thumb (Material "thumb_up", outlined set). POCKETTUBE(icons): a passive like COUNT
      (comments) takes the outline; the filled glyph is reserved for an active state. -->
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="24dp"

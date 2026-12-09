@@ -10,7 +10,7 @@
 
 ## Title
 
-**[Dev] NewTube — basically SmartTube, but built for your phone. Ad-free YouTube client, open source, no root.**
+**[Dev] PocketTube — basically SmartTube, but built for your phone. Ad-free YouTube client, open source, no root.**
 
 ---
 
@@ -18,9 +18,9 @@
 
 Hey r/droidappshowcase — I'm one of the devs, so fair warning, this is my own app. Posting it here because self-promo isn't allowed in r/androidapps and this is where it's supposed to go.
 
-Quick origin story: I've run **SmartTube** on my TV for years and it's fantastic — ad-free, SponsorBlock, no nonsense. But SmartTube is built for a remote and a D-pad, and every time I sideloaded it onto my phone I spent 20 seconds fighting a TV cursor with my thumb just to scrub a video. The maintainer (@yuliskov) has said flat-out there's no phone version coming, and none of the other phone apps quite scratched the same itch. So we took SmartTube's engine — the actual playback/streaming part, which is the hard, well-tested bit — and put a proper touch-first phone UI on top of it. That's **NewTube**.
+Quick origin story: I've run **SmartTube** on my TV for years and it's fantastic — ad-free, SponsorBlock, no nonsense. But SmartTube is built for a remote and a D-pad, and every time I sideloaded it onto my phone I spent 20 seconds fighting a TV cursor with my thumb just to scrub a video. The maintainer (@yuliskov) has said flat-out there's no phone version coming, and none of the other phone apps quite scratched the same itch. So we took SmartTube's engine — the actual playback/streaming part, which is the hard, well-tested bit — and put a proper touch-first phone UI on top of it. That's **PocketTube**.
 
-**The one thing that makes it different:** it can stay signed into your *real* YouTube account (optional). Your subscriptions, history and likes actually sync, the same as the official app. Most of the good ad-free phone apps make you give that up — they're local-only or import-only. NewTube keeps it, and it does the login with a device code (the "enter this code on youtube.com/activate" flow), so no weird workarounds and no root. You can also just... not sign in, and it works fine as a plain ad-free viewer.
+**The one thing that makes it different:** it can stay signed into your *real* YouTube account (optional). Your subscriptions, history and likes actually sync, the same as the official app. Most of the good ad-free phone apps make you give that up — they're local-only or import-only. PocketTube keeps it, and it does the login with a device code (the "enter this code on youtube.com/activate" flow), so no weird workarounds and no root. You can also just... not sign in, and it works fine as a plain ad-free viewer.
 
 ### What it does
 

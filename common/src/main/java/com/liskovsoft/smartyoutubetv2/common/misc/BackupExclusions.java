@@ -3,7 +3,7 @@ package com.liskovsoft.smartyoutubetv2.common.misc;
 import java.io.File;
 
 /**
- * NEWTUBE(backup): files the in-app Backup &amp; restore never writes into its zip. The zip lands on shared
+ * POCKETTUBE(backup): files the in-app Backup &amp; restore never writes into its zip. The zip lands on shared
  * storage (Documents/SmartTubeBackup), so the YouTube and Google Drive sign-in tokens stay out of it;
  * the same three paths are excluded from Android's own backup (res/xml/backup_rules.xml and
  * data_extraction_rules.xml). Restore is unchanged: an older zip that still holds them restores them.

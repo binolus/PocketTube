@@ -7,7 +7,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerC
 
 import org.junit.Test;
 
-/** NEWTUBE(background-mode): every stored value reads as one of the phone's two choices. */
+/** POCKETTUBE(background-mode): every stored value reads as one of the phone's two choices. */
 public class PhoneBackgroundModeTest {
 
     @Test

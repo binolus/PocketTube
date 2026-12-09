@@ -41,7 +41,7 @@ public class ViewManager {
     @SuppressLint("StaticFieldLeak")
     private static ViewManager sInstance;
     /**
-     * NEWTUBE(mobile-transitions): add {@link Intent#FLAG_ACTIVITY_REORDER_TO_FRONT} to every
+     * POCKETTUBE(mobile-transitions): add {@link Intent#FLAG_ACTIVITY_REORDER_TO_FRONT} to every
      * activity launch. The touch flavor declares its activities singleTop in ONE shared task
      * (in-task transitions = no Android 12+ cross-task system slide); this flag restores the
      * "reuse the existing instance" behavior that the TV flavor gets from singleInstance -
@@ -51,7 +51,7 @@ public class ViewManager {
      */
     private static boolean sReorderToFrontEnabled;
     /**
-     * NEWTUBE(mobile-pip): the currently resumed Activity, registered by the touch flavor's base
+     * POCKETTUBE(mobile-pip): the currently resumed Activity, registered by the touch flavor's base
      * activity (never set on TV). {@link #startActivity(Class)} launches from it so the new screen
      * joins the caller's task. The app-context {@code NEW_TASK} launch below picks its target task
      * by affinity, and while the player is pinned into a picture-in-picture task there are TWO
@@ -60,7 +60,7 @@ public class ViewManager {
      */
     private static WeakReference<Activity> sForegroundActivity = new WeakReference<>(null);
     /**
-     * NEWTUBE(mini-expand-restart): the live touch player, registered by the touch flavor (never set
+     * POCKETTUBE(mini-expand-restart): the live touch player, registered by the touch flavor (never set
      * on TV). Before Android 11 the system ignores REORDER_TO_FRONT on the app-context NEW_TASK
      * launch below whenever the player is not the task root (ActivityStarter.setTaskFromIntentActivity
      * sets mAddingToTask, and setTaskFromSourceRecord only reorders when it is false), so tapping the
@@ -98,29 +98,29 @@ public class ViewManager {
         return sInstance;
     }
 
-    /** NEWTUBE(mobile-transitions): see {@link #sReorderToFrontEnabled}. Call once from the Application. */
+    /** POCKETTUBE(mobile-transitions): see {@link #sReorderToFrontEnabled}. Call once from the Application. */
     public static void setReorderToFrontEnabled(boolean enabled) {
         sReorderToFrontEnabled = enabled;
     }
 
-    /** NEWTUBE(mobile-pip): see {@link #sForegroundActivity}. Call from the base activity's onResume. */
+    /** POCKETTUBE(mobile-pip): see {@link #sForegroundActivity}. Call from the base activity's onResume. */
     public static void setForegroundActivity(Activity activity) {
         sForegroundActivity = new WeakReference<>(activity);
     }
 
-    /** NEWTUBE(mobile-pip): counterpart of {@link #setForegroundActivity}; only clears its own registration. */
+    /** POCKETTUBE(mobile-pip): counterpart of {@link #setForegroundActivity}; only clears its own registration. */
     public static void unsetForegroundActivity(Activity activity) {
         if (sForegroundActivity.get() == activity) {
             sForegroundActivity = new WeakReference<>(null);
         }
     }
 
-    /** NEWTUBE(mini-expand-restart): see {@link #sPlayerActivity}. Call from the player's onCreate. */
+    /** POCKETTUBE(mini-expand-restart): see {@link #sPlayerActivity}. Call from the player's onCreate. */
     public static void setPlayerActivity(Activity activity) {
         sPlayerActivity = new WeakReference<>(activity);
     }
 
-    /** NEWTUBE(mini-expand-restart): counterpart of {@link #setPlayerActivity}; only clears its own registration. */
+    /** POCKETTUBE(mini-expand-restart): counterpart of {@link #setPlayerActivity}; only clears its own registration. */
     public static void unsetPlayerActivity(Activity activity) {
         if (sPlayerActivity.get() == activity) {
             sPlayerActivity = new WeakReference<>(null);
@@ -213,7 +213,7 @@ public class ViewManager {
                     Intent intent = new Intent(activity, parentActivity);
 
                     if (sReorderToFrontEnabled) {
-                        // NEWTUBE(mobile-transitions): surface the existing parent instead of
+                        // POCKETTUBE(mobile-transitions): surface the existing parent instead of
                         // stacking a duplicate above the finishing child (see field doc).
                         intent.addFlags(Intent.FLAG_ACTIVITY_REORDER_TO_FRONT);
                     }
@@ -257,7 +257,7 @@ public class ViewManager {
         mPendingActivityMs = System.currentTimeMillis();
         mPendingActivityClass = activityClass;
 
-        // NEWTUBE(mobile-pip): prefer the resumed Activity as the launch context (see
+        // POCKETTUBE(mobile-pip): prefer the resumed Activity as the launch context (see
         // sForegroundActivity). The player is exempt: its intent must keep resolving to the
         // existing (possibly PiP-pinned) instance instead of stacking a duplicate player -
         // an in-task launch only reuses instances within the caller's own task.

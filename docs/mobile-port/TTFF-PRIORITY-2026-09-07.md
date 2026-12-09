@@ -41,7 +41,7 @@ cost about one second of first-play latency. Dynamic scheduling stays disabled.
 
 ## Real Pixel test without server playback requests
 
-YouTube continued rejecting NewTube playback, while the owner confirmed that
+YouTube continued rejecting PocketTube playback, while the owner confirmed that
 the same video plays in the official YouTube app on the same Pixel/connection.
 To validate the media policy independently, a **debug-only, non-exported**
 fixture Activity now uses the actual `Media3PlayerInitializer`, hardware decoder,
@@ -120,11 +120,11 @@ Further live playback retries were stopped.
 
 ### Existing SmartTube/yt-dlp integration audit
 
-The follow-up uses the existing implementation and credentials only. NewTube
+The follow-up uses the existing implementation and credentials only. PocketTube
 does execute bundled yt-dlp/EJS-derived JavaScript through its Kotlin/J2V8
 provider; it does **not** invoke the host yt-dlp downloader or inherit its
 session implementation. Player requests and account authorization remain in
-NewTube's own services. The installed host CLI reports 2026.08.19; its YouTube
+PocketTube's own services. The installed host CLI reports 2026.08.19; its YouTube
 extractor files match the later local clone revision inspected in this audit.
 Neither the CLI's presence nor shared processing code establishes another
 currently working playback session.
@@ -199,17 +199,17 @@ launcher with no pinned task. Account data was preserved.
 ./gradlew :smarttubetv:assembleStmobileDebug \
   :smarttubetv:assembleStmobileDebugAndroidTest \
   :smarttubetv:testStmobileDebugUnitTest \
-  --tests 'com.newtube.mobile.player.*' \
-  --tests 'com.newtube.mobile.ui.playback.*' \
-  --tests 'com.newtube.mobile.SessionWarmupGateTest'
+  --tests 'com.pockettube.mobile.player.*' \
+  --tests 'com.pockettube.mobile.ui.playback.*' \
+  --tests 'com.pockettube.mobile.SessionWarmupGateTest'
 ./gradlew :common:testDebugUnitTest \
   --tests '*PreMediaRetryGateTest' --tests '*VideoLoaderControllerRetryTest' \
   --tests '*VideoStateControllerPositionTest'
 PYTHONDONTWRITEBYTECODE=1 python3 -m unittest discover -s tools \
   -p 'test_playback_benchmark.py' -v
 adb -s <PIXEL_SERIAL> shell am instrument -w -r \
-  -e class com.newtube.mobile.player.TtffFixturePlaybackTest \
-  io.github.aleixrodriala.arc.test/androidx.test.runner.AndroidJUnitRunner
+  -e class com.pockettube.mobile.player.TtffFixturePlaybackTest \
+  io.github.binolus.pockettube.test/androidx.test.runner.AndroidJUnitRunner
 ```
 
 The instrumentation test also checks continued frame production after switching,

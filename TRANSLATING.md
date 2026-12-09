@@ -1,6 +1,6 @@
-# Translating NewTube
+# Translating PocketTube
 
-NewTube is translated on **Weblate**: https://hosted.weblate.org/projects/newtube/
+PocketTube is translated on **Weblate**: https://hosted.weblate.org/projects/newtube/
 You translate in the browser. Weblate collects the work and opens a pull request in this repository,
 and merged translations ship in the next release.
 
@@ -21,7 +21,7 @@ marked read-only on Weblate, so you can skip them.
 - Match the tone of YouTube's own app in your language. If YouTube calls it "Watch later", use its
   translation of "Watch later". People recognise those words.
 - Keep it short. Most strings are buttons, menu items and one-line messages on a phone screen.
-- Keep **NewTube**, **SmartTube**, **YouTube**, **SponsorBlock**, **DeArrow** and **Return YouTube
+- Keep **PocketTube**, **SmartTube**, **YouTube**, **SponsorBlock**, **DeArrow** and **Return YouTube
   Dislike** as they are.
 - Keep placeholders such as `%1$s` and `%2$d` exactly as written. You can move them within the
   sentence. Weblate warns you if one goes missing.

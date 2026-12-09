@@ -2,7 +2,7 @@
 
 ## Scope and immutable builds
 
-Pixel 9, Android 17/API 37, USB serial `4A120DLAQ0049N`, app `io.github.aleixrodriala.arc` 1.7.0. User data was retained with `adb install -r`; no account, service-client, identity, route/quarantine or token settings were changed. Concurrent external installations were observed before testing, so the user paused the other session and we copied/hash-verified the latest stable installed APK before proceeding. The older `88c4…` candidate was **not** used as this baseline.
+Pixel 9, Android 17/API 37, USB serial `4A120DLAQ0049N`, app `io.github.binolus.pockettube` 1.7.0. User data was retained with `adb install -r`; no account, service-client, identity, route/quarantine or token settings were changed. Concurrent external installations were observed before testing, so the user paused the other session and we copied/hash-verified the latest stable installed APK before proceeding. The older `88c4…` candidate was **not** used as this baseline.
 
 - Installed baseline: `46fff860c2f45c006c7cbc2af44ae7321e4197838898455ff414833191d885eb`, copied unchanged from the device after the final external install at 23:13:14.
 - Startup-ABR candidate: `11626d61c30f2ad616d1b26a6fc7463b7650e1a584cac20074a2d7e40b97482a`, verified after installation. `startup_abr` was unset/default-on, and `next_media_preload` remained unset/off.

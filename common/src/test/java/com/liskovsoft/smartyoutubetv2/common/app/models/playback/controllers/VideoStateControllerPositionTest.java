@@ -116,7 +116,7 @@ public class VideoStateControllerPositionTest {
         remember(259_957);
         controller.onVideoLoaded(video);
         assertEquals(List.of(259_957L), seeks);
-        // NEWTUBE(resume-seek): continue watching is the one seek an engine may snap.
+        // POCKETTUBE(resume-seek): continue watching is the one seek an engine may snap.
         assertEquals(List.of(259_957L), resumeSeeks);
         assertEquals(0, video.pendingPosMs);
     }

@@ -1,8 +1,8 @@
-# NewTube website
+# PocketTube website
 
-The site for NewTube, served at <https://newtube.org/> (custom domain on GitHub Pages).
+The site for PocketTube, served at <https://newtube.org/> (custom domain on GitHub Pages).
 `.github/workflows/pages.yml` builds this folder and copies the result to the
-[newtube-app/newtube-app.github.io](https://github.com/newtube-app/newtube-app.github.io) repo,
+[newtube-app/newtube-app.github.io](https://github.com/pockettube-app/newtube-app.github.io) repo,
 which GitHub Pages serves, and turns the old address (aleixrodriala.github.io/newtube) into a
 redirect. Edit the site here, never in that repo.
 
@@ -12,7 +12,7 @@ Four pages, each in English at `/` and in Spanish (Spain) at `/es/`:
 
 | Page | English | Spanish |
 |:--|:--|:--|
-| Home: what NewTube is, the chapter demo, sign-in, the SmartTube credit, a trust summary | `/` | `/es/` |
+| Home: what PocketTube is, the chapter demo, sign-in, the SmartTube credit, a trust summary | `/` | `/es/` |
 | Download: which APK, install, updates, checking the file | `/download/` | `/es/download/` |
 | Trust: who makes it, build and signing, VirusTotal, data flows, updater, source, speed | `/trust/` | `/es/trust/` |
 | FAQ | `/faq/` | `/es/faq/` |
@@ -83,7 +83,7 @@ numbers and wording; change the README first, then mirror it here, in both langu
   points to its measurement.
 - The speed numbers are the README's September 2026 table, timed on the builds that became
   1.10.1. They keep that label until a current release is re-timed, with the script committed
-  this time (the round-3 scripts were never saved). Network work is "NewTube's changes to
+  this time (the round-3 scripts were never saved). Network work is "PocketTube's changes to
   SmartTube's engine", never "its own engine", and nothing is compared with SmartTube or YouTube.
 - Saving is "save for offline" (*guardar para ver sin conexión*), never "download YouTube videos".
 - No YouTube logo or red, and the only videos shown are Blender Foundation open movies

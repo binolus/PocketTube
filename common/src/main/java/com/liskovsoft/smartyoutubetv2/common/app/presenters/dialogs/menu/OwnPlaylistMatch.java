@@ -5,7 +5,7 @@ import com.liskovsoft.mediaserviceinterfaces.data.PlaylistInfo;
 import java.util.List;
 
 /**
- * NEWTUBE(#36): whether a video card sits inside one of the signed-in user's own playlists
+ * POCKETTUBE(#36): whether a video card sits inside one of the signed-in user's own playlists
  * (Watch later included), so its menu can offer "Remove from &lt;playlist&gt;".
  *
  * <p>The card's {@code playlistId} is the playlist it was listed in (a playlist page, a pinned

@@ -103,7 +103,7 @@ The focused test selection is:
   --tests '*QueryBuilderJsonTest' --tests '*QueryBuilderTimestampTest' \
   --tests '*AuthRouteSabrOnlyVerdictTest' \
   :smarttubetv:testStmobileDebugUnitTest \
-  --tests 'com.newtube.mobile.player.*' --tests 'com.newtube.mobile.ui.playback.*'
+  --tests 'com.pockettube.mobile.player.*' --tests 'com.pockettube.mobile.ui.playback.*'
 ```
 
 The immutable three-upstream-fix baseline is

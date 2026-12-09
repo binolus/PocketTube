@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  NEWTUBE(page-load-errors): the first-page failure state of the channel and uploads/playlist
+  POCKETTUBE(page-load-errors): the first-page failure state of the channel and uploads/playlist
   pages - the Home feed's empty state (activity_mobile_browse.xml, mobile_error_container) with
   the same icon, type and Try again button. Shown over the grid's area with the grid GONE; it
   does not consume touches, so pull-to-refresh still reaches the SwipeRefreshLayout beneath.
-  Driven by com.newtube.mobile.ui.channel.PageLoadState.
+  Driven by com.pockettube.mobile.ui.channel.PageLoadState.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/mobile_page_load_state"
@@ -33,7 +33,7 @@
 
     <com.google.android.material.button.MaterialButton
         android:id="@+id/mobile_page_load_state_action"
-        style="@style/Widget.NewTube.Button.Pill"
+        style="@style/Widget.PocketTube.Button.Pill"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="16dp"

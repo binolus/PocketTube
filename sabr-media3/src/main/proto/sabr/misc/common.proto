@@ -3,7 +3,7 @@ syntax = "proto3";
 package sabr.misc;
 
 option java_multiple_files = true;
-option java_package = "com.newtube.sabr.proto.misc";
+option java_package = "com.pockettube.sabr.proto.misc";
 option optimize_for = LITE_RUNTIME;
 
 message HttpHeader {

@@ -1,7 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
 /**
- * NEWTUBE(next-prefetch): WHEN the autoplay-next video's format info (/player) is resolved ahead
+ * POCKETTUBE(next-prefetch): WHEN the autoplay-next video's format info (/player) is resolved ahead
  * of the natural end, as a deadline instead of a minute tick.
  *
  * <p>It used to ride the wall-clock minute tick ({@code TickleManager}) with an 80 s window, so

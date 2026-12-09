@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Phone Settings (issue #2): titles and one-line summaries of the settings tree
-     (com.newtube.mobile.ui.settings). Spanish in values-es. -->
+     (com.pockettube.mobile.ui.settings). Spanish in values-es. -->
 <resources>
     <!-- Shared -->
     <string name="mobile_settings_restart_needed">Restart PocketTube to apply this change</string>

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  NEWTUBE(write-comments): the "Add a comment…" row at the top of the comments list (and "Add a
+  POCKETTUBE(write-comments): the "Add a comment…" row at the top of the comments list (and "Add a
   reply…" under a replies page's comment). The signed-in person's avatar where a comment's is, and
   a pill that opens the composer (CommentComposer); signed out, the tap asks to sign in.
 -->

@@ -1,4 +1,4 @@
-/* NewTube landing — sticky nav, scroll-reveal, FAQ accordion, mobile menu.
+/* PocketTube landing — sticky nav, scroll-reveal, FAQ accordion, mobile menu.
    No dependencies. Loaded with `defer`. Progressive-enhancement only:
    the page is fully usable with JS disabled. */
 (function () {

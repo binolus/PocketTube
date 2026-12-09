@@ -1,4 +1,4 @@
-// NEWTUBE(media3): clone of :doubletapplayerview rebased from the vendored ExoPlayer 2.10.6 onto
+// POCKETTUBE(media3): clone of :doubletapplayerview rebased from the vendored ExoPlayer 2.10.6 onto
 // androidx.media3, for the touch (stmobile) flavor's Media3 player. The original module stays
 // untouched because the TV PlaybackFragment still uses it; both live in the mobile APK, hence the
 // distinct package (com.github.vkay94.dtpv3) and renamed layouts (yt3_*). TV-only

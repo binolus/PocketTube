@@ -51,17 +51,17 @@ allprojects {
         resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:' + kotlinVersion
         resolutionStrategy.force 'org.jetbrains.kotlin:kotlin-stdlib:' + kotlinVersion
         resolutionStrategy.force 'org.jetbrains.kotlinx:kotlinx-coroutines-android:' + kotlinxVersion
-        // NEWTUBE(toolchain): the androidx.core/core-ktx/annotation downgrade-forces (old-device
+        // POCKETTUBE(toolchain): the androidx.core/core-ktx/annotation downgrade-forces (old-device
         // pins) are gone - media3 1.10.x declares newer versions than the pins and forcing them
         // DOWN would risk runtime NoSuchMethodError inside media3. Plain max-version resolution
         // now applies. The multidex force is gone too (minSdk 24 = native multidex).
         // Downgrade Cronet version for cronet-okhttp
         resolutionStrategy.force 'org.chromium.net:cronet-api:' + cronetApiVersion
-        // NEWTUBE(phone-only): the androidx.leanback/androidx.fragment global excludes that
+        // POCKETTUBE(phone-only): the androidx.leanback/androidx.fragment global excludes that
         // shadowed the modded :leanback-1.0.0/:fragment-1.1.0 modules are gone with the TV UI.
         // Stock androidx.fragment 1.1.0 resolves transitively (same version as the mod was).
 
-        // NEWTUBE(fdroid): -Pfdroid (F-Droid's `gradleprops: [fdroid]`) takes J2V8 from Maven
+        // POCKETTUBE(fdroid): -Pfdroid (F-Droid's `gradleprops: [fdroid]`) takes J2V8 from Maven
         // Central instead of the :j2v8 module, whose src/main/jniLibs are prebuilt .so files
         // F-Droid's scanner rejects (its build deletes them). Same J2V8 6.2.1 Java API and the same
         // V8 9.3.345.11; this is the route upstream SmartTube's stfdroid flavor uses on F-Droid.

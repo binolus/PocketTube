@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 /**
- * NEWTUBE(recovery-probe): tells the capped player the moment the server answers again.
+ * POCKETTUBE(recovery-probe): tells the capped player the moment the server answers again.
  *
  * A tunnel/lift outage keeps Android's default network VALIDATED (HANDOFF §13), so no connectivity
  * edge ever fires and recovery waits on the escalating timer (retries at +5, +20, +65, +185 and
@@ -69,7 +69,7 @@ final class LivenessProbe {
     }
 
     /**
-     * @param failureAlreadySeen NEWTUBE(offline-wait): the episode began with the device reporting
+     * @param failureAlreadySeen POCKETTUBE(offline-wait): the episode began with the device reporting
      *                           no validated network. That IS the failure half of the transition,
      *                           so the first answer already means recovery. It matters on a network
      *                           that reaches YouTube but never earns VALIDATED (a VPN, a network

@@ -80,7 +80,7 @@ public abstract class BaseMenuPresenter extends BasePresenter<Void> {
                             if (original.hasPlaylist()) {
                                 togglePinToSidebar(createPinnedPlaylist(original));
                             } else if (original.hasVideo()) {
-                                // NEWTUBE(menu): the phone looks the channel up quietly; the result
+                                // POCKETTUBE(menu): the phone looks the channel up quietly; the result
                                 // arrives as its Snackbar (no TV "Please wait" Toast).
                                 if (!PhoneUi.isEnabled()) {
                                     MessageHelpers.showMessage(getContext(), R.string.wait_data_loading);
@@ -106,7 +106,7 @@ public abstract class BaseMenuPresenter extends BasePresenter<Void> {
         // Toggle between pin/unpin while dialog is opened
         boolean isItemPinned = presenter.isItemPinned(section);
 
-        // NEWTUBE(menu): the phone closes the menu and confirms, like every other menu action -
+        // POCKETTUBE(menu): the phone closes the menu and confirms, like every other menu action -
         // the TV keeps it open as an in-place pin/unpin toggle, which on a phone read as "nothing
         // happened" behind a Toast.
         if (PhoneUi.isEnabled()) {
@@ -123,7 +123,7 @@ public abstract class BaseMenuPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * NEWTUBE(snackbar): where a menu action's one-line confirmation goes. The phone app points it
+     * POCKETTUBE(snackbar): where a menu action's one-line confirmation goes. The phone app points it
      * at its bottom Snackbar (on the screen under the closing menu, with an optional action such
      * as Undo); unset - the TV - it is the old Toast.
      */

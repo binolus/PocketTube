@@ -4,9 +4,9 @@
 > "save for offline", no "only"/"first" claims) and many files break them. The live launch
 > plan and drafts are kept outside the repo (owner's `newtube-launch` folder).
 
-# NewTube — Go-to-Market package
+# PocketTube — Go-to-Market package
 
-Everything for launching **NewTube** — *"SmartTube, but for your Android phone"* — a free,
+Everything for launching **PocketTube** — *"SmartTube, but for your Android phone"* — a free,
 open-source (MIT), ad-free YouTube client for Android phones, distributed via **GitHub Releases**.
 Built by forking SmartTube (Android-TV, MIT © yuliskov) and rebuilding the UI for touch.
 
@@ -26,7 +26,7 @@ Built by forking SmartTube (Android-TV, MIT © yuliskov) and rebuilding the UI f
 | [`research/`](research/) | The evidence base: demand (GitHub + communities), competitors, SEO keywords, naming. |
 
 ## Decisions (locked)
-- **Name:** NewTube (kept; "Untube" considered). The positioning — not the name — is the lever.
+- **Name:** PocketTube (kept; "Untube" considered). The positioning — not the name — is the lever.
 - **Positioning:** *"SmartTube, but for your Android phone."* Doubles as the SEO wedge (**"SmartTube for phone"** = real demand, no competing product).
 - **License:** MIT. **Distribution:** GitHub Releases only (open source; no download-bandwidth cost). F-Droid/IzzyOnDroid planned.
 - **Differentiator:** the only clean, open, touch-first phone app that keeps your **real YouTube account** (optional sign-in).
@@ -47,4 +47,4 @@ Built by forking SmartTube (Android-TV, MIT © yuliskov) and rebuilding the UI f
 
 ## Known follow-ups
 - **Real app screenshots** for the landing + store listings (emulator capture) — not blocking the first draft.
-- **App-side branding** already says NewTube; if the brand ever changes it's a single find/replace.
+- **App-side branding** already says PocketTube; if the brand ever changes it's a single find/replace.

@@ -1,6 +1,6 @@
 # Landing Page — Build Spec
 
-**Name:** NewTube · **License:** MIT · **Type:** real DOWNLOAD page (app is built), NOT a waitlist.
+**Name:** PocketTube · **License:** MIT · **Type:** real DOWNLOAD page (app is built), NOT a waitlist.
 **Positioning (lead everywhere):** *"SmartTube, but for your Android phone."*
 
 Placeholders (documented in `website/README.md`; one `sed` fills them once the repo is pushed):
@@ -22,8 +22,8 @@ Placeholders (documented in `website/README.md`; one `sed` fills them once the r
 - Small line: "Free · open source (MIT) · APK from GitHub Releases · F-Droid planned."
 
 ## SEO (fold in + verify)
-- `<title>` ~60: **"NewTube — SmartTube for Android Phones · Ad-Free YouTube"**
-- meta desc ~155: *"NewTube is a free, open-source, ad-free YouTube client for Android phones — the SmartTube experience on mobile. SponsorBlock, background play, PiP, 4K, no root."*
+- `<title>` ~60: **"PocketTube — SmartTube for Android Phones · Ad-Free YouTube"**
+- meta desc ~155: *"PocketTube is a free, open-source, ad-free YouTube client for Android phones — the SmartTube experience on mobile. SponsorBlock, background play, PiP, 4K, no root."*
 - One `<h1>` = the positioning line incl. "SmartTube"+"Android phone"+"ad-free". Logical `<h2>`s using targets: *SmartTube for phone, ad-free youtube app android, minimalist youtube app android, youtube app no ads no root, open source youtube client android, newpipe alternative, sponsorblock youtube app android, youtube background play android*.
 - **JSON-LD:** `SoftwareApplication` (name Untube, OS Android, applicationCategory MultimediaApplication, offers price 0 — NO fake ratings) + `FAQPage`.
 - **OG + Twitter** tags + `og-image` 1200×630 (create `og-image.svg`; a PNG export is wired later). `sitemap.xml`, `robots.txt` (allow all + sitemap), canonical.

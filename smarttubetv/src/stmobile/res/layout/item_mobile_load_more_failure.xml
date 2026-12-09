@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  NEWTUBE(page-load-errors): the grid's last row when a NEXT page failed on the channel or
+  POCKETTUBE(page-load-errors): the grid's last row when a NEXT page failed on the channel or
   uploads/playlist page (LoadMoreFailureAdapter). Full-span, quiet: the rows above stay, and
   Try again re-asks for the same page.
 -->

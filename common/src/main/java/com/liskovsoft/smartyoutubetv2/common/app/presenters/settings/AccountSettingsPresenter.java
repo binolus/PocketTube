@@ -57,7 +57,7 @@ public class AccountSettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * NEWTUBE(mobile): just the advanced toggles (password lock / per-account settings / choose
+     * POCKETTUBE(mobile): just the advanced toggles (password lock / per-account settings / choose
      * on boot). Select/add/remove live in the native accounts sheet on mobile - this dialog is
      * reached from its "Account settings" row.
      */

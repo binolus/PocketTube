@@ -26,7 +26,7 @@ import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
 
-/** NEWTUBE(shorts): autoplay never lands on a Short on the phone. */
+/** POCKETTUBE(shorts): autoplay never lands on a Short on the phone. */
 @RunWith(RobolectricTestRunner.class)
 @Config(sdk = 28, manifest = Config.NONE, application = Application.class)
 @ConscryptMode(ConscryptMode.Mode.OFF)

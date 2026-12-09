@@ -268,7 +268,7 @@ public class MediaServiceManager implements OnAccountChange {
     }
 
     /**
-     * NEWTUBE(next-prefetch): {@link #loadFormatInfo(Video, OnFormatInfo)} that also reports a
+     * POCKETTUBE(next-prefetch): {@link #loadFormatInfo(Video, OnFormatInfo)} that also reports a
      * failure - an error, or a flight that completed without an answer (canceled) - so the caller
      * can retry. {@code onError} receives null for the no-answer case. The next-video preload's own:
      * a speculative fetch, which leaves the watched video's routing state alone (walk-role).
@@ -338,7 +338,7 @@ public class MediaServiceManager implements OnAccountChange {
     }
 
     /**
-     * NEWTUBE(touch-prefetch, experiment): resolve {@code item}'s format info on a strong intent
+     * POCKETTUBE(touch-prefetch, experiment): resolve {@code item}'s format info on a strong intent
      * signal that is not yet a tap (a finger resting on a related row). Unlike
      * {@link #prefetchFormatInfo} it cancels NOTHING: the video on screen may still be resolving,
      * and a touch that turns into a scroll must not abort it. The tap that usually follows joins
@@ -373,13 +373,13 @@ public class MediaServiceManager implements OnAccountChange {
     }
 
     /**
-     * NEWTUBE(kids-channel): tells the engine which channel {@code item} belongs to, before its
+     * POCKETTUBE(kids-channel): tells the engine which channel {@code item} belongs to, before its
      * /player (the card tapped, the next video) or after it (/next). A channel one of whose videos
      * VISIONOS refused and TV_TIZEN served then has its next video asked of TV_TIZEN first: one
      * /player instead of two (VideoInfoService.noteVideoChannel). Live and upcoming videos are
      * not named: TV_TIZEN is never a live route. No request; any thread.
      *
-     * <p>NEWTUBE(live-card): and whether the item says live, so a live open asks the live-DASH
+     * <p>POCKETTUBE(live-card): and whether the item says live, so a live open asks the live-DASH
      * source first (VideoInfoService.noteVideoLive); a later item of the same video that says
      * otherwise (the /player answer's own flag, once synced) takes the note back.
      */
@@ -388,7 +388,7 @@ public class MediaServiceManager implements OnAccountChange {
     }
 
     /**
-     * NEWTUBE(kids-channel): as {@link #noteChannel(Video)}, with the channel the item was shown
+     * POCKETTUBE(kids-channel): as {@link #noteChannel(Video)}, with the channel the item was shown
      * under (a channel page) when the item names none of its own.
      */
     public static void noteChannel(Video item, String fallbackChannelId) {
@@ -708,7 +708,7 @@ public class MediaServiceManager implements OnAccountChange {
     }
 
     /**
-     * NEWTUBE(channel-error): a failed or empty channel lookup (offline, bad link) used to open
+     * POCKETTUBE(channel-error): a failed or empty channel lookup (offline, bad link) used to open
      * nothing at all - the tap's spinner just stopped. When the channel id is known, open the
      * channel screen anyway: its own load then fails visibly, with a Try again button.
      */

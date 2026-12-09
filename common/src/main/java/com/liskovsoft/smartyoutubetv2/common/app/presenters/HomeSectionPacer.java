@@ -7,7 +7,7 @@ import com.liskovsoft.smartyoutubetv2.common.misc.NetPath;
 import com.liskovsoft.youtubeapi.browse.v2.BrowseServiceGates;
 
 /**
- * NEWTUBE(lazy-home): Home's section list, one page ahead of the reader instead of all at once.
+ * POCKETTUBE(lazy-home): Home's section list, one page ahead of the reader instead of all at once.
  *
  * <p>Signed-in Home arrives as a first page plus a chain of section-list continuations, and
  * YouTubeContentService used to walk the whole chain back to back: a cold start fired the first

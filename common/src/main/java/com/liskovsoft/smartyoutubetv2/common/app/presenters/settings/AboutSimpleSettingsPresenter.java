@@ -20,8 +20,8 @@ import java.util.List;
 
 public class AboutSimpleSettingsPresenter extends BasePresenter<Void> {
     /**
-     * NEWTUBE(about-growth): rows the phone adds at the end of its About ("Star NewTube on
-     * GitHub", "Share NewTube"). They live in the phone flavor with its own strings;
+     * POCKETTUBE(about-growth): rows the phone adds at the end of its About ("Star PocketTube on
+     * GitHub", "Share PocketTube"). They live in the phone flavor with its own strings;
      * the TV flavors never set this.
      */
     public interface PhoneExtraRows {
@@ -68,7 +68,7 @@ public class AboutSimpleSettingsPresenter extends BasePresenter<Void> {
     }
 
     /**
-     * NEWTUBE(settings): the phone's About. The TV one is titled "NewTube MOD 1.9.0" (the "MOD"
+     * POCKETTUBE(settings): the phone's About. The TV one is titled "PocketTube MOD 1.9.0" (the "MOD"
      * hard-coded for upstream's unofficial builds) and offers "Enable global search (firmware
      * support needed)" - an installer for the Android TV / Fire TV voice-search bridge apps. Here:
      * the version on the update row, the update switch, and where the source and licence live.

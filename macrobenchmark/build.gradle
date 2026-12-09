@@ -2,7 +2,7 @@ apply from: gradle.ext.sharedModulesConstants
 apply plugin: 'com.android.test'
 
 android {
-    namespace = 'com.newtube.benchmark'
+    namespace = 'com.pockettube.benchmark'
     compileSdk = project.ext.compileSdkVersion
     targetProjectPath = ':smarttubetv'
     experimentalProperties['android.experimental.self-instrumenting'] = true
@@ -12,11 +12,11 @@ android {
         // Requiring API 34+ prevents that fallback on a phone with an existing account.
         minSdk = 34
         targetSdk = project.ext.targetSdkVersion
-        testApplicationId = 'io.github.aleixrodriala.arc.benchmark'
+        testApplicationId = 'io.github.binolus.pockettube.benchmark'
         testInstrumentationRunner = 'androidx.test.runner.AndroidJUnitRunner'
         missingDimensionStrategy 'default', 'stmobile'
         testInstrumentationRunnerArguments['targetPackage'] = rootProject.file('keystore.properties').exists()
-                ? 'io.github.aleixrodriala.arc' : 'io.github.aleixrodriala.arc.debug'
+                ? 'io.github.binolus.pockettube' : 'io.github.binolus.pockettube.debug'
     }
 
     compileOptions {

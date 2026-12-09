@@ -1,4 +1,4 @@
-# NewTube — SEO Keyword Research (landing page + articles)
+# PocketTube — SEO Keyword Research (landing page + articles)
 
 Pre-launch, no domain authority, no paid tools. Volumes/difficulty are
 **qualitative** (high/med/low) with reasoning. Autocomplete terms harvested
@@ -17,7 +17,7 @@ Two facts shape everything:
    mobile / mobile version / mobile apk / alternative for phone*, and
    DuckDuckGo returns *smarttube android mobile*. But the **official SmartTube
    site literally says there is no phone version** and tells people to go use
-   ReVanced / NewPipe / Pure Tuber. NewTube is a *fork of SmartTube rebuilt for
+   ReVanced / NewPipe / Pure Tuber. PocketTube is a *fork of SmartTube rebuilt for
    phones* — we are the exact answer to a recurring, unmet, brand-intent query.
    This is our lowest-difficulty, highest-relevance cluster. Own it first.
 
@@ -84,13 +84,13 @@ term), with the page **also engineered to win the winnable clusters**:
 `SmartTube mobile alternative`.
 
 **Title tag (~62 chars):**
-`NewTube — Ad-Free YouTube App for Android (No Root, Open Source)`
+`PocketTube — Ad-Free YouTube App for Android (No Root, Open Source)`
 
 **Meta description (~155 chars):**
-`NewTube is a free, open-source, ad-free YouTube client for Android phones — no root, no tracking. SponsorBlock, background play, PiP, 4K/HDR, no Shorts.`
+`PocketTube is a free, open-source, ad-free YouTube client for Android phones — no root, no tracking. SponsorBlock, background play, PiP, 4K/HDR, no Shorts.`
 
 **Alt title tag (to test, leads with the wedge):**
-`NewTube — SmartTube for Your Phone: Ad-Free YouTube for Android`
+`PocketTube — SmartTube for Your Phone: Ad-Free YouTube for Android`
 
 ### H2 section targets (each maps to a cluster)
 1. Ad-free YouTube on Android — no root, no ad-blocker needed *(head term + no-root)*
@@ -101,20 +101,20 @@ term), with the page **also engineered to win the winnable clusters**:
 6. Open source & private — no tracking, no ads, no in-app purchases *(open-source client)*
 7. Return YouTube Dislike & DeArrow, built in *(RYD / dearrow)*
 8. 4K & HDR playback *(quality)*
-9. How NewTube compares to NewPipe, LibreTube & ReVanced *(alternative clusters)*
-10. Download NewTube — free APK / F-Droid *(transactional CTA)*
+9. How PocketTube compares to NewPipe, LibreTube & ReVanced *(alternative clusters)*
+10. Download PocketTube — free APK / F-Droid *(transactional CTA)*
 
 ### On-page FAQ (targets "People also ask" + featured snippets)
 1. Is there a SmartTube version for Android phones?
 2. How do I watch YouTube without ads on Android without root?
-3. Is NewTube free and open source?
-4. Does NewTube support background play and picture-in-picture?
-5. How is NewTube different from NewPipe, LibreTube, and ReVanced?
+3. Is PocketTube free and open source?
+4. Does PocketTube support background play and picture-in-picture?
+5. How is PocketTube different from NewPipe, LibreTube, and ReVanced?
 6. Can I hide or disable YouTube Shorts?
-7. Does NewTube need a Google account, and does it track me?
-8. Does NewTube support SponsorBlock, 4K/HDR, and Return YouTube Dislike?
-9. Is it safe and legal to use NewTube?
-10. Where can I download NewTube (APK / F-Droid)?
+7. Does PocketTube need a Google account, and does it track me?
+8. Does PocketTube support SponsorBlock, 4K/HDR, and Return YouTube Dislike?
+9. Is it safe and legal to use PocketTube?
+10. Where can I download PocketTube (APK / F-Droid)?
 
 ---
 
@@ -123,7 +123,7 @@ term), with the page **also engineered to win the winnable clusters**:
    *smarttube for phone / mobile* (highest-relevance, lowest difficulty).
 2. **"How to Watch YouTube Without Ads on Android — No Root, No Premium"** —
    *youtube without ads android no root*.
-3. **"NewPipe vs LibreTube vs NewTube: Which Ad-Free YouTube Client Wins?"** —
+3. **"NewPipe vs LibreTube vs PocketTube: Which Ad-Free YouTube Client Wins?"** —
    *newpipe alternative* + *best youtube client android*.
 4. **"How to Disable YouTube Shorts on Android for Good"** —
    *disable youtube shorts android / youtube app without shorts*.
@@ -148,5 +148,5 @@ term), with the page **also engineered to win the winnable clusters**:
   variants + evergreen-ness of the pain point. Empty Google suggest (e.g.
   "youtube app no ads no root") = genuinely low volume but high purchase intent.
 - Biggest strategic signal: SmartTube's own site turning phone users away with
-  no product to send them to = an unmet, brand-qualified demand pool NewTube
+  no product to send them to = an unmet, brand-qualified demand pool PocketTube
   is uniquely positioned to capture.

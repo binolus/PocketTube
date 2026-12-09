@@ -1,7 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.presenters;
 
 /**
- * NEWTUBE(feed-retry): re-poll schedule for a Browse section whose load failed. It used to be a
+ * POCKETTUBE(feed-retry): re-poll schedule for a Browse section whose load failed. It used to be a
  * fixed 30 s re-poll forever, including while the app sat in the background. Now:
  * <ul>
  *     <li>escalating {@link #DELAYS_MS} per consecutive failure of the same section, reset by a

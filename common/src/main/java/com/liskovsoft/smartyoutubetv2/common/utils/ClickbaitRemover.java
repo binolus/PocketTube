@@ -35,7 +35,7 @@ public class ClickbaitRemover {
         return Helpers.replace(thumbUrl, THUMB_QUALITY_PATTERN, "/" + quality + ".");
     }
 
-    // NEWTUBE(net): ask the CDN for a rendition that fits the view, instead of whatever InnerTube
+    // POCKETTUBE(net): ask the CDN for a rendition that fits the view, instead of whatever InnerTube
     // happened to hand us.
     //
     // InnerTube returns sddefault (640x480, ~114 KB) for related/feed cards. A watch page binds a

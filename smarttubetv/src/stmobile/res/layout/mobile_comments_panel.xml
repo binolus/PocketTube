@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  NEWTUBE(comments-panel): the comments panel (CommentsPanel + CommentsPanelLayout). It covers
+  POCKETTUBE(comments-panel): the comments panel (CommentsPanel + CommentsPanelLayout). It covers
   only the watch page under the video, so the video keeps playing and stays usable while you read.
   INVISIBLE while closed: laid out, so it opens on the frame after the tap, but it neither draws nor
   takes touches.
@@ -10,7 +10,7 @@
               a thin progress line for a sort switch, then the two pages: the comments list and
               the replies page, which slide past each other on Material's shared X axis.
 -->
-<com.newtube.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.pockettube.mobile.ui.playback.CommentsPanelLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_comments_panel"
@@ -30,7 +30,7 @@
         android:id="@+id/comments_sheet"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/pockettubeColorBackground"
         android:clickable="true"
         android:focusable="false"
         android:orientation="vertical">
@@ -201,4 +201,4 @@
 
     </LinearLayout>
 
-</com.newtube.mobile.ui.playback.CommentsPanelLayout>
+</com.pockettube.mobile.ui.playback.CommentsPanelLayout>

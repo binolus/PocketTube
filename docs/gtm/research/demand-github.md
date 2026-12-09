@@ -1,4 +1,4 @@
-# GitHub Demand Signals — "NewTube" (SmartTube for phones)
+# GitHub Demand Signals — "PocketTube" (SmartTube for phones)
 
 Research date: 2026-07-01. Method: `gh` CLI (issues/repos/GraphQL) + WebFetch of
 github.com pages. Every quote, URL, count and date below was pulled live and

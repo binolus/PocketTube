@@ -1,4 +1,4 @@
-# AlternativeTo.net — NewTube submission
+# AlternativeTo.net — PocketTube submission
 
 Copy-paste fields for the "Add application" / "Suggest an app" form at
 alternativeto.net. Maker-disclosed. Keep it factual — AlternativeTo mods
@@ -7,7 +7,7 @@ remove hype and unverifiable claims.
 ---
 
 ## App name
-NewTube
+PocketTube
 
 ## Tagline (one line, ~70 chars)
 SmartTube, but for your Android phone — open-source, ad-free YouTube.
@@ -32,7 +32,7 @@ Free (no ads, no in-app purchases, no subscription)
 
 ## Description (paste into the Description box)
 
-NewTube is a free, open-source YouTube client for Android **phones and
+PocketTube is a free, open-source YouTube client for Android **phones and
 tablets**. It's a touch-first fork of SmartTube — the well-known ad-free
 YouTube app for Android TV (MIT, © yuliskov) — rebuilt around a thumb, not a
 remote. SmartTube's own FAQ answers "is there a smartphone version?" with a
@@ -50,7 +50,7 @@ everything still works locally. Among open-source phone clients that's rare —
 most are import-only or depend on public Piped/Invidious servers.
 
 Not affiliated with Google or YouTube. "YouTube" is a trademark of Google LLC.
-Disclosure: posted by the NewTube developers.
+Disclosure: posted by the PocketTube developers.
 
 ## Features (add as feature tags / bullet list)
 
@@ -91,11 +91,11 @@ context, not knocks on good projects:
   touch UI instead of a D-pad TV interface. SmartTube stays the better pick on
   an actual TV.
 - **vs NewPipe / LibreTube:** those are solid, lighter, and don't touch your
-  Google account at all — a real plus if that's what you want. NewTube's angle
+  Google account at all — a real plus if that's what you want. PocketTube's angle
   is the opposite: keep your real account (optional) and sync it, plus
   SponsorBlock/DeArrow/RYD in the box.
 - **vs ReVanced:** ReVanced patches Google's own app and keeps real login via
-  GmsCore; NewTube is a separate open app (no patching official APKs), so no
+  GmsCore; PocketTube is a separate open app (no patching official APKs), so no
   per-update repatching.
 
 Not "better than everything" — just the touch-first, open, real-login corner

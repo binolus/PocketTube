@@ -13,7 +13,7 @@
       appcompat/fragment/leanback versions before this change - no fallback to
       AppCompat + cardview was needed.
 
-      NEWTUBE(theme): DayNight, with a palette for each side - values/colors_mobile.xml is the
+      POCKETTUBE(theme): DayNight, with a palette for each side - values/colors_mobile.xml is the
       light one, values-night/ the dark one the app always had. In Material 1.14
       DayNight.NoActionBar under values-night IS Theme.MaterialComponents.NoActionBar (the parent
       this theme had while it was dark-only), so the dark theme is exactly what it was. The light
@@ -23,7 +23,7 @@
       applied as a night-mode override when each screen is created (MotherActivity) - the player
       stays dark in both, like YouTube's: its chrome uses the fixed mobile_player_* colours.
     -->
-    <style name="Theme.NewTube" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <style name="Theme.PocketTube" parent="Theme.MaterialComponents.DayNight.NoActionBar">
         <item name="colorPrimary">@color/mobile_color_primary</item>
         <item name="colorPrimaryDark">@color/mobile_color_primary_dark</item>
         <!-- Selection controls (checkbox, radio, switch, text caret) and any untinted
@@ -35,24 +35,24 @@
         <item name="colorAccent">@color/mobile_color_on_surface</item>
         <item name="colorSecondary">@color/mobile_color_on_surface</item>
         <item name="colorControlActivated">@color/mobile_color_on_surface</item>
-        <!-- NEWTUBE(theme): the page colours (attrs_mobile.xml). ThemeOverlay.NewTube.PureBlack
+        <!-- POCKETTUBE(theme): the page colours (attrs_mobile.xml). ThemeOverlay.PocketTube.PureBlack
              replaces them on the dark side; everything below reads them through the attributes. -->
-        <item name="newtubePureBlack">false</item>
-        <item name="newtubeColorBackground">@color/mobile_color_background</item>
-        <item name="newtubeColorNavigationBar">@color/mobile_color_navigation_bar</item>
-        <item name="newtubeColorBackgroundScrim">@color/mobile_color_background_scrim</item>
-        <item name="newtubeColorField">@color/mobile_color_field</item>
-        <item name="newtubeColorSurface">@color/mobile_color_surface</item>
-        <item name="newtubeColorCard">@color/mobile_color_card</item>
-        <item name="newtubeColorCommentParent">@color/mobile_color_comment_parent</item>
-        <item name="android:colorBackground">?attr/newtubeColorBackground</item>
-        <item name="colorSurface">?attr/newtubeColorSurface</item>
+        <item name="pockettubePureBlack">false</item>
+        <item name="pockettubeColorBackground">@color/mobile_color_background</item>
+        <item name="pockettubeColorNavigationBar">@color/mobile_color_navigation_bar</item>
+        <item name="pockettubeColorBackgroundScrim">@color/mobile_color_background_scrim</item>
+        <item name="pockettubeColorField">@color/mobile_color_field</item>
+        <item name="pockettubeColorSurface">@color/mobile_color_surface</item>
+        <item name="pockettubeColorCard">@color/mobile_color_card</item>
+        <item name="pockettubeColorCommentParent">@color/mobile_color_comment_parent</item>
+        <item name="android:colorBackground">?attr/pockettubeColorBackground</item>
+        <item name="colorSurface">?attr/pockettubeColorSurface</item>
         <item name="colorOnSurface">@color/mobile_color_on_surface</item>
-        <item name="android:windowBackground">?attr/newtubeColorBackground</item>
+        <item name="android:windowBackground">?attr/pockettubeColorBackground</item>
         <!-- Solid app-colored system bars from the first frame (otherwise colorPrimaryDark red
              flashes in the status bar until the runtime chrome in MobileActivity lands). -->
-        <item name="android:statusBarColor">?attr/newtubeColorBackground</item>
-        <item name="android:navigationBarColor">?attr/newtubeColorNavigationBar</item>
+        <item name="android:statusBarColor">?attr/pockettubeColorBackground</item>
+        <item name="android:navigationBarColor">?attr/pockettubeColorNavigationBar</item>
         <item name="android:windowLightStatusBar">@bool/mobile_light_system_bars</item>
         <item name="android:windowLightNavigationBar" tools:targetApi="27">@bool/mobile_light_system_bars</item>
         <!-- Edge-to-edge (transparent bars, content underneath) is forced from targetSdk 35 on,
@@ -78,39 +78,39 @@
              to the frame: a pale band between the sheet and the display edge. Style the
              frame properly instead - Material paints it itself, on every layout, so a
              background assigned in code never sticks. -->
-        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.NewTube.BottomSheetDialog</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.PocketTube.BottomSheetDialog</item>
         <item name="android:windowAnimationStyle">@style/BrowseWindowAnimation</item>
-        <!-- NEWTUBE(buttons): sentence case everywhere. Material's default button text is
+        <!-- POCKETTUBE(buttons): sentence case everywhere. Material's default button text is
              ALL CAPS with 0.09em tracking ("SIGN IN", "TRY AGAIN", "CONTINUE WITH GOOGLE") and
              TabLayout reads the same attribute (channel tabs "NEW HERE? TRY THESE!"), next to
              the app's own sentence-case pills ("Play all", "Subscribe"). Changing the text
              appearance - not materialButtonStyle - keeps every button's own shape/colour. -->
-        <item name="textAppearanceButton">@style/TextAppearance.NewTube.Button</item>
-        <!-- NEWTUBE(snackbar): the action on the Snackbar (light on the dark theme, dark on the
+        <item name="textAppearanceButton">@style/TextAppearance.PocketTube.Button</item>
+        <!-- POCKETTUBE(snackbar): the action on the Snackbar (light on the dark theme, dark on the
              light one) in the app's ink, not red - "Sign in" / "Undo" / "View" are choices,
              not alarms. -->
-        <item name="snackbarButtonStyle">@style/Widget.NewTube.Snackbar.Action</item>
+        <item name="snackbarButtonStyle">@style/Widget.PocketTube.Snackbar.Action</item>
     </style>
 
-    <style name="Widget.NewTube.Snackbar.Action" parent="Widget.MaterialComponents.Button.TextButton.Snackbar">
+    <style name="Widget.PocketTube.Snackbar.Action" parent="Widget.MaterialComponents.Button.TextButton.Snackbar">
         <item name="android:textColor">@color/mobile_color_background</item>
         <item name="android:fontFamily">sans-serif-medium</item>
     </style>
 
-    <style name="TextAppearance.NewTube.Button" parent="TextAppearance.MaterialComponents.Button">
+    <style name="TextAppearance.PocketTube.Button" parent="TextAppearance.MaterialComponents.Button">
         <item name="android:textAllCaps">false</item>
         <item name="android:letterSpacing">0</item>
     </style>
 
     <!--
-      NEWTUBE(buttons): the app's one main-action button - a white pill with black sentence-case
+      POCKETTUBE(buttons): the app's one main-action button - a white pill with black sentence-case
       text (near-black with white text in the light theme, mobile_color_inverse_*), the look
       "Play all", "Subscribe" and the cast sheet's "Link TV" already had inline.
       Used for the plain buttons that used to fall back to Material's default (red box, all caps):
       the feed/page error actions ("Sign in", "Try again"), sign-in and add-device. The visible
       pill is 40dp tall; the 4dp insets keep the touch target at 48dp.
     -->
-    <style name="Widget.NewTube.Button.Pill" parent="Widget.MaterialComponents.Button">
+    <style name="Widget.PocketTube.Button.Pill" parent="Widget.MaterialComponents.Button">
         <item name="android:textColor">@color/mobile_color_on_inverse_surface</item>
         <item name="backgroundTint">@color/mobile_color_inverse_surface</item>
         <item name="rippleColor">@color/mobile_color_inverse_ripple</item>
@@ -129,26 +129,26 @@
     </style>
 
     <!--
-      NEWTUBE(theme): Settings > General > Pure black (issues #73, #74). ThemeMode.applyPalette
+      POCKETTUBE(theme): Settings > General > Pure black (issues #73, #74). ThemeMode.applyPalette
       lays this over a screen's theme before its window and views exist - and so under every
       sheet, dialog and menu opened from it, whose themes are copies of the screen's - whenever
       the screen is on the dark side (Dark, or System default while the system is dark). The page
       goes #000000; sheets, dialogs and cards stay one step off black (#121212) so they keep an
       edge. The light side never gets it. Only the attributes of attrs_mobile.xml change.
     -->
-    <style name="ThemeOverlay.NewTube.PureBlack" parent="">
-        <item name="newtubePureBlack">true</item>
-        <item name="newtubeColorBackground">@color/mobile_pure_black_background</item>
-        <item name="newtubeColorNavigationBar">@color/mobile_pure_black_background</item>
-        <item name="newtubeColorBackgroundScrim">@color/mobile_pure_black_background_scrim</item>
-        <item name="newtubeColorField">@color/mobile_pure_black_background</item>
-        <item name="newtubeColorSurface">@color/mobile_pure_black_surface</item>
-        <item name="newtubeColorCard">@color/mobile_pure_black_surface</item>
-        <item name="newtubeColorCommentParent">@color/mobile_pure_black_surface</item>
+    <style name="ThemeOverlay.PocketTube.PureBlack" parent="">
+        <item name="pockettubePureBlack">true</item>
+        <item name="pockettubeColorBackground">@color/mobile_pure_black_background</item>
+        <item name="pockettubeColorNavigationBar">@color/mobile_pure_black_background</item>
+        <item name="pockettubeColorBackgroundScrim">@color/mobile_pure_black_background_scrim</item>
+        <item name="pockettubeColorField">@color/mobile_pure_black_background</item>
+        <item name="pockettubeColorSurface">@color/mobile_pure_black_surface</item>
+        <item name="pockettubeColorCard">@color/mobile_pure_black_surface</item>
+        <item name="pockettubeColorCommentParent">@color/mobile_pure_black_surface</item>
     </style>
 
-    <style name="ThemeOverlay.NewTube.BottomSheetDialog" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
-        <item name="bottomSheetStyle">@style/Widget.NewTube.BottomSheet</item>
+    <style name="ThemeOverlay.PocketTube.BottomSheetDialog" parent="ThemeOverlay.MaterialComponents.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/Widget.PocketTube.BottomSheet</item>
         <!-- ElevationOverlayProvider reads this off the THEME, not off the widget style.
              Left on, the sheet's 16dp elevation blended 14.75% white into colorSurface -
              #1E1E1E came out as exactly #3F3F3F, which is the pale band that showed under
@@ -161,17 +161,17 @@
       16dp corners as bg_mobile_sheet, so the frame and the content it wraps line up exactly and
       the colour runs under the gesture bar to the display edge.
     -->
-    <style name="Widget.NewTube.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
-        <item name="backgroundTint">?attr/newtubeColorSurface</item>
-        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.NewTube.BottomSheet</item>
-        <!-- NEWTUBE(sheet-landscape): MaterialComponents squares an EXPANDED sheet's corners
+    <style name="Widget.PocketTube.BottomSheet" parent="Widget.MaterialComponents.BottomSheet.Modal">
+        <item name="backgroundTint">?attr/pockettubeColorSurface</item>
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearance.PocketTube.BottomSheet</item>
+        <!-- POCKETTUBE(sheet-landscape): MaterialComponents squares an EXPANDED sheet's corners
              (Material3 turns this off), so every sheet that opened fully - the gear and its More
              level - had square corners and the pickers that opened at their peek round ones.
              Only a sheet that reaches the top of the screen squares off now, as Material 3. -->
         <item name="shouldRemoveExpandedCorners">false</item>
     </style>
 
-    <style name="ShapeAppearance.NewTube.BottomSheet" parent="">
+    <style name="ShapeAppearance.PocketTube.BottomSheet" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSizeTopLeft">16dp</item>
         <item name="cornerSizeTopRight">16dp</item>
@@ -230,31 +230,31 @@
       This is window translucency, not a translucent status bar. Runtime system-bar handling still
       chooses normal fitted bars in portrait and immersive video in landscape.
     -->
-    <style name="Theme.NewTube.Player" parent="Theme.NewTube">
+    <style name="Theme.PocketTube.Player" parent="Theme.PocketTube">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
         <item name="android:windowAnimationStyle">@style/PlayerWindowAnimation</item>
         <item name="android:windowDrawsSystemBarBackgrounds">true</item>
         <item name="android:windowTranslucentStatus">false</item>
-        <item name="android:statusBarColor">?attr/newtubeColorBackground</item>
-        <item name="android:navigationBarColor">?attr/newtubeColorNavigationBar</item>
-        <!-- NEWTUBE(theme): the status bar sits over the black video band in both themes
+        <item name="android:statusBarColor">?attr/pockettubeColorBackground</item>
+        <item name="android:navigationBarColor">?attr/pockettubeColorNavigationBar</item>
+        <!-- POCKETTUBE(theme): the status bar sits over the black video band in both themes
              (applySystemBarsForOrientation), so its icons stay light; so do those of the sheets
-             opened over the video. The navigation bar follows the page (Theme.NewTube). -->
+             opened over the video. The navigation bar follows the page (Theme.PocketTube). -->
         <item name="android:windowLightStatusBar">false</item>
-        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.NewTube.BottomSheetDialog.Player</item>
+        <item name="bottomSheetDialogTheme">@style/ThemeOverlay.PocketTube.BottomSheetDialog.Player</item>
     </style>
 
-    <style name="ThemeOverlay.NewTube.BottomSheetDialog.Player">
+    <style name="ThemeOverlay.PocketTube.BottomSheetDialog.Player">
         <item name="android:windowLightStatusBar">false</item>
     </style>
 
-    <!-- NEWTUBE(theme): android:theme of the player's video area (and the mini player), so the
+    <!-- POCKETTUBE(theme): android:theme of the player's video area (and the mini player), so the
          ripples and default control colours over the video are the dark theme's in both themes.
          values-night/ redefines it empty: there the whole app is already dark, and the player
          stays exactly as it was. -->
-    <style name="ThemeOverlay.NewTube.PlayerChrome" parent="ThemeOverlay.MaterialComponents.Dark" />
+    <style name="ThemeOverlay.PocketTube.PlayerChrome" parent="ThemeOverlay.MaterialComponents.Dark" />
 
     <!--
       Translucent theme for MobileAppDialogActivity (context menus, player option pickers,
@@ -271,7 +271,7 @@
         * The activity draws its own scrim + bottom sheet (or an opaque full-screen surface),
           so backgroundDimEnabled is left off and window animations are handled per-mode in code.
     -->
-    <style name="Theme.NewTube.Dialog" parent="Theme.NewTube">
+    <style name="Theme.PocketTube.Dialog" parent="Theme.PocketTube">
         <item name="android:windowIsTranslucent">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:backgroundDimEnabled">false</item>
@@ -286,7 +286,7 @@
       next to the bottom sheets (user feedback).
     -->
     <style name="MobileAlertDialog" parent="ThemeOverlay.MaterialComponents.MaterialAlertDialog">
-        <item name="colorSurface">?attr/newtubeColorSurface</item>
+        <item name="colorSurface">?attr/pockettubeColorSurface</item>
         <!-- Same trap as the sheets: the dialog's 24dp elevation blended white into colorSurface,
              so in the dark theme every dialog came out grey (#3F3F3F-ish) instead of the
              #1E1E1E of the sheets beside it. -->
@@ -381,7 +381,7 @@
     </style>
 
     <!-- Watch-page loading skeleton (alpha-pulsed from code while related videos load). -->
-    <!-- NEWTUBE(seek bar): a pill over the video (the seek bar's time/chapter, "Release to cancel",
+    <!-- POCKETTUBE(seek bar): a pill over the video (the seek bar's time/chapter, "Release to cancel",
          "2x"). -->
     <style name="MobilePlayerPill">
         <item name="android:layout_width">wrap_content</item>
@@ -430,13 +430,13 @@
         <item name="android:background">@drawable/bg_skeleton_block</item>
     </style>
 
-    <!-- NEWTUBE(write-comments): the comment composer (CommentComposer). A floating window at the
+    <!-- POCKETTUBE(write-comments): the comment composer (CommentComposer). A floating window at the
          bottom that the keyboard pushes up (adjustResize still moves floating windows; where the
          platform draws them edge to edge anyway, the composer pads itself by the keyboard's
          inset). It slides in and out with the keyboard's own animation. No dim: like YouTube's,
          the comments stay readable above it (and on the emulator a dim came and went as the
          keyboard moved the window). A tap outside still closes it. -->
-    <style name="MobileCommentComposer" parent="Theme.NewTube">
+    <style name="MobileCommentComposer" parent="Theme.PocketTube">
         <item name="android:windowIsFloating">true</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowNoTitle">true</item>
@@ -448,7 +448,7 @@
         <item name="android:windowAnimationStyle">@android:style/Animation.InputMethod</item>
     </style>
 
-    <!-- NEWTUBE(comments-panel): rows of the Top / Newest menu (mobile_comments_sort_menu). -->
+    <!-- POCKETTUBE(comments-panel): rows of the Top / Newest menu (mobile_comments_sort_menu). -->
     <style name="MobileCommentsSortRow">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -489,7 +489,7 @@
         <item name="android:textSize">12sp</item>
     </style>
 
-    <!-- NEWTUBE(comments-panel): comment loading rows (item_mobile_comment_skeleton). A line is a
+    <!-- POCKETTUBE(comments-panel): comment loading rows (item_mobile_comment_skeleton). A line is a
          weighted bar + spacer so the bars keep their share of the column at any width. -->
     <style name="MobileSkeletonCommentLine">
         <item name="android:layout_width">match_parent</item>
@@ -521,7 +521,7 @@
         <item name="android:layout_marginEnd">48dp</item>
         <item name="android:background">@drawable/bg_skeleton_block</item>
     </style>
-    <!-- NEWTUBE(feed-avatars): avatar + text lines under the thumb; the avatar shows on Home and
+    <!-- POCKETTUBE(feed-avatars): avatar + text lines under the thumb; the avatar shows on Home and
          Subscriptions only (item_video_card's geometry: 36 dp, 4 dp in, 12 dp gap). -->
     <style name="MobileSkeletonFeedTextRow">
         <item name="android:layout_width">match_parent</item>

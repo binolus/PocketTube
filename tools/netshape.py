@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""netshape — a whole-app network shaper for NewTube bad-network testing.
+"""netshape — a whole-app network shaper for PocketTube bad-network testing.
 
 Why this exists
 ---------------

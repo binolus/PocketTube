@@ -1,6 +1,6 @@
 #!/bin/bash
 # Runs a command with the Pixel on LTE: Wi-Fi off (guarded) for the command's duration, back on
-# afterwards. Same rules as pixel-lte-run.sh: the Wi-Fi toggle needs guard.sh start (NewTube or
+# afterwards. Same rules as pixel-lte-run.sh: the Wi-Fi toggle needs guard.sh start (PocketTube or
 # launcher focused, no shade, awake, no call); the restore falls back to "no call active" after
 # 5 min of failed guards; a phone-side timer restores Wi-Fi after 4 h if this PC dies; the command
 # is stopped if Wi-Fi comes back on mid-run (its results would no longer be LTE).

@@ -198,7 +198,7 @@ public class BackupAndRestoreManager implements MotherActivity.OnPermissions {
 
         if (mFilesDir.isDirectory() && !FileHelpers.isEmpty(mFilesDir)) {
             File destination = new File(target, mFilesDir.getName());
-            // NEWTUBE(backup): sign-in tokens stay out of the zip (shared storage)
+            // POCKETTUBE(backup): sign-in tokens stay out of the zip (shared storage)
             FileHelpers.copy(mFilesDir, destination, file -> !BackupExclusions.isSignInFile(file), dir -> Helpers.equalsAny(dir.getName(), Utils.BACKUP_DIRS));
         }
     }

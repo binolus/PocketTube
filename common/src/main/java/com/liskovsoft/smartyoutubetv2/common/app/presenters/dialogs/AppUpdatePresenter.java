@@ -52,7 +52,7 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
     }
 
     /**
-     * NEWTUBE(update-flow): the phone's own update screen. The phone never downloads an update the
+     * POCKETTUBE(update-flow): the phone's own update screen. The phone never downloads an update the
      * user hasn't asked for, shows the release notes before anything is fetched, and the download's
      * progress - so both the launch check and Settings -> About -> Check for updates go there.
      */
@@ -72,7 +72,7 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
     private static boolean sInAppUpdatesDisabled;
 
     /**
-     * NEWTUBE(fdroid): a store build (-Pfdroid) has no in-app updater - the store delivers the
+     * POCKETTUBE(fdroid): a store build (-Pfdroid) has no in-app updater - the store delivers the
      * updates. Set once from MobileMainApplication; checks become no-ops and About hides them.
      */
     public static void setInAppUpdatesDisabled(boolean disabled) {
@@ -127,7 +127,7 @@ public class AppUpdatePresenter extends BasePresenter<Void> implements AppUpdate
             if (AppUpdateCheckerListener.LATEST_VERSION.equals(error.getMessage())) {
                 MessageHelpers.showMessage(getContext(), R.string.update_not_found);
             } else {
-                // NEWTUBE(update-check): the cause is a network or parser exception (a missing manifest
+                // POCKETTUBE(update-check): the cause is a network or parser exception (a missing manifest
                 // read as JSON showed "Value Not of type java.lang.String..."), so it goes to the log.
                 Log.e(TAG, "Update check failed: %s", error);
                 MessageHelpers.showMessage(getContext(), R.string.update_check_failed);

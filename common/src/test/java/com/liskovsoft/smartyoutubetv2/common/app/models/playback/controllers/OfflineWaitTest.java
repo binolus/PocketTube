@@ -27,7 +27,7 @@ import java.lang.reflect.Proxy;
 import java.time.Duration;
 
 /**
- * NEWTUBE(offline-wait): Pixel 9, Wi-Fi and data both off, parked session -> Next. The open's
+ * POCKETTUBE(offline-wait): Pixel 9, Wi-Fi and data both off, parked session -> Next. The open's
  * /player fetch failed in ~10 ms with no traffic ("fromNullable result is null", net=none), yet it
  * reloaded 4 times 1 s apart, hit the cap, and every timer step (5 s, 15 s) reset the count and ran
  * another 4-reload burst. With no network the player must wait for one and retry on its return.

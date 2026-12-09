@@ -1,4 +1,4 @@
-🕺 NEWTUBE 1.9.0 — EDICIÓN CHIQUITO
+🕺 POCKETTUBE 1.9.0 — EDICIÓN CHIQUITO
 
 ¡Te das cuen! Hasta ahora, si querías ver un vídeo en el metro, sin cobertura… no podías, pecador de la pradera. Te quedabas mirando la ruedecita como un fistro duodenal.
 
@@ -11,9 +11,9 @@ Cualquier vídeo se puede descargar desde el menú de la tarjeta, desde el botó
 Abajo, entre Historial y Tú: Descargas. Lo que tienes en el móvil, como tarjetas normales. Mientras baja ves el porcentaje y la barrita roja; cuando termina, la duración y «720p · 299 MB». Si la tarjeta está atenuada es que todavía no está. ¡No puedor! Esperar es de sabios.
 
 ▶️ SE REPRODUCEN COMO UNO MÁS
-Tocas y se abre en el mismo reproductor, con la misma página de siempre. Y sin conexión también: modo avión, cueva, sótano de tu suegra… sale. Si un vídeo no carga en línea y lo tienes descargado, NewTube te pone la copia sin preguntar. Que para eso la bajaste.
+Tocas y se abre en el mismo reproductor, con la misma página de siempre. Y sin conexión también: modo avión, cueva, sótano de tu suegra… sale. Si un vídeo no carga en línea y lo tienes descargado, PocketTube te pone la copia sin preguntar. Que para eso la bajaste.
 
-Los archivos van a Movies/NewTube y Music/NewTube, se ven en la galería y en cualquier gestor de archivos. Se descargan en segundo plano con notificación de progreso y desde ahí se cancelan. Mantén pulsada una tarjeta para Compartir, Eliminar o Reintentar.
+Los archivos van a Movies/PocketTube y Music/PocketTube, se ven en la galería y en cualquier gestor de archivos. Se descargan en segundo plano con notificación de progreso y desde ahí se cancelan. Mantén pulsada una tarjeta para Compartir, Eliminar o Reintentar.
 
 🎨 YA NO ES ROSA, ¡COMOR!
 La pantalla de ajustes «Interfaz de usuario» salía rosa fucsia. Rosa. En una app negra y roja. Nadie lo eligió: era el color que trae Material de fábrica. Ahora las casillas y los puntitos son blancos, como manda la ley.

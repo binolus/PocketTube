@@ -1,4 +1,4 @@
-# NewTube 1.11.0 release artwork
+# PocketTube 1.11.0 release artwork
 
 Final asset: `images/release_1.11.0.png` (1080×1350, portrait 4:5).
 
@@ -10,7 +10,7 @@ and lit, with a dotted golden path from the open door down to a phone playing a
 video. It uses the same navy, cream, gold and red palette as the 1.8.0 to 1.10.4
 posters.
 
-Text, exactly and only: "NewTube 1.11.0", "EDICIÓN TONY LEBLANC",
+Text, exactly and only: "PocketTube 1.11.0", "EDICIÓN TONY LEBLANC",
 "Siempre hay una manera de entrar…", "…y los vídeos de los peques, también.",
 footer "PARODIA · HOMENAJE NO OFICIAL". No numbers, no claims, no logos, no
 watermark.

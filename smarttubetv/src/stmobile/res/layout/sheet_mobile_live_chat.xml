@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
-  Live-chat bottom sheet (com.newtube.mobile.ui.playback.LiveChatSheet). A rounded-top
+  Live-chat bottom sheet (com.pockettube.mobile.ui.playback.LiveChatSheet). A rounded-top
   panel with a drag handle, a title + close header, and a RecyclerView of incoming chat
   messages (item_mobile_chat) that auto-scrolls to the newest. Shows a placeholder label
   while waiting for the first message.

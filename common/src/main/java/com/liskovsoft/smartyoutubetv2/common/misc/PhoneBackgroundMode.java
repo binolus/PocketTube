@@ -3,7 +3,7 @@ package com.liskovsoft.smartyoutubetv2.common.misc;
 import com.liskovsoft.smartyoutubetv2.common.app.models.playback.manager.PlayerConstants;
 
 /**
- * NEWTUBE(background-mode): how the phone reads the stored "Play in background" choice
+ * POCKETTUBE(background-mode): how the phone reads the stored "Play in background" choice
  * ({@code PlayerData.getBackgroundMode()}; the key half lives in
  * {@code GeneralData.getBackgroundPlaybackShortcut()}).
  *

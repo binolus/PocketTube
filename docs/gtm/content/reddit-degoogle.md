@@ -16,11 +16,11 @@ no tracking**.
 
 ## Part A — Degoogle Showcase megathread comment
 
-**NewTube — ad-free YouTube on Android phones that runs with *no* Google account (and optional real login if you want it). Open-source, MIT.**
+**PocketTube — ad-free YouTube on Android phones that runs with *no* Google account (and optional real login if you want it). Open-source, MIT.**
 
 Disclosure first, because this sub rightly asks for it: I'm one of the people building this, so read it as a dev showing their own work, not a neutral rec.
 
-The one-liner is "SmartTube, but for your phone." NewTube is a touch-first fork of SmartTube — the ad-free Android *TV* client by @yuliskov — with a native phone/tablet UI on top. SmartTube never shipped for phones and the maintainer has said it won't; that missing lane is the whole reason this exists.
+The one-liner is "SmartTube, but for your phone." PocketTube is a touch-first fork of SmartTube — the ad-free Android *TV* client by @yuliskov — with a native phone/tablet UI on top. SmartTube never shipped for phones and the maintainer has said it won't; that missing lane is the whole reason this exists.
 
 Why it might actually fit r/degoogle, concretely:
 
@@ -39,7 +39,7 @@ Fair comparison, no dunking (all of these are good, and some are why I started c
 - **ReVanced** — patches Google's *own* YouTube app; powerful, but it's the proprietary app underneath, so it's an update/ban treadmill.
 - **SmartTube** — the engine we're built on, but Android TV only.
 
-NewTube's niche is deliberately narrow: keep your real account *if you want it*, or run fully accountless, on a phone, open-source, no microG. I'm not claiming it's unbreakable — nothing that talks to YouTube is — just that it's built to update fast and stay honest.
+PocketTube's niche is deliberately narrow: keep your real account *if you want it*, or run fully accountless, on a phone, open-source, no microG. I'm not claiming it's unbreakable — nothing that talks to YouTube is — just that it's built to update fast and stay honest.
 
 - APK (GitHub Releases): {{RELEASES_URL}}
 - Source + MIT license: {{REPO_URL}}
@@ -64,18 +64,18 @@ two replies share a paragraph, we've already lost.
 - One reply, on-topic, then step back. No follow-up spam.
 
 **Four-beat skeleton (~3–5 sentences total):**
-1. **Disclose** — "Dev disclosure: I work on NewTube, grain of salt."
+1. **Disclose** — "Dev disclosure: I work on PocketTube, grain of salt."
 2. **Mirror their pain** — quote the exact thing they're stuck on.
 3. **One differentiator that solves *that*** — pick one, don't recite the feature list.
 4. **Link + a real question** — asking for their edge case beats pitching.
 
 ### Worked example 1 — ["I want a YouTube client but I can't find good ones"](https://www.reddit.com/r/degoogle/comments/1ucwh0y/i_want_a_youtube_client_but_i_cant_find_good_ones/) (ReVanced needs cache-clearing / Grayjay slow / NewPipe can't log in)
 
-> Dev disclosure up front — I help build NewTube, so weigh that. Your three pain points are basically its brief: it pulls streams from YouTube's own InnerTube API instead of ad-blocking, so there's no filter cache to wipe every few days; the player is the part we've sunk the most time into; and it does real Google sign-in without microG, so subs/history actually sync (or skip login entirely and it runs on local history). MIT, no tracking: {{RELEASES_URL}}. Genuinely want to know whether it lasts longer than ReVanced did for you — if it starts crawling, send me the video and I'll dig in.
+> Dev disclosure up front — I help build PocketTube, so weigh that. Your three pain points are basically its brief: it pulls streams from YouTube's own InnerTube API instead of ad-blocking, so there's no filter cache to wipe every few days; the player is the part we've sunk the most time into; and it does real Google sign-in without microG, so subs/history actually sync (or skip login entirely and it runs on local history). MIT, no tracking: {{RELEASES_URL}}. Genuinely want to know whether it lasts longer than ReVanced did for you — if it starts crawling, send me the video and I'll dig in.
 
 ### Worked example 2 — ["homepage recommendations based on local watch history without a Gmail login"](https://www.reddit.com/r/degoogle/comments/1u2rs31/is_there_any_youtube_client_that_gives_homepage/) (+ commenter asking about subscribing/playlists without login)
 
-> Disclosure: I'm on the NewTube team. This is close to the app's out-of-the-box state — no account, no Play Services, and the home feed is built from your *local* watch history, so you get recs without a Gmail attached. To the person asking about subscribing/creating playlists without login: those two genuinely need a sign-in (they live on your YouTube account server-side), but the login is optional and device-code, so you only opt in for the account features and nothing else phones home. Open-source, MIT: {{REPO_URL}}.
+> Disclosure: I'm on the PocketTube team. This is close to the app's out-of-the-box state — no account, no Play Services, and the home feed is built from your *local* watch history, so you get recs without a Gmail attached. To the person asking about subscribing/creating playlists without login: those two genuinely need a sign-in (they live on your YouTube account server-side), but the login is optional and device-code, so you only opt in for the account features and nothing else phones home. Open-source, MIT: {{REPO_URL}}.
 
 Note that example 2 does **not** promise account features without login — being straight
 about the limits is what keeps this from reading like a shill.

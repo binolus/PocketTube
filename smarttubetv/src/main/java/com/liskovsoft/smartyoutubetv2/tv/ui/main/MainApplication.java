@@ -31,7 +31,7 @@ import java.security.Security;
 
 public class MainApplication extends Application { // multidex is native at minSdk 24 (legacy MultiDexApplication dropped with the AGP 8 round)
     static {
-        // NEWTUBE(net): the upstream "http.keepAlive=false" throttling workaround is GONE. It was a
+        // POCKETTUBE(net): the upstream "http.keepAlive=false" throttling workaround is GONE. It was a
         // JVM-GLOBAL switch, and on phones the only heavy HttpURLConnection user left is Glide's
         // image loader: every thumbnail paid a fresh DNS+TCP+TLS handshake (~3 RTT, i.e. seconds of
         // dead time each on a bad mobile link) for no benefit. Nothing it was meant to help still
@@ -86,7 +86,7 @@ public class MainApplication extends Application { // multidex is native at minS
     }
 
     private void setupViewManager() {
-        // NEWTUBE(phone-only): only the SplashView->SplashActivity mapping survives here. Every
+        // POCKETTUBE(phone-only): only the SplashView->SplashActivity mapping survives here. Every
         // other View->Activity mapping (and the root activity) is re-registered by
         // MobileMainApplication, which calls super.onCreate() then overwrites the rest for the
         // touch shell. SplashView is the one mapping mobile never re-registers, so it must stay.

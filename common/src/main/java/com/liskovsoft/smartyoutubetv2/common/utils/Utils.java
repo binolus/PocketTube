@@ -207,7 +207,7 @@ public class Utils {
     }
 
     /**
-     * NEWTUBE(share): on the phone "Share" sends the link through the system share sheet, like the
+     * POCKETTUBE(share): on the phone "Share" sends the link through the system share sheet, like the
      * watch page's Share pill. The TV chooser leads with ACTION_VIEW ("open this link with...") and
      * tucks sending behind it.
      */
@@ -231,7 +231,7 @@ public class Utils {
      * https://www.youtube.com/watch?v=nragduYePsQ&t=193
      */
     public static Uri convertToFullVideoUrl(String videoId, int posSec) {
-        // NEWTUBE(share): phone links to the start carry no "?t=0".
+        // POCKETTUBE(share): phone links to the start carry no "?t=0".
         String url = PhoneUi.isEnabled() && posSec <= 0
                 ? String.format("https://youtu.be/%s", videoId)
                 : String.format("https://youtu.be/%s?t=%s", videoId, posSec);
@@ -1204,7 +1204,7 @@ public class Utils {
     public static boolean skipCronet() {
         // Android 6 and below may crash running Cronet???
         //return VERSION.SDK_INT <= 23 || Helpers.equals(BuildConfig.FLAVOR, "strtarmenia");
-        // NEWTUBE(phone-only): common lost its product flavors, so BuildConfig.FLAVOR is no longer
+        // POCKETTUBE(phone-only): common lost its product flavors, so BuildConfig.FLAVOR is no longer
         // generated. The "strtarmenia" flavor never existed in this fork, so this was always false.
         return false;
     }

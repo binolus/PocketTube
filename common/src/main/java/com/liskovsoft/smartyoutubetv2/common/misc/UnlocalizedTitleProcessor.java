@@ -56,7 +56,7 @@ public class UnlocalizedTitleProcessor implements OnDataChange, BrowseProcessor 
         mResult = Observable.fromIterable(videoIds)
                 .flatMap(videoId -> mItemService.getUnlocalizedTitleObserve(videoId)
                         .map(newTitle -> new Pair<>(videoId, newTitle))
-                        // NEWTUBE(#45): one video without an oEmbed title (embedding off, private:
+                        // POCKETTUBE(#45): one video without an oEmbed title (embedding off, private:
                         // 401 -> null -> error) used to end the whole stream, so most cards kept
                         // YouTube's translation. Skip that video and keep the rest.
                         .onErrorResumeNext(error -> {
@@ -68,7 +68,7 @@ public class UnlocalizedTitleProcessor implements OnDataChange, BrowseProcessor 
                     if (video == null) {
                         return;
                     }
-                    // NEWTUBE(#45): its own field, so DeArrow's crowd title (deArrowTitle) still
+                    // POCKETTUBE(#45): its own field, so DeArrow's crowd title (deArrowTitle) still
                     // wins in Video.getTitle() and this is only the fallback under it.
                     video.unlocalizedTitle = title.second; // sometimes player titles localized while cards not
                     if (!Helpers.equals(video.title, video.unlocalizedTitle)) {
@@ -91,7 +91,7 @@ public class UnlocalizedTitleProcessor implements OnDataChange, BrowseProcessor 
 
     /**
      * Ids of the videos whose original title hasn't been fetched yet, marking them as fetched.
-     * NEWTUBE(#45): its own flag - sharing DeArrow's meant DeArrow (first in BrowseProcessorManager)
+     * POCKETTUBE(#45): its own flag - sharing DeArrow's meant DeArrow (first in BrowseProcessorManager)
      * claimed every video and this step never ran while any DeArrow option was on.
      */
     static List<String> claimVideoIds(List<Video> videos) {

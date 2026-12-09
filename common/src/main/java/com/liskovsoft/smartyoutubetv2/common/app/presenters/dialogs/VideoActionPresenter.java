@@ -15,7 +15,7 @@ public class VideoActionPresenter extends BasePresenter<Void> {
     private static final String TAG = VideoActionPresenter.class.getSimpleName();
 
     /**
-     * NEWTUBE(same-video-tap): the phone's way back to a player that already plays the tapped
+     * POCKETTUBE(same-video-tap): the phone's way back to a player that already plays the tapped
      * video (PiP window or in-app mini player): expand it instead of opening the video again.
      */
     public interface PlayingReturn {

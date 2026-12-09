@@ -1,4 +1,4 @@
-# Competitive Landscape & Positioning — NewTube (working name)
+# Competitive Landscape & Positioning — PocketTube (working name)
 
 _Research date: 2026-07-01. Product: open-source (GPLv3), ad-free, touch-first YouTube client for Android phones/tablets — a fork of SmartTube's engine with a clean native phone UI and optional Google device-code sign-in._
 
@@ -27,7 +27,7 @@ Three structural facts define the market:
 
 | App | Platform | Truly FOSS? | Backend | Real Google login + sync | SponsorBlock | DeArrow | RYD | 4K/HDR | Bg/PiP | On Play? | Health (latest) |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| **NewTube (us)** | **Phone/tablet, touch** | **Yes (GPLv3)** | **InnerTube-direct (SmartTube engine)** | **Yes (device-code, optional)** | ✓ | ✓ | ✓ | ✓ (to 4K/HDR) | ✓/✓ | TBD | Pre-launch |
+| **PocketTube (us)** | **Phone/tablet, touch** | **Yes (GPLv3)** | **InnerTube-direct (SmartTube engine)** | **Yes (device-code, optional)** | ✓ | ✓ | ✓ | ✓ (to 4K/HDR) | ✓/✓ | TBD | Pre-launch |
 | SmartTube | Android **TV**, D-pad | Yes (**MIT**) | InnerTube-direct | Yes (device-code) | ✓ | ✓ | ✓ | ✓ (to 8K/HDR) | ✓/✓ | No | Active, v31.94 ~Jun 2026 |
 | NewPipe | Android phone | Yes (GPLv3) | NewPipeExtractor (direct) | **No** (import only) | ✗ (forks) | ✗ | ✗ | limited¹ | ✓/✓ | No | Active, v0.28.8 Jun 2026 |
 | LibreTube | Android phone | Yes (GPLv3) | Piped → **now local** | No (Piped acct, broken) | ✓ | ✓ | ✓ | limited¹ | ✓/✓ | No | Active, v31.4 May 2026 |
@@ -106,7 +106,7 @@ Three structural facts define the market:
 
 | | Phone-native **touch** UI | **Real Google** login + sync (optional) | **Truly FOSS** (OSI) | **Resilient direct** backend (no dying instances, no patching) | Full power features (SB/DeArrow/RYD/4K/bg/PiP) |
 |---|---|---|---|---|---|
-| **NewTube (us)** | ✅ | ✅ | ✅ (GPLv3) | ✅ | ✅ |
+| **PocketTube (us)** | ✅ | ✅ | ✅ (GPLv3) | ✅ | ✅ |
 | SmartTube | ❌ (TV/D-pad) | ✅ | ✅ (MIT) | ✅ | ✅ |
 | NewPipe | ✅ | ❌ | ✅ | ⚠️ (SABR-hit) | ❌ (no SB/RYD/DeArrow) |
 | LibreTube | ✅ | ❌ (Piped acct) | ✅ | ⚠️ (post-Piped) | ✅ (no login) |
@@ -118,7 +118,7 @@ Three structural facts define the market:
 | Clipious | ✅ | ❌ (Invidious acct) | ✅ | ❌ (Invidious dying) | ✅ |
 | FreeTube | ❌ (desktop) | ❌ | ✅ | ✅ (local API) | ✅ |
 
-**Only NewTube and SmartTube hit all five columns — and SmartTube can't be used with a thumb.** No competitor combines a **touch-first phone UI + real optional Google sign-in + true FOSS + a resilient direct backend + the full power-feature set**. That intersection is empty today.
+**Only PocketTube and SmartTube hit all five columns — and SmartTube can't be used with a thumb.** No competitor combines a **touch-first phone UI + real optional Google sign-in + true FOSS + a resilient direct backend + the full power-feature set**. That intersection is empty today.
 
 ---
 
@@ -129,7 +129,7 @@ Every FOSS phone client forces a painful trade:
 - Want a **clean FOSS phone app**? Then you give up real account sync (NewPipe/Tubular/SkyTube = import-only; LibreTube/Clipious = dying Piped/Invidious accounts; Grayjay = local follows and **not FOSS**).
 - Want **reliability**? Instance-based clients (Clipious, old LibreTube) are broken by Invidious/Piped death; the NewPipe family got SABR-capped to 360p; the patch camp breaks every YouTube update.
 
-**NewTube dissolves the trade-off:** SmartTube's battle-tested, InnerTube-direct, feature-complete engine (which already ships device-code Google sign-in, SponsorBlock, DeArrow, RYD, 4K/HDR, background/PiP) — lifted onto a purpose-built, minimalist, touch-first phone UI, kept genuinely open (GPLv3), with optional sign-in so it also works fully signed-out.
+**PocketTube dissolves the trade-off:** SmartTube's battle-tested, InnerTube-direct, feature-complete engine (which already ships device-code Google sign-in, SponsorBlock, DeArrow, RYD, 4K/HDR, background/PiP) — lifted onto a purpose-built, minimalist, touch-first phone UI, kept genuinely open (GPLv3), with optional sign-in so it also works fully signed-out.
 
 ---
 

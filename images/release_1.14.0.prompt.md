@@ -1,4 +1,4 @@
-# NewTube 1.14.0 release artwork
+# PocketTube 1.14.0 release artwork
 
 Final asset: `images/release_1.14.0.png` (1080×1350, portrait 4:5).
 
@@ -12,7 +12,7 @@ whose seek bar dot sits right under a finger, a dotted trail behind it and two
 small click marks above it. It uses the same navy, cream, gold and red palette
 as the 1.8.0 to 1.13.0 posters.
 
-Text, exactly and only: "NewTube 1.14.0", "EDICIÓN CRUZ Y RAYA",
+Text, exactly and only: "PocketTube 1.14.0", "EDICIÓN CRUZ Y RAYA",
 "¿Y esto qué es, una raya?", "…una raya que te sigue el dedo.", footer
 "PARODIA · HOMENAJE NO OFICIAL". No claims, no logos, no watermark.
 

@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Translucent circular scrim behind the large center play/pause button. NEWTUBE(motion): with a
+<!-- Translucent circular scrim behind the large center play/pause button. POCKETTUBE(motion): with a
      ripple inside the circle - the button had no press feedback at all. -->
 <ripple xmlns:android="http://schemas.android.com/apk/res/android"
     android:color="#33FFFFFF">

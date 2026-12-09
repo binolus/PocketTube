@@ -1,7 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
 /**
- * NEWTUBE(ryd-cache): one result per video, remembered for as long as that video stays current.
+ * POCKETTUBE(ryd-cache): one result per video, remembered for as long as that video stays current.
  * Built for Return YouTube Dislike: {@code syncCurrentVideo} re-runs on every live /next refresh
  * (once a minute), and each run used to open a fresh connection to the third-party host for
  * counts that were already on screen.

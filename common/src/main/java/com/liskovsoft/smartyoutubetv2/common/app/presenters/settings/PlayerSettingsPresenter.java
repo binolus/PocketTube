@@ -59,7 +59,7 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
 
         appendPlaybackModeCategory(settingsPresenter);
         appendVideoPresetsCategory(settingsPresenter);
-        // NEWTUBE(settings): "Setup player buttons" picks the TV player bar's buttons (Auto Frame
+        // POCKETTUBE(settings): "Setup player buttons" picks the TV player bar's buttons (Auto Frame
         // Rate first); the phone player has its own fixed overlay + gear sheet and reads none of it.
         if (!PhoneUi.isEnabled()) {
             appendPlayerButtonsCategory(settingsPresenter);
@@ -91,7 +91,7 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
         settingsPresenter.showDialog(getContext().getString(R.string.settings_player), mOnFinish);
     }
 
-    /** NEWTUBE(settings): rows the phone app adds at the end of Player (its SABR experiment switch). */
+    /** POCKETTUBE(settings): rows the phone app adds at the end of Player (its SABR experiment switch). */
     public interface ExtraRows {
         void append(Context context, AppDialogPresenter settingsPresenter);
     }
@@ -405,7 +405,7 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 option -> mGeneralData.setPlayerExitShortcut(option.isSelected() ? GeneralData.EXIT_DOUBLE_BACK : GeneralData.EXIT_SINGLE_BACK),
                 mGeneralData.getPlayerExitShortcut() == GeneralData.EXIT_DOUBLE_BACK));
 
-        // NEWTUBE(shorts): no Shorts on the phone, so nothing to loop there.
+        // POCKETTUBE(shorts): no Shorts on the phone, so nothing to loop there.
         if (!PhoneUi.isEnabled()) {
             options.add(UiOptionItem.from(getContext().getString(R.string.player_loop_shorts),
                     option -> mPlayerTweaksData.setLoopShortsEnabled(option.isSelected()),
@@ -484,7 +484,7 @@ public class PlayerSettingsPresenter extends BasePresenter<Void> {
                 option -> mPlayerTweaksData.setLikesCounterEnabled(option.isSelected()),
                 mPlayerTweaksData.isLikesCounterEnabled()));
 
-        // NEWTUBE(ryd-opt-in): dislike counts from the third-party Return YouTube Dislike host.
+        // POCKETTUBE(ryd-opt-in): dislike counts from the third-party Return YouTube Dislike host.
         options.add(UiOptionItem.from(getContext().getString(R.string.player_return_youtube_dislike),
                 option -> mPlayerTweaksData.setReturnYouTubeDislikeEnabled(option.isSelected()),
                 mPlayerTweaksData.isReturnYouTubeDislikeEnabled()));

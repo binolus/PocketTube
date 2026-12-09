@@ -24,12 +24,12 @@ variants:
   # README example 2: hypothetical "MWEB with supportXhr=false".
   - id: x-MWEB-xhr-false
     extends: nt-MWEB
-    description: README example 2 - NewTube's MWEB request with devicePlaybackCapabilities.supportXhr=false
+    description: README example 2 - PocketTube's MWEB request with devicePlaybackCapabilities.supportXhr=false
     tags: {capability: supportXhr=false}
     body:
       playbackContext.devicePlaybackCapabilities.supportXhr: false
 
-  # yt-dlp's embedded test "embedable only with clientScreen=EMBED": NewTube sends WATCH.
+  # yt-dlp's embedded test "embedable only with clientScreen=EMBED": PocketTube sends WATCH.
   - id: x-WEB_EMBED-screen-EMBED
     extends: nt-WEB_EMBED
     description: nt-WEB_EMBED with clientScreen=EMBED
@@ -56,7 +56,7 @@ variants:
   # inventory-external (b)7: WEB_KIDS, "pending validation" in innertubex.
   - id: x-WEB_KIDS
     extends: nt-WEB
-    description: WEB_KIDS 2.20260205.00.00 (client id 76) on NewTube's WEB shape
+    description: WEB_KIDS 2.20260205.00.00 (client id 76) on PocketTube's WEB shape
     tags: {client: web_kids, pot: none}
     client_name_id: 76
     client: {clientName: WEB_KIDS, clientVersion: 2.20260205.00.00}

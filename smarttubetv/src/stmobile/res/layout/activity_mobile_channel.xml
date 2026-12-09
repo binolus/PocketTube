@@ -17,14 +17,14 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/pockettubeColorBackground"
         android:orientation="vertical">
 
     <LinearLayout
         android:id="@+id/mobile_channel_toolbar"
         android:layout_width="match_parent"
         android:layout_height="@dimen/mobile_title_bar_height"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/pockettubeColorBackground"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -62,7 +62,7 @@
         android:id="@+id/mobile_channel_tabs"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="?attr/newtubeColorBackground"
+        android:background="?attr/pockettubeColorBackground"
         android:visibility="gone"
         app:tabIndicatorColor="@color/mobile_color_on_surface"
         app:tabMaxWidth="0dp"
@@ -79,7 +79,7 @@
         <!-- Pull-to-refresh reloads the channel (ChannelPresenter.reload), like Home; the rows on
              screen stay until fresh ones land. Also the retry gesture over the failure state,
              which doesn't consume touches. -->
-        <com.newtube.mobile.ui.common.HapticSwipeRefreshLayout
+        <com.pockettube.mobile.ui.common.HapticSwipeRefreshLayout
             android:id="@+id/mobile_channel_swipe"
             android:layout_width="match_parent"
             android:layout_height="match_parent">
@@ -94,7 +94,7 @@
                 android:scrollbars="vertical"
                 tools:listitem="@layout/item_video_card" />
 
-        </com.newtube.mobile.ui.common.HapticSwipeRefreshLayout>
+        </com.pockettube.mobile.ui.common.HapticSwipeRefreshLayout>
 
         <!-- First page failed / came back empty: message + Try again (PageLoadState). -->
         <include layout="@layout/mobile_page_load_state" />

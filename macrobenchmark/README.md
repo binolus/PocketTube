@@ -11,8 +11,8 @@ The separate `macrobenchmark` APK is the measuring process, not the app under te
 The test requires both a decoded first frame and `STATE_READY`, then at least 800ms position advance and 20 decoded output buffers without intervening buffering. It records:
 
 - `StartupTimingMetric`: process/activity initial draw and fully drawn playback. `reportFullyDrawn()` occurs only after both frame and READY.
-- `NewTubeFixture.firstFrame`: activity `onCreate` to first decoded frame.
-- `NewTubeFixture.ready`: activity `onCreate` to READY.
+- `PocketTubeFixture.firstFrame`: activity `onCreate` to first decoded frame.
+- `PocketTubeFixture.ready`: activity `onCreate` to READY.
 
 These are local decoder/startup measurements, not tap-to-network-picture measurements. The fixture does not exercise the real watch UI, service extraction, live networking, or next-item preloading. Use the separate playback/network rig for those and report its APK, network, selected track, frame, READY and sustained-playback evidence. A [non-debuggable, profileable target and an external measuring process](https://developer.android.com/topic/performance/benchmarking/macrobenchmark-overview) remove debug-build measurement overhead but do not themselves establish a performance improvement.
 
@@ -26,7 +26,7 @@ Coordinate exclusive device and Gradle ownership first. The harness never builds
 
 Resolve the actual APKs from `smarttubetv/build/outputs/apk/stmobile/benchmark/` and `macrobenchmark/build/outputs/apk/benchmark/`. Prefer the target arm64 APK for a Pixel. Inspect its package name, manifest (`debuggable=false`, shell profileable), signing certificate and SHA-256 before installing. Preserve an immutable copy of the previously installed APK if an exact rollback is needed. Install the target and test APK with `adb -s SERIAL install -r /absolute/path.apk`, one at a time; do not use a task that uninstalls the target or clears its data.
 
-On machines without `keystore.properties`, the target application ID is `io.github.aleixrodriala.arc.debug`; pass that explicitly below. The test application ID is always `io.github.aleixrodriala.arc.benchmark`.
+On machines without `keystore.properties`, the target application ID is `io.github.binolus.pockettube.debug`; pass that explicitly below. The test application ID is always `io.github.binolus.pockettube.benchmark`.
 
 With the chosen Pixel awake, unlocked and exclusively owned, run:
 

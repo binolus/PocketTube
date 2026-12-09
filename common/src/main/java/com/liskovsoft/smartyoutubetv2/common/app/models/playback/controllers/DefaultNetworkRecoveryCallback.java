@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 /**
  * One cancellable recovery notification per default-network callback registration.
  *
- * NEWTUBE(blocked-uid): a network can be validated for the device and still refuse THIS app - the
+ * POCKETTUBE(blocked-uid): a network can be validated for the device and still refuse THIS app - the
  * app's mobile data switched off, background data restricted, an always-on VPN in lockdown while it
  * reconnects. {@code getActiveNetwork()} then answers null (the controllers arm with
  * seedDisconnected=y), but the registration replay still hands us the validated default network -

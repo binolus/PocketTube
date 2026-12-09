@@ -1,4 +1,4 @@
-# NewTube — Novedades
+# PocketTube — Novedades
 
 Cambios visibles para el usuario, en español. El historial completo de
 versiones anteriores está en [CHANGELOG.md](CHANGELOG.md) (en inglés).
@@ -14,7 +14,7 @@ llevarse tus ajustes por delante.
 
 - **Si el decodificador de vídeo no arranca, ya no baja tu calidad para
   siempre.** Cuando el decodificador del móvil no podía arrancar (por ejemplo
-  justo al encender la pantalla, o si otra app lo tenía ocupado), NewTube
+  justo al encender la pantalla, o si otra app lo tenía ocupado), PocketTube
   pasaba ese vídeo a 1080p AVC para recuperarse y lo guardaba como tu
   formato, así que todos los vídeos siguientes quedaban limitados. Ahora el
   cambio solo vale para el vídeo que falló; el siguiente vuelve a tu
@@ -57,7 +57,7 @@ quietos con el móvil en horizontal y los vídeos que se ven nítidos antes.
   en cuanto la conexión da para más, y el 1080p aparece en unos 5 s con Wi-Fi
   en lugar de unos 10.
 - **Sin tope de 720p en la página del vídeo** cuando los "Datos en segundo
-  plano" de NewTube están desactivados con datos móviles: Android lo comunica
+  plano" de PocketTube están desactivados con datos móviles: Android lo comunica
   igual que el Ahorro de datos, así que bajaba la imagen a quien solo quería
   decir "no en segundo plano".
 
@@ -97,11 +97,11 @@ puro, los vídeos verticales de pie y un minuto que ya no tartamudea.
 ### Corregido
 
 - **La app vuelve a abrir en Android 7.0 (#78).** En todos los móviles con
-  Android 7.0 NewTube se cerraba nada más abrirlo, desde la primera versión
+  Android 7.0 PocketTube se cerraba nada más abrirlo, desde la primera versión
   pública.
 - **Sin pausa ni rebobinado al minuto (#84).** Cuando YouTube corta una
   sesión a los 60 segundos, el vídeo ya cargado sigue sonando mientras
-  NewTube consigue un enlace válido para el mismo stream, así que no hay
+  PocketTube consigue un enlace válido para el mismo stream, así que no hay
   parón ni salto atrás. Si eso falla, la recuperación de siempre retoma en el
   segundo exacto.
 - **⏮ vuelve atrás aunque haya SponsorBlock.** Tras reiniciar el vídeo, un
@@ -182,7 +182,7 @@ ese vídeo, que las gallinas que entran por las que salen.
 ### Privacidad
 
 - **La copia de seguridad de Android y la transferencia a otro móvil ya no
-  copian tu inicio de sesión.** NewTube restaurado o transferido empieza sin
+  copian tu inicio de sesión.** PocketTube restaurado o transferido empieza sin
   sesión; tus ajustes sí viajan.
 - **El zip de Copia de seguridad de la app ya no lleva los
   tokens de inicio de sesión.** Al restaurar una copia hay que volver a
@@ -256,9 +256,9 @@ de estrena una estrella y un botón para compartir.
 
 ### Nuevo
 
-- **Dale una estrella y comparte NewTube.** Ajustes → Acerca de termina con
-  dos filas: «Dale una estrella a NewTube en GitHub» abre la página del
-  proyecto, y «Compartir NewTube» abre el menú de compartir del teléfono con
+- **Dale una estrella y comparte PocketTube.** Ajustes → Acerca de termina con
+  dos filas: «Dale una estrella a PocketTube en GitHub» abre la página del
+  proyecto, y «Compartir PocketTube» abre el menú de compartir del teléfono con
   una frase sobre la app y el enlace a su web. Nada te pide hacer ninguna de
   las dos cosas.
 
@@ -372,7 +372,7 @@ acaba y adiós a los Shorts.
   y los ajustes de Shorts ya no están. Un enlace a un Short que te pasen se
   sigue abriendo en el reproductor normal.
 - **Sin sección de Notificaciones.** YouTube niega su bandeja de
-  notificaciones al inicio de sesión tipo TV que usa NewTube, así que la
+  notificaciones al inicio de sesión tipo TV que usa PocketTube, así que la
   sección solo podía quedarse vacía. Se van ella y su ajuste.
 - **Adiós al bloqueo de rotación** de los ajustes del reproductor. A cambio,
   después de pasar a pantalla completa con el botón, la rotación vuelve al
@@ -399,10 +399,10 @@ acaba y adiós a los Shorts.
 - **Tocar el vídeo que ya está sonando** (en el minirreproductor o en imagen
   en imagen) lo devuelve tal como estaba, en vez de volver a cargarlo.
 - **Las versiones nuevas aparecen solas.** La fila «Actualización disponible»
-  y el punto de la pestaña Tú solo salían cuando NewTube arrancaba desde cero
+  y el punto de la pestaña Tú solo salían cuando PocketTube arrancaba desde cero
   y su última comprobación tenía más de 12 horas, así que una versión nueva
   podía pasar un día o más sin avisar si no tocabas Buscar actualizaciones.
-  Ahora NewTube lo comprueba en silencio cada vez que vuelves a la app, como
+  Ahora PocketTube lo comprueba en silencio cada vez que vuelves a la app, como
   mucho una vez por hora. Se nota a partir de la próxima versión: la 1.11.0
   encuentra esta como antes, o con Buscar actualizaciones.
 
@@ -427,8 +427,8 @@ sola hoja.
 
 - **Los vídeos ya no acaban al minuto con «Unknown source error».** En
   algunas sesiones anónimas, YouTube solo sirve el primer minuto del vídeo a
-  los servicios que NewTube consulta primero y rechaza el resto, también al
-  saltar o retomar más allá de ese minuto. NewTube volvía a pedirlo a esos
+  los servicios que PocketTube consulta primero y rechaza el resto, también al
+  saltar o retomar más allá de ese minuto. PocketTube volvía a pedirlo a esos
   mismos servicios hasta rendirse. Ahora reconoce ese rechazo, lo recuerda y
   sigue con un servicio que no lo corta (el reproductor insertado, el de TV o,
   como último recurso, una versión en baja resolución). Además estrena una
@@ -439,12 +439,12 @@ sola hoja.
   repitió unos segundos, y siguió.
 - **Los vídeos para niños se reproducen.** Paraban con «Unknown source error»
   ([#5](https://github.com/aleixrodriala/newtube/issues/5)): el servicio de
-  YouTube al que NewTube pregunta primero los rechaza, y los siguientes también,
-  o retenían el vídeo por su anuncio previo y se rendían. Ahora NewTube pregunta,
+  YouTube al que PocketTube pregunta primero los rechaza, y los siguientes también,
+  o retenían el vídeo por su anuncio previo y se rendían. Ahora PocketTube pregunta,
   en un orden medido en móviles reales, al que sí los sirve, y espera el anuncio
   en vez de fallar. En un Pixel 9 con datos móviles se reprodujeron 25 vídeos
   para niños de 25, y empezaron en 1,3 s (mediana).
-- **Con cuenta, los vídeos empiezan al primer o segundo intento.** NewTube
+- **Con cuenta, los vídeos empiezan al primer o segundo intento.** PocketTube
   preguntaba primero a una ruta que YouTube ya no sirve a las apps con cuenta, y
   luego a muchas otras. En una prueba con la misma cuenta, la versión anterior
   reprodujo 3 de los 7 primeros vídeos y necesitó 128 peticiones; esta
@@ -453,7 +453,7 @@ sola hoja.
 - **Los vídeos que no se pueden ver lo dicen enseguida.** Un vídeo eliminado,
   con restricción de edad (y no insertable) o solo para miembros para en su
   propio motivo tras dos a cuatro peticiones en vez de probar todos los
-  servicios, también en español. Un vídeo privado ya no hace que NewTube dé por
+  servicios, también en español. Un vídeo privado ya no hace que PocketTube dé por
   bloqueados los siguientes, y la reproducción automática para tras dos vídeos
   seguidos que no se pueden ver, en vez de saltar por una lista de ellos.
 - **La sincronización del historial se reintenta** si falla la primera con tu
@@ -475,11 +475,11 @@ sola hoja.
   vez de 3,8 s cuando YouTube no pone anuncio previo; los directos empiezan
   como antes. La comprobación de seguridad de YouTube en segundo plano espera
   a que tu vídeo esté en pantalla, la imagen de carga se quita con el primer
-  fotograma y NewTube guarda lo que ya averiguó del reproductor de YouTube en
+  fotograma y PocketTube guarda lo que ya averiguó del reproductor de YouTube en
   vez de rehacerlo con cada vídeo.
 - **El primer vídeo tras una actualización del reproductor de YouTube** (cada
   pocos días, y nada más instalar) empezó entre 1,1 y 2,8 s antes en pruebas de
-  esa situación si es normal o en directo: NewTube ya no espera a comprobar el reproductor nuevo para
+  esa situación si es normal o en directo: PocketTube ya no espera a comprobar el reproductor nuevo para
   pedir un vídeo que no lo necesita.
 - **Menos peticiones a YouTube.** Un segundo vídeo del mismo canal para niños,
   un directo tocado desde una lista y un vídeo para niños que se recupera de un
@@ -493,7 +493,7 @@ sola hoja.
   Actualizar. La descarga muestra su progreso, se puede cancelar, sigue aunque
   salgas de la app, y el instalador de Android se abre directamente al acabar.
   La primera vez, la hoja explica el permiso de Android para «instalar apps
-  desconocidas». Después de actualizar, NewTube te lo dice y enseña las
+  desconocidas». Después de actualizar, PocketTube te lo dice y enseña las
   novedades. Buscar ya no descarga la actualización por su cuenta.
 
 ### Sigue limitado
@@ -512,7 +512,7 @@ actualizaciones» funciona.
 
 ### Arreglado
 
-- **El texto sigue el tamaño de letra del móvil.** NewTube dimensionaba la barra
+- **El texto sigue el tamaño de letra del móvil.** PocketTube dimensionaba la barra
   superior, las pestañas, los menús y los ajustes con una densidad propia,
   heredada del diseño para TV de SmartTube, así que el tamaño de letra y de
   pantalla del móvil solo llegaban al feed de vídeos. Ahora el resto de la app
@@ -526,7 +526,7 @@ actualizaciones» funciona.
   escala de interfaz para leer mejor, prueba un valor más bajo: ahora también
   amplía el feed.
 - **Buscar actualizaciones funciona.** Ajustes → Acerca de → Buscar
-  actualizaciones buscaba un archivo que las versiones de NewTube no publicaban,
+  actualizaciones buscaba un archivo que las versiones de PocketTube no publicaban,
   y fallaba con «Value Not of type java.lang.String»
   ([#4](https://github.com/aleixrodriala/newtube/issues/4)). Ahora cada versión
   lo lleva, la 1.10.2 y la 1.10.3 también pueden actualizarse desde la app, y si
@@ -550,7 +550,7 @@ GitHub.
 ### Cambios
 
 - **El contador de «no me gusta» ahora es opcional.** Return YouTube Dislike es
-  un servicio comunitario que sabe qué vídeos abres, así que NewTube ya no le
+  un servicio comunitario que sabe qué vídeos abres, así que PocketTube ya no le
   pregunta salvo que actives Ajustes → Configuración del reproductor → Contador
   de no me gusta. Sin él, la página del vídeo muestra los «me gusta» de YouTube
   y un botón de «no me gusta» sin número, en vez de una estimación sacada de los
@@ -566,11 +566,11 @@ GitHub.
   regresas a donde estabas
   ([#2](https://github.com/aleixrodriala/newtube/issues/2)).
 - **Android antiguos.** En móviles con una versión anterior a Android 10, una
-  clase que solo existe desde Android 10 podía impedir que NewTube obtuviera el
+  clase que solo existe desde Android 10 podía impedir que PocketTube obtuviera el
   token que pide YouTube, y entonces todos los vídeos fallaban con «Can't get
   video info» (lo vio SmartTube en Android 7.1; es su arreglo).
 - **Si la comprobación antibots de YouTube tarda en arrancar, ya no queda un
-  generador de tokens a medias.** Si no está listo en 20 segundos, NewTube lo
+  generador de tokens a medias.** Si no está listo en 20 segundos, PocketTube lo
   deja limpiamente y lo vuelve a intentar la próxima vez que necesite un token.
 
 ### Entre bastidores
@@ -745,7 +745,7 @@ interfaz del 8 de septiembre y la nueva función de Descargas.
   reproductor y con la misma página de reproducción, también sin conexión. Si
   un vídeo no carga en línea y existe una copia descargada, se reproduce la
   copia.
-- Los archivos van a `Movies/NewTube` (vídeo, MP4) y `Music/NewTube` (audio,
+- Los archivos van a `Movies/PocketTube` (vídeo, MP4) y `Music/PocketTube` (audio,
   M4A), visibles para la galería y cualquier gestor de archivos. Las descargas
   siguen en segundo plano con una notificación de progreso desde la que se
   pueden cancelar.
@@ -792,18 +792,18 @@ interfaz del 8 de septiembre y la nueva función de Descargas.
 
 ### SABR llega como fuente opcional, desactivada por defecto
 
-- NewTube ya puede reproducir por SABR una respuesta de YouTube que llega **sin
+- PocketTube ya puede reproducir por SABR una respuesta de YouTube que llega **sin
   enlaces directos**: pistas de vídeo y audio con solo un punto de streaming.
   Los dos interruptores de SABR están en Ajustes y los dos vienen
   **desactivados**: "Reproducir vídeos sin enlaces directos" y "Preferir SABR
   aunque haya enlaces".
 - **Por qué está desactivado.** Se hizo activado por defecto y se apagó antes de
   publicar, porque no llegó a rescatar ni un solo vídeo que no se reprodujera ya
-  de otra forma. En siete aperturas normales, el cliente que usa NewTube siempre
+  de otra forma. En siete aperturas normales, el cliente que usa PocketTube siempre
   devolvió enlaces que funcionaban, así que la reserva nunca llegó a entrar. Y
   al forzarla, el servidor respondió a cada petición pidiendo que se recargara
   la página del vídeo, sin reproducir nada. Activarla tampoco sale gratis:
-  NewTube deja de preguntar a más clientes por ese vídeo y gasta en SABR sus
+  PocketTube deja de preguntar a más clientes por ese vídeo y gasta en SABR sus
   reintentos antes de probar otra cosa. Seguirá apagada hasta que consiga
   completar una reproducción.
 - **Nada de lo que ves hoy cambia.** Los vídeos se abren igual que en la 1.8.0 y
@@ -831,7 +831,7 @@ interfaz del 8 de septiembre y la nueva función de Descargas.
 
 - Activada, la reserva no puede completar una reproducción, y ya sabemos por qué:
   para los clientes que usa, YouTube solo sirve el **primer minuto** del vídeo
-  sin una atestación de dispositivo que NewTube no puede generar. Pasados unos
+  sin una atestación de dispositivo que PocketTube no puede generar. Pasados unos
   60 segundos el servidor deja de enviar vídeo. Retomar un vídeo a medias
   empieza más allá de esa línea, y por eso fallaba de inmediato en las pruebas.
 - La velocidad y el gasto de datos de SABR se midieron en un vídeo, una red y un
