@@ -39,6 +39,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.atomic.AtomicInteger;
 
@@ -48,8 +49,11 @@ public class MediaServiceManager implements OnAccountChange {
     private final MediaItemService mItemService;
     private final ContentService mContentService;
     private final SignInService mSignInService;
-    /** POCKETTUBE(watch-later): what this session knows about the account's Watch later, by video id. */
-    private final Map<String, Boolean> mWatchLaterMarks = new HashMap<>();
+    /**
+     * POCKETTUBE(watch-later): what this session knows about the account's Watch later, by video id.
+     * Concurrent: written from the menu (main) and from the network callbacks that confirm it.
+     */
+    private final Map<String, Boolean> mWatchLaterMarks = new ConcurrentHashMap<>();
     private final NotificationsService mNotificationsService;
     private Disposable mMetadataAction;
     private Disposable mUploadsAction;
@@ -602,12 +606,19 @@ public class MediaServiceManager implements OnAccountChange {
     }
 
     public void addRemoveFromWatchLaterPlaylist(Video video, boolean isAdd) {
-        if (video == null || !mSignInService.isSigned()) {
+        if (video == null) {
+            return;
+        }
+        if (!mSignInService.isSigned()) {
+            mWatchLaterMarks.clear(); // the marks belong to the account that made them
             return;
         }
 
-        if (video.videoId != null) {
-            mWatchLaterMarks.put(video.videoId, isAdd);
+        // Optimistic, so the card's button answers at once; both failures below put it back.
+        final String videoId = video.videoId;
+        final Boolean previous = videoId != null ? mWatchLaterMarks.get(videoId) : null;
+        if (videoId != null) {
+            mWatchLaterMarks.put(videoId, isAdd);
         }
 
         Disposable playlistsInfoAction = mItemService.getPlaylistsInfoObserve(video.videoId)
@@ -622,9 +633,10 @@ public class MediaServiceManager implements OnAccountChange {
                             Observable<Void> editObserve = isAdd ? mItemService.addToPlaylistObserve(watchLater.getPlaylistId(), video.videoId)
                                    : mItemService.removeFromPlaylistObserve(watchLater.getPlaylistId(), video.videoId);
 
-                            RxHelper.execute(editObserve);
+                            RxHelper.execute(editObserve, error -> restoreWatchLaterMark(videoId, previous));
                         },
                         error -> {
+                            restoreWatchLaterMark(videoId, previous);
                             // Fallback to something on error
                             Log.e(TAG, "Get playlists error: %s", error.getMessage());
                         }
@@ -661,6 +673,18 @@ public class MediaServiceManager implements OnAccountChange {
                         },
                         onError::onError
                 );
+    }
+
+    /** Puts back what the session knew before an optimistic Watch later change failed. */
+    private void restoreWatchLaterMark(String videoId, Boolean previous) {
+        if (videoId == null) {
+            return;
+        }
+        if (previous != null) {
+            mWatchLaterMarks.put(videoId, previous);
+        } else {
+            mWatchLaterMarks.remove(videoId);
+        }
     }
 
     public void addAccountListener(AccountChangeListener listener) {
