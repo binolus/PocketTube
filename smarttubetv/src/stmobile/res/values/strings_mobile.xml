@@ -477,4 +477,14 @@
         <string name="mobile_card_watch_later_error">Couldn\'t check Watch later. Try again.</string>
     <string name="mobile_watch_later_empty">Videos you save for later appear here.\nUse Save to Watch later in a video\'s menu, or Save on the watch page.</string>
     <string name="mobile_playlists_empty">Playlists you make appear here.\nUse Save to playlist in a video\'s menu, then New playlist.</string>
+    <string name="mobile_playlist_sort">Sort</string>
+    <string name="mobile_playlist_sort_title">Sort playlist</string>
+    <string name="mobile_playlist_sort_note">Changes the order on YouTube, on all your devices</string>
+    <string name="mobile_playlist_sort_added_newest">Date added (newest)</string>
+    <string name="mobile_playlist_sort_added_oldest">Date added (oldest)</string>
+    <string name="mobile_playlist_sort_popular">Most popular</string>
+    <string name="mobile_playlist_sort_published_newest">Date published (newest)</string>
+    <string name="mobile_playlist_sort_published_oldest">Date published (oldest)</string>
+    <string name="mobile_playlist_sorted">Sorted by %1$s</string>
+    <string name="mobile_playlist_sort_refused">YouTube only lets you sort playlists you made</string>
 </resources>

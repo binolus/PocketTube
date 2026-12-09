@@ -71,6 +71,7 @@ import com.pockettube.mobile.casting.CastVolumeKeys;
 import com.pockettube.mobile.ui.common.FeedCache;
 import com.pockettube.mobile.ui.common.FeedSwapWarmup;
 import com.pockettube.mobile.ui.common.FrameGate;
+import com.pockettube.mobile.ui.channel.PlaylistSort;
 import com.pockettube.mobile.ui.common.MobileActivity;
 import com.pockettube.mobile.ui.common.MobileSnackbar;
 import com.pockettube.mobile.ui.common.Motion;
@@ -225,6 +226,9 @@ public class MobileBrowseActivity extends MobileActivity
     private final List<BrowseSection> mSections = new ArrayList<>();
     private final List<Video> mCurrentVideos = new ArrayList<>();
     private int mCurrentSectionId = -1;
+    /** POCKETTUBE(playlist-sort): the Sort button in the top bar, shown for the account's Watch later. */
+    @androidx.annotation.Nullable
+    private android.widget.ImageButton mSortButton;
     private boolean mProgressShowing;
     private boolean mSuppressNavCallback;
     private int mLastPaginationTriggerCount = -1;
@@ -269,6 +273,8 @@ public class MobileBrowseActivity extends MobileActivity
         bindViews();
         setupContentGrid();
         setupBottomNav();
+        mWatchLaterTabOn = WatchLaterTab.isOn(this);
+        mTabOrder = TabOrder.signature(this);
         setupYouPanel();
         setupErrorAction();
         setupSearchButton();
@@ -320,6 +326,10 @@ public class MobileBrowseActivity extends MobileActivity
         mErrorAction = findViewById(R.id.mobile_error_action);
         mSearchButton = findViewById(R.id.mobile_search_button);
         mCastButton = findViewById(R.id.mobile_cast_button);
+        mSortButton = findViewById(R.id.mobile_sort_button);
+        if (mSortButton != null) {
+            mSortButton.setOnClickListener(v -> sortWatchLater());
+        }
         mTopBar = new BrowseTopBar(this, () -> getOnBackPressedDispatcher().onBackPressed());
 
         mMiniPlayerBar = findViewById(R.id.mobile_mini_player);
@@ -1332,6 +1342,7 @@ public class MobileBrowseActivity extends MobileActivity
         mCurrentSectionId = sectionId;
         paintCachedSnapshot(sectionId, switched);
         syncNavHighlight(sectionId);
+        syncSortButton();
 
         if (mPresenter != null) {
             mPresenter.onSectionFocused(sectionId);
@@ -1672,6 +1683,9 @@ public class MobileBrowseActivity extends MobileActivity
      * tear down and re-inflate the whole bar.
      */
     private String mNavSignature;
+    /** Settings > Tabs > Watch later, as the bar was last built; a change rebuilds it on resume. */
+    private boolean mWatchLaterTabOn;
+    private String mTabOrder = "";
 
     // ---------------------------------------------------------------------------------
     // Downloads section
@@ -1703,6 +1717,46 @@ public class MobileBrowseActivity extends MobileActivity
                 return;
             }
         }
+    }
+
+    /**
+     * POCKETTUBE(playlist-sort): the account's Watch later playlist id while its section is on
+     * screen, else null. The phone's own Watch later (signed out) has no YouTube order to set.
+     */
+    private String sortablePlaylistId() {
+        if (mYouShowing) {
+            return null;
+        }
+        for (BrowseSection section : mSections) {
+            if (section.getId() == mCurrentSectionId) {
+                Object data = section.getData();
+                String playlistId = data instanceof Video && WatchLaterTab.isWatchLaterSection(section)
+                        ? ((Video) data).playlistId : null;
+                return PlaylistSort.canSort(playlistId) ? playlistId : null;
+            }
+        }
+        return null;
+    }
+
+    private void syncSortButton() {
+        if (mSortButton != null) {
+            mSortButton.setVisibility(sortablePlaylistId() != null ? View.VISIBLE : View.GONE);
+        }
+    }
+
+    private void sortWatchLater() {
+        String playlistId = sortablePlaylistId();
+        if (playlistId == null) {
+            return;
+        }
+        int sectionId = mCurrentSectionId;
+        PlaylistSort.show(this, playlistId, () -> {
+            if (isDestroyed() || mPresenter == null || mCurrentSectionId != sectionId) {
+                return;
+            }
+            mContentSwipe.setRefreshing(true);
+            mPresenter.refresh(false);
+        });
     }
 
     private boolean isDownloadsSectionShowing() {
@@ -1790,13 +1844,13 @@ public class MobileBrowseActivity extends MobileActivity
 
     private void rebuildBottomNav() {
         Menu menu = mBottomNav.getMenu();
-        List<BrowseSection> navSections = selectNavSections();
+        List<BrowseSection> navSections = BrowseNavigation.sections(this, mSections);
 
         StringBuilder signature = new StringBuilder();
         for (BrowseSection section : navSections) {
             signature.append(toMenuItemId(section.getId())).append('\u0001')
                     .append(section.getTitle()).append('\u0001')
-                    .append(navIconOrResFor(section)).append('\u0002');
+                    .append(BrowseNavigation.iconFor(section)).append('\u0002');
         }
         String newSignature = signature.toString();
 
@@ -1818,7 +1872,7 @@ public class MobileBrowseActivity extends MobileActivity
 
             android.view.MenuItem item = menu.add(Menu.NONE, toMenuItemId(section.getId()), i, section.getTitle());
 
-            int icon = navIconOrResFor(section);
+            int icon = BrowseNavigation.iconFor(section);
             if (icon > 0) {
                 item.setIcon(icon);
             }
@@ -1958,6 +2012,12 @@ public class MobileBrowseActivity extends MobileActivity
         }
 
         updateAccountRow();
+        if (mWatchLaterTabOn != WatchLaterTab.isOn(this) || !mTabOrder.equals(TabOrder.signature(this))) {
+            mWatchLaterTabOn = WatchLaterTab.isOn(this);
+            mTabOrder = TabOrder.signature(this);
+            rebuildBottomNav();
+            rebuildYouRows();
+        }
         // POCKETTUBE(stats): the first start with Settings > Stats asks whether to keep them.
         StatsConsent.maybeAskOnStart(this);
         getWindow().getDecorView().postDelayed(mUpdateCheckIfDue, UPDATE_CHECK_DELAY_MS);

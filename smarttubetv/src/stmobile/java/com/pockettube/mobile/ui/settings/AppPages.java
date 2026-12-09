@@ -26,6 +26,7 @@ import com.pockettube.mobile.CardMenuMigration;
 import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.downloads.DownloadFolders;
 import com.pockettube.mobile.downloads.DownloadPrefs;
+import com.pockettube.mobile.ui.browse.WatchLaterTab;
 import com.pockettube.mobile.ui.common.MobileSnackbar;
 import com.pockettube.mobile.ui.common.ThemeMode;
 
@@ -270,6 +271,8 @@ final class AppPages {
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_tabs_bottom_bar)));
         addSectionToggles(context, rows, sections, bottomBar, true);
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_tabs_watch_later), null,
+                () -> WatchLaterTab.isOn(context), on -> WatchLaterTab.setOn(context, on)));
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_tabs_you)));
         addSectionToggles(context, rows, sections, you, true);
         rows.add(SettingsRow.header(context.getString(R.string.mobile_you_explore)));

@@ -311,4 +311,5 @@
     <string name="mobile_settings_pockettube_seek">Seek bar</string>
     <string name="mobile_settings_seek_tap">Tap to seek</string>
     <string name="mobile_settings_seek_tap_summary">A tap on the bar jumps there. Off: only dragging seeks, like YouTube</string>
+    <string name="mobile_settings_tabs_watch_later">Watch later</string>
 </resources>
