@@ -2,6 +2,14 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.0.1 - 2026-12-09
+
+A quick patch on top of 2.0.0.
+
+### Fixed
+
+- **The player no longer spins forever on a dead connection.** If the `/player` answer never comes (a connection that died while the app sat idle), the load now times out after 30 seconds into the ordinary error path with a retry, instead of an endless spinner.
+- **Mini player swipes only close away from the docked edge or downward.** Swiping back across the screen drags the card to another corner again instead of dismissing it.
 ## 2.0.0 - 2026-12-09 - Big Pocket Edition
 
 The player shrinks politely now, and the shared code under it got a round of upstream fixes.
