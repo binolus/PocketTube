@@ -389,6 +389,7 @@ final class DownloadJob {
             //noinspection ResultOfMethodCallIgnored
             maxRes.delete();
         }
+    }
 
     /**
      * The segments the player would skip (the categories set to skip, or to ask, in SponsorBlock

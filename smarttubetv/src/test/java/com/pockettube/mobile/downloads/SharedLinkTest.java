@@ -1,4 +1,4 @@
-package com.newtube.mobile.downloads;
+package com.pockettube.mobile.downloads;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNull;

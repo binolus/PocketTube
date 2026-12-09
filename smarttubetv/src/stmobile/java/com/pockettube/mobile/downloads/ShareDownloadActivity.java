@@ -1,4 +1,4 @@
-package com.newtube.mobile.downloads;
+package com.pockettube.mobile.downloads;
 
 import android.content.Intent;
 import android.net.Uri;
@@ -13,7 +13,7 @@ import com.liskovsoft.sharedutils.rx.RxHelper;
 import com.liskovsoft.smartyoutubetv2.common.app.models.data.Video;
 import com.liskovsoft.smartyoutubetv2.common.utils.IntentExtractor;
 import com.liskovsoft.smartyoutubetv2.tv.R;
-import com.newtube.mobile.ui.common.MetaSeparator;
+import com.pockettube.mobile.ui.common.MetaSeparator;
 
 import io.reactivex.rxjava3.disposables.Disposable;
 

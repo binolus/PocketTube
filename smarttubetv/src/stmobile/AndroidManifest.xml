@@ -305,7 +305,7 @@
           task, so picking a row (or dismissing) lands back in the app the link came from.
         -->
         <activity
-            android:name="com.newtube.mobile.downloads.ShareDownloadActivity"
+            android:name="com.pockettube.mobile.downloads.ShareDownloadActivity"
             android:exported="true"
             android:label="@string/dialog_download"
             android:taskAffinity=""
@@ -313,7 +313,7 @@
             android:noHistory="true"
             android:configChanges="screenSize|smallestScreenSize|screenLayout|orientation|layoutDirection|keyboardHidden|uiMode"
             android:screenOrientation="unspecified"
-            android:theme="@style/Theme.NewTube.Dialog">
+            android:theme="@style/Theme.PocketTube.Dialog">
             <intent-filter>
                 <action android:name="android.intent.action.SEND"/>
                 <category android:name="android.intent.category.DEFAULT"/>
