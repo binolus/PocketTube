@@ -80,3 +80,6 @@ keystore.properties
 
 # Python bytecode from tools/*.py
 __pycache__/
+
+# build and lint logs
+/*.log
