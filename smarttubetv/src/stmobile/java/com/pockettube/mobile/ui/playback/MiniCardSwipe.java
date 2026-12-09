@@ -26,10 +26,10 @@ import com.pockettube.mobile.ui.common.MagneticDrag;
  * commit point - where it catches up with the finger; back under 56 dp it sticks again, with the
  * same click. The spring back has SystemUI's small bounce.</p>
  *
- * <p>POCKETTUBE(mini-corner): an upward or diagonal drag moves the card instead. It follows the
- * finger and, let go, springs to the corner it was heading for (MiniCardCorner), which every
- * screen then shows it in. A sideways drag either way swipes it away - the card listens to the
- * finger, not to which edge it happens to be docked on - and so does a downward one.</p>
+ * <p>POCKETTUBE(mini-corner): an upward, inward or diagonal drag moves the card instead. It
+ * follows the finger and, let go, springs to the corner it was heading for (MiniCardCorner),
+ * which every screen then shows it in. Only a sideways drag away from the docked edge swipes it
+ * away (a swipe back over the screen felt wrong), and so does a downward one.</p>
  *
  * <p>Shared by Home's card (MobileBrowseActivity) and the Search/Channel one
  * (MobileMiniPlayerController); each host does its own closing in {@link Callback}.</p>
@@ -182,8 +182,11 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                     }
                     MiniCardCorner corner = MiniCardCorner.of(mCard);
                     boolean sideways = Math.abs(dx) > Math.abs(dy) * 1.5f;
+                    // Only away from the docked edge closes: a swipe back over the screen is a
+                    // drag (to the other corner), not a dismissal.
+                    boolean outward = corner == null || (corner.isLeft() ? dx < 0 : dx > 0);
                     boolean downward = dy > 0 && Math.abs(dy) > Math.abs(dx) * 1.5f;
-                    if (sideways) {
+                    if (sideways && outward) {
                         mDragging = true;
                     } else if (downward) {
                         mDraggingDown = true;
