@@ -31,6 +31,7 @@ import com.liskovsoft.smartyoutubetv2.common.app.presenters.dialogs.menu.provide
 import com.liskovsoft.smartyoutubetv2.common.app.views.ChannelUploadsView;
 import com.liskovsoft.smartyoutubetv2.common.app.views.PlaybackView;
 import com.liskovsoft.smartyoutubetv2.common.misc.NetPath;
+import com.liskovsoft.smartyoutubetv2.common.misc.LocalWatchLater;
 import com.liskovsoft.smartyoutubetv2.common.misc.PhoneUi;
 import com.liskovsoft.smartyoutubetv2.common.misc.MediaServiceManager;
 import com.liskovsoft.smartyoutubetv2.common.misc.VideoDownloads;
@@ -240,6 +241,11 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
             return;
         }
 
+        if (!com.liskovsoft.youtubeapi.service.YouTubeSignInService.instance().isSigned()) {
+            appendLocalWatchLaterButton();
+            return;
+        }
+
         mDialogPresenter.appendSingleButton(
                 UiOptionItem.from(
                         getContext().getString(R.string.add_video_to_watch_later),
@@ -247,6 +253,41 @@ public class VideoMenuPresenter extends BaseMenuPresenter {
                             MediaServiceManager.instance().addToWatchLaterPlaylist(mVideo);
                             BrowsePresenter.instance(getContext()).onPlaylistEdited(); // #36: pinned Watch later refetches
                             mDialogPresenter.closeDialog();
+                        }
+                ));
+    }
+
+    /**
+     * POCKETTUBE(watch-later): signed out, Watch later is kept on the phone (LocalWatchLater):
+     * "Save to Watch later", or "Remove from Watch later" once the video is in it.
+     */
+    private void appendLocalWatchLaterButton() {
+        Video video = mVideo;
+        if (!LocalWatchLater.canSave(video)) {
+            return;
+        }
+
+        LocalWatchLater watchLater = LocalWatchLater.instance(getContext());
+        boolean saved = watchLater.contains(video.videoId);
+        VideoMenuCallback callback = mCallback;
+
+        mDialogPresenter.appendSingleButton(
+                UiOptionItem.from(
+                        getContext().getString(saved ? R.string.remove_video_from_watch_later : R.string.add_video_to_watch_later),
+                        optionItem -> {
+                            String message;
+                            if (saved) {
+                                watchLater.remove(video.videoId);
+                                // Only the Watch later grid itself loses the card.
+                                if (callback != null && video.sectionId == LocalWatchLater.SECTION_ID) {
+                                    callback.onItemAction(video, VideoMenuCallback.ACTION_REMOVE_FROM_PLAYLIST);
+                                }
+                                message = getContext().getString(R.string.removed_from_watch_later);
+                            } else {
+                                message = LocalWatchLater.savedMessage(getContext(), watchLater.add(video));
+                            }
+                            mDialogPresenter.closeDialog();
+                            confirm(message);
                         }
                 ));
     }
