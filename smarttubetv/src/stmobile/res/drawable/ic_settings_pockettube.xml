@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- POCKETTUBE(settings): the "P" mark, a Settings top-level icon. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+  <path
+      android:fillColor="@android:color/white"
+      android:pathData="M7,20V4h6.2c1.6,0 2.9,0.5 3.9,1.4 1,0.9 1.5,2.2 1.5,3.8s-0.5,2.9 -1.5,3.8c-1,0.9 -2.3,1.4 -3.9,1.4H10v5.6H7zM10,12h3.1c0.8,0 1.5,-0.2 1.9,-0.7 0.5,-0.4 0.7,-1 0.7,-1.9s-0.2,-1.5 -0.7,-1.9c-0.4,-0.5 -1.1,-0.7 -1.9,-0.7H10V12z" />
+</vector>

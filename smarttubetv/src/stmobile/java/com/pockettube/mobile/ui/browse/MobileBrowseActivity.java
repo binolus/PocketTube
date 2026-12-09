@@ -59,6 +59,7 @@ import com.pockettube.mobile.downloads.DownloadItem;
 import com.pockettube.mobile.downloads.DownloadMenu;
 import com.pockettube.mobile.downloads.DownloadRegistry;
 import com.pockettube.mobile.downloads.DownloadsBridge;
+import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.SessionWarmup;
 import com.pockettube.mobile.casting.CastPickerLauncher;
 import com.pockettube.mobile.casting.CastSessionManager;
@@ -751,7 +752,9 @@ public class MobileBrowseActivity extends MobileActivity
         fadeInMiniButtons();
         setMiniButtonsClickable(true);
         Utils.removeCallbacks(mFadeOutMiniButtons);
-        Utils.postDelayed(mFadeOutMiniButtons, MINI_CONTROLS_MS);
+        if (PocketTubePrefs.isMiniHideControls(this)) {
+            Utils.postDelayed(mFadeOutMiniButtons, MINI_CONTROLS_MS);
+        }
     }
 
     private void setMiniButtonsClickable(boolean clickable) {

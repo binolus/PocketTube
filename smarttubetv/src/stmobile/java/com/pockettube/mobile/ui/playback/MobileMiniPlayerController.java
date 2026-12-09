@@ -18,6 +18,7 @@ import androidx.media3.common.Player;
 import androidx.media3.exoplayer.ExoPlayer;
 import com.liskovsoft.smartyoutubetv2.common.utils.Utils;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.ui.common.FrameGate;
 import com.pockettube.mobile.ui.common.Motion;
 
@@ -377,7 +378,9 @@ public final class MobileMiniPlayerController {
         fadeInControls();
         setControlsClickable(true);
         Utils.removeCallbacks(mFadeOutControls);
-        Utils.postDelayed(mFadeOutControls, CONTROLS_MS);
+        if (PocketTubePrefs.isMiniHideControls(mActivity)) {
+            Utils.postDelayed(mFadeOutControls, CONTROLS_MS);
+        }
     }
 
     private void setControlsClickable(boolean clickable) {

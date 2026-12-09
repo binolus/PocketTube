@@ -53,6 +53,7 @@ public final class SettingsPages {
     public static final String DEARROW = "dearrow";
     public static final String BACKUP = "backup";
     public static final String ADVANCED = "advanced";
+    public static final String POCKETTUBE = "pockettube";
     public static final String ABOUT = "about";
 
     /** A built page: its title and rows. */
@@ -100,6 +101,8 @@ public final class SettingsPages {
                 return AppPages.backup(context);
             case ADVANCED:
                 return PlayerPages.advanced(context);
+            case POCKETTUBE:
+                return AppPages.pocketTube(context);
             case ABOUT:
                 return about(context);
             case ROOT:
@@ -133,6 +136,8 @@ public final class SettingsPages {
                         ((MobileSettingsActivity) page.getActivity()).openStats(page);
                     }
                 }));
+        rows.add(SettingsRow.page(R.drawable.ic_settings_pockettube, context.getString(R.string.mobile_settings_pockettube),
+                context.getString(R.string.mobile_settings_pockettube_summary), POCKETTUBE));
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_group_video)));
         rows.add(SettingsRow.page(R.drawable.ic_settings_playback, context.getString(R.string.mobile_settings_playback),

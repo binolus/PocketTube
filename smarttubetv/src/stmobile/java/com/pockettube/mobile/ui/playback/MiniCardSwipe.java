@@ -11,6 +11,7 @@ import androidx.annotation.Nullable;
 import androidx.dynamicanimation.animation.DynamicAnimation;
 import androidx.dynamicanimation.animation.SpringAnimation;
 
+import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.ui.common.Haptics;
 import com.pockettube.mobile.ui.common.MagneticDrag;
 
@@ -186,9 +187,10 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                     // drag (to the other corner), not a dismissal.
                     boolean outward = corner == null || (corner.isLeft() ? dx < 0 : dx > 0);
                     boolean downward = dy > 0 && Math.abs(dy) > Math.abs(dx) * 1.5f;
-                    if (sideways && outward) {
+                    boolean canClose = PocketTubePrefs.isMiniSwipeClose(mCard.getContext());
+                    if (sideways && outward && canClose) {
                         mDragging = true;
-                    } else if (downward) {
+                    } else if (downward && canClose) {
                         mDraggingDown = true;
                     } else if (corner != null) {
                         mMoving = true;

@@ -301,4 +301,14 @@
     <!-- About -->
     <string name="mobile_settings_version">Version</string>
     <string name="mobile_settings_update_notify_summary">Tells you when a new version is out</string>
+    <string name="mobile_settings_pockettube">PocketTube</string>
+    <string name="mobile_settings_pockettube_summary">This fork\'s own switches</string>
+    <string name="mobile_settings_pockettube_mini">Mini player</string>
+    <string name="mobile_settings_mini_swipe">Swipe to close</string>
+    <string name="mobile_settings_mini_swipe_summary">Swipe the mini card away from its corner, or down. Off: dragging only moves it between corners</string>
+    <string name="mobile_settings_mini_hide_controls">Hide the controls</string>
+    <string name="mobile_settings_mini_hide_controls_summary">The pause, close and progress controls fade after a few seconds; touch the card to bring them back</string>
+    <string name="mobile_settings_pockettube_seek">Seek bar</string>
+    <string name="mobile_settings_seek_tap">Tap to seek</string>
+    <string name="mobile_settings_seek_tap_summary">A tap on the bar jumps there. Off: only dragging seeks, like YouTube</string>
 </resources>
