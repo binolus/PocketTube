@@ -1,0 +1,188 @@
+> Task :appupdatechecker2:preBuild UP-TO-DATE
+> Task :appupdatechecker2:preDebugBuild UP-TO-DATE
+> Task :appupdatechecker2:generateDebugResources
+> Task :appupdatechecker2:packageDebugResources
+> Task :appupdatechecker2:processDebugNavigationResources
+> Task :sharedutils:preBuild UP-TO-DATE
+> Task :sharedutils:preDebugBuild UP-TO-DATE
+> Task :sharedutils:generateDebugResources
+> Task :appupdatechecker2:parseDebugLocalResources
+> Task :sharedutils:packageDebugResources
+> Task :sharedutils:processDebugNavigationResources
+> Task :sharedutils:generateDebugBuildConfig
+> Task :sharedutils:parseDebugLocalResources
+> Task :sharedutils:javaPreCompileDebug
+> Task :appupdatechecker2:javaPreCompileDebug
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugBuildConfig
+> Task :common:generateDebugResources
+> Task :sharedutils:generateDebugRFile
+> Task :common:packageDebugResources
+> Task :appupdatechecker2:generateDebugRFile
+> Task :common:processDebugNavigationResources
+> Task :filepicker-lib:preBuild UP-TO-DATE
+> Task :filepicker-lib:preDebugBuild UP-TO-DATE
+> Task :filepicker-lib:generateDebugResources
+> Task :common:parseDebugLocalResources
+> Task :filepicker-lib:packageDebugResources
+> Task :filepicker-lib:processDebugNavigationResources
+> Task :mediaserviceinterfaces:preBuild UP-TO-DATE
+> Task :mediaserviceinterfaces:preDebugBuild UP-TO-DATE
+> Task :mediaserviceinterfaces:generateDebugResources
+> Task :mediaserviceinterfaces:packageDebugResources
+> Task :filepicker-lib:parseDebugLocalResources
+> Task :mediaserviceinterfaces:processDebugNavigationResources
+> Task :slidableactivity:preBuild UP-TO-DATE
+> Task :slidableactivity:preDebugBuild UP-TO-DATE
+> Task :slidableactivity:generateDebugResources
+> Task :mediaserviceinterfaces:parseDebugLocalResources
+> Task :mediaserviceinterfaces:generateDebugRFile
+> Task :slidableactivity:packageDebugResources
+> Task :slidableactivity:processDebugNavigationResources
+> Task :j2v8:preBuild UP-TO-DATE
+> Task :j2v8:preDebugBuild UP-TO-DATE
+> Task :j2v8:generateDebugResources
+> Task :slidableactivity:parseDebugLocalResources
+> Task :j2v8:packageDebugResources
+> Task :filepicker-lib:generateDebugRFile
+> Task :j2v8:processDebugNavigationResources
+> Task :youtubeapi:preBuild UP-TO-DATE
+> Task :youtubeapi:preDebugBuild UP-TO-DATE
+> Task :youtubeapi:generateDebugResources
+> Task :j2v8:parseDebugLocalResources
+> Task :slidableactivity:generateDebugRFile
+> Task :youtubeapi:packageDebugResources
+> Task :youtubeapi:processDebugNavigationResources
+> Task :j2v8:generateDebugRFile
+> Task :youtubeapi:parseDebugLocalResources
+> Task :filepicker-lib:compileDebugKotlin NO-SOURCE
+> Task :filepicker-lib:javaPreCompileDebug
+> Task :mediaserviceinterfaces:javaPreCompileDebug
+> Task :youtubeapi:generateDebugRFile
+> Task :sharedutils:compileDebugKotlin
+
+> Task :filepicker-lib:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :sharedutils:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :sharedutils:bundleLibCompileToJarDebug
+> Task :slidableactivity:compileDebugKotlin NO-SOURCE
+> Task :filepicker-lib:bundleLibCompileToJarDebug
+> Task :appupdatechecker2:compileDebugKotlin NO-SOURCE
+> Task :common:generateDebugRFile
+
+> Task :appupdatechecker2:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :mediaserviceinterfaces:compileDebugKotlin NO-SOURCE
+> Task :appupdatechecker2:bundleLibCompileToJarDebug
+> Task :mediaserviceinterfaces:compileDebugJavaWithJavac
+> Task :slidableactivity:javaPreCompileDebug
+> Task :mediaserviceinterfaces:bundleLibCompileToJarDebug
+> Task :j2v8:compileDebugKotlin NO-SOURCE
+
+> Task :slidableactivity:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :j2v8:javaPreCompileDebug
+> Task :youtubeapi:javaPreCompileDebug
+> Task :slidableactivity:bundleLibCompileToJarDebug
+
+> Task :j2v8:compileDebugJavaWithJavac
+Note: D:\opencode\PocketTube\SharedModules\j2v8\src\main\java\com\eclipsesource\v8\utils\V8ObjectUtils.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :doubletapplayerview-media3:preBuild UP-TO-DATE
+> Task :doubletapplayerview-media3:preDebugBuild UP-TO-DATE
+> Task :common:javaPreCompileDebug
+> Task :doubletapplayerview-media3:generateDebugResources
+> Task :j2v8:bundleLibCompileToJarDebug
+> Task :doubletapplayerview-media3:packageDebugResources
+> Task :doubletapplayerview-media3:processDebugNavigationResources
+> Task :sabr-media3:preBuild UP-TO-DATE
+> Task :sabr-media3:preDebugBuild UP-TO-DATE
+> Task :doubletapplayerview-media3:javaPreCompileDebug
+> Task :sabr-media3:generateDebugResources
+> Task :doubletapplayerview-media3:parseDebugLocalResources
+> Task :sabr-media3:packageDebugResources
+> Task :sabr-media3:processDebugNavigationResources
+> Task :sabr-media3:parseDebugLocalResources
+> Task :doubletapplayerview-media3:generateDebugRFile
+
+> Task :sabr-media3:generateSabrProto
+sabr/videostreaming/streamer_context.proto:5:1: warning: Import sabr/videostreaming/playback_cookie.proto is unused.
+
+> Task :smarttubetv:preBuild UP-TO-DATE
+> Task :smarttubetv:preStmobileDebugBuild UP-TO-DATE
+> Task :sabr-media3:javaPreCompileDebug
+> Task :sabr-media3:generateDebugRFile
+> Task :smarttubetv:generateStmobileDebugBuildConfig
+> Task :sabr-media3:compileDebugKotlin NO-SOURCE
+> Task :doubletapplayerview-media3:compileDebugKotlin
+
+> Task :sabr-media3:compileDebugJavaWithJavac
+Note: D:\opencode\PocketTube\sabr-media3\src\main\java\com\pockettube\sabr\SabrMediaSource.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :doubletapplayerview-media3:compileDebugJavaWithJavac
+> Task :smarttubetv:generateStmobileDebugResources
+> Task :doubletapplayerview-media3:bundleLibCompileToJarDebug
+> Task :sabr-media3:bundleLibCompileToJarDebug
+> Task :smarttubetv:packageStmobileDebugResources
+> Task :smarttubetv:processStmobileDebugNavigationResources
+> Task :smarttubetv:javaPreCompileStmobileDebug
+> Task :smarttubetv:parseStmobileDebugLocalResources
+> Task :smarttubetv:generateStmobileDebugRFile
+
+> Task :youtubeapi:compileDebugKotlin
+w: file:///D:/opencode/PocketTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenV8.kt:350:13 Condition is always 'false'.
+w: file:///D:/opencode/PocketTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView.kt:357:13 Condition is always 'false'.
+w: file:///D:/opencode/PocketTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView2.kt:365:13 Condition is always 'false'.
+w: file:///D:/opencode/PocketTube/MediaServiceCore/youtubeapi/src/main/java/com/liskovsoft/youtubeapi/app/potokennp2/generators/PoTokenWebView3.kt:367:13 Condition is always 'false'.
+
+> Task :youtubeapi:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :youtubeapi:bundleLibCompileToJarDebug
+> Task :common:compileDebugKotlin
+
+> Task :common:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :common:bundleLibCompileToJarDebug
+> Task :smarttubetv:compileStmobileDebugKotlin NO-SOURCE
+
+> Task :smarttubetv:compileStmobileDebugJavaWithJavac
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+Note: [1] Wrote GeneratedAppGlideModule with: [com.bumptech.glide.integration.webp.WebpGlideLibraryModule]
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+warning: unknown enum constant MigrationStatus.STRICT
+  reason: class file for kotlin.annotations.jvm.MigrationStatus not found
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+4 warnings
+
+[Incubating] Problems report is available at: file:///D:/opencode/PocketTube/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.6.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 21s
+95 actionable tasks: 95 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.6.1/userguide/configuration_cache_enabling.html
