@@ -5,7 +5,7 @@ import android.content.SharedPreferences;
 
 /** Download behaviour switches (Settings > General > Downloads). */
 public final class DownloadPrefs {
-    private static final String PREFS_NAME = "retube_download_prefs";
+    private static final String PREFS_NAME = "pockettube_download_prefs";
     private static final String KEY_CUT_SPONSORS = "cut_sponsor_segments";
 
     private DownloadPrefs() {

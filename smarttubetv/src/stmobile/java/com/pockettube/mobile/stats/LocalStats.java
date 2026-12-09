@@ -11,6 +11,9 @@ import com.liskovsoft.sharedutils.mylogger.Log;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 /**
  * The Stats page's numbers (Settings > Stats): watch time, videos, channels and downloads, kept
  * only in this app's private storage. Nothing here is sent anywhere by PocketTube; the file goes into
@@ -31,6 +34,10 @@ public final class LocalStats {
     public static final int CONSENT_OFF = 2;
 
     private static final Object LOCK = new Object();
+    /** One writer at a time; a save asked for while one runs is covered by the running one. */
+    private static final ExecutorService SAVER =
+            Executors.newSingleThreadExecutor(r -> new Thread(r, "pockettube-stats"));
+    private static boolean sSaveQueued;
     @Nullable private static StatsData sData;
     private static int sConsent = -1;
 
@@ -127,12 +134,27 @@ public final class LocalStats {
         return sData;
     }
 
+    /**
+     * Writes the data on the saver thread, not on the one that recorded it (the player's):
+     * serialising the whole JSON for every watch segment was work the caller paid for. One write
+     * at a time - changes made while it runs are in the data the next write reads.
+     */
     private static void save(Context context) {
-        try {
-            prefs(context).edit().putString(KEY_DATA, data(context).toJson().toString()).apply();
-        } catch (JSONException e) {
-            Log.e(TAG, "Stats not saved: %s", e.getMessage());
+        if (sSaveQueued) {
+            return;
         }
+        sSaveQueued = true;
+        Context app = context.getApplicationContext();
+        SAVER.execute(() -> {
+            synchronized (LOCK) {
+                sSaveQueued = false;
+                try {
+                    prefs(app).edit().putString(KEY_DATA, data(app).toJson().toString()).apply();
+                } catch (JSONException e) {
+                    Log.e(TAG, "Stats not saved: %s", e.getMessage());
+                }
+            }
+        });
     }
 
     private static SharedPreferences prefs(Context context) {
@@ -141,6 +163,10 @@ public final class LocalStats {
 
     /** Tests only. */
     static void resetForTest() {
+        try {
+            SAVER.submit(() -> { }).get(); // a queued save writes first: the test reads like a new process
+        } catch (Exception ignored) {
+        }
         synchronized (LOCK) {
             sData = null;
             sConsent = -1;
