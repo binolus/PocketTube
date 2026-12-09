@@ -420,8 +420,8 @@ public class MobileBrowseActivity extends MobileActivity
                     }
 
                     @Override
-                    public void onSwipedAway(float toTranslationX, long durationMs) {
-                        closeMiniPlayer(toTranslationX, durationMs);
+                    public void onSwipedAway(float toTranslationX, float toTranslationY, long durationMs) {
+                        closeMiniPlayer(toTranslationX, toTranslationY, durationMs);
                     }
                 }, mMiniPlayerFrame, mMiniPlayerBar);
         mMiniSwipe.setOnTouchDown(this::showMiniButtons);
@@ -439,11 +439,11 @@ public class MobileBrowseActivity extends MobileActivity
     private com.pockettube.mobile.ui.playback.MiniCardSwipe mMiniSwipe;
 
     private void closeMiniPlayer() {
-        closeMiniPlayer(null, 0);
+        closeMiniPlayer(null, null, 0);
     }
 
-    /** {@code flyToX}: swiped away - the card keeps going off that side instead of shrinking. */
-    private void closeMiniPlayer(@androidx.annotation.Nullable Float flyToX, long flyMs) {
+    /** {@code flyToX}/{@code flyToY}: swiped away - the card keeps going off that side instead of shrinking. */
+    private void closeMiniPlayer(@androidx.annotation.Nullable Float flyToX, @androidx.annotation.Nullable Float flyToY, long flyMs) {
         if (mMiniClosing) {
             return;
         }
@@ -457,8 +457,9 @@ public class MobileBrowseActivity extends MobileActivity
         detachMiniTexture();
         stopMiniSwipe();
         mMiniPlayerBar.animate().cancel();
-        android.view.ViewPropertyAnimator exit = flyToX != null
-                ? mMiniPlayerBar.animate().translationX(flyToX).alpha(0f).setDuration(flyMs)
+        android.view.ViewPropertyAnimator exit = flyToX != null || flyToY != null
+                ? mMiniPlayerBar.animate().translationX(flyToX != null ? flyToX : 0f)
+                        .translationY(flyToY != null ? flyToY : 0f).alpha(0f).setDuration(flyMs)
                         .setInterpolator(new android.view.animation.LinearInterpolator())
                 : mMiniPlayerBar.animate().alpha(0f).scaleX(0.9f).scaleY(0.9f)
                         .setDuration(Motion.EXIT_MS).setInterpolator(Motion.EMPHASIZED_ACCELERATE);

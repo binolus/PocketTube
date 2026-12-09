@@ -115,8 +115,8 @@ public final class MobileMiniPlayerController {
             }
 
             @Override
-            public void onSwipedAway(float toTranslationX, long durationMs) {
-                close(toTranslationX, durationMs);
+            public void onSwipedAway(float toTranslationX, float toTranslationY, long durationMs) {
+                close(toTranslationX, toTranslationY, durationMs);
             }
         }, mFrame, mBar);
         mSwipe.setOnTouchDown(this::showControls);
@@ -132,11 +132,11 @@ public final class MobileMiniPlayerController {
     private float mVolumeBeforeClose = 1f;
 
     private void close() {
-        close(null, 0);
+        close(null, null, 0);
     }
 
-    /** {@code flyToX}: swiped away - the card keeps going off that side instead of shrinking. */
-    private void close(@androidx.annotation.Nullable Float flyToX, long flyMs) {
+    /** {@code flyToX}/{@code flyToY}: swiped away - the card keeps going off that side instead of shrinking. */
+    private void close(@androidx.annotation.Nullable Float flyToX, @androidx.annotation.Nullable Float flyToY, long flyMs) {
         if (mClosing) {
             return;
         }
@@ -151,8 +151,9 @@ public final class MobileMiniPlayerController {
         mSwipe.stop();
         mBar.animate().cancel();
         android.view.ViewPropertyAnimator exit;
-        if (flyToX != null) {
-            exit = mBar.animate().translationX(flyToX).alpha(0f).setDuration(flyMs)
+        if (flyToX != null || flyToY != null) {
+            exit = mBar.animate().translationX(flyToX != null ? flyToX : 0f)
+                    .translationY(flyToY != null ? flyToY : 0f).alpha(0f).setDuration(flyMs)
                     .setInterpolator(new android.view.animation.LinearInterpolator());
         } else {
             resetTransform();

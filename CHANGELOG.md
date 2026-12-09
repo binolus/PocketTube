@@ -2,6 +2,28 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.0.0 - 2026-12-09 - Big Pocket Edition
+
+The player shrinks politely now, and the shared code under it got a round of upstream fixes.
+
+### New
+
+- **Mini player controls that get out of the way.** The pause, close and progress controls fade out after a few seconds and come back when you touch the card.
+- **Swipe the mini player away in either sideways direction, or down**, like YouTube. A vertical drag still moves the card to another corner.
+
+### Improved
+
+- **SharedModules updated from upstream SmartTube**: settings are written atomically (they survive a power loss), the proxy no longer crashes on init, the Rx pool cannot run network work on the main thread, and the update checker handles a null response.
+
+### Fixed
+
+- **Empty YouTube responses no longer crash** the Watch later and channel playlist loads.
+- **Stats are written off the player thread**, coalesced, instead of serialising JSON on every watch segment.
+- **Old preference names from the port** are PocketTube's now (`pockettube_mini_card`, `pockettube_download_*`).
+
+### Build
+
+- **The SABR schemas compile on Windows too**: the protoc binary is picked for the host OS.
 ## 1.18.0 - 2026-12-09 - Pocket Edition
 
 The first release under PocketTube's own name, package and key.
