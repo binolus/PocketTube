@@ -149,6 +149,7 @@
     <string name="mobile_settings_backup_now">Hacer copia ahora</string>
     <string name="mobile_settings_backup_now_summary">Guarda tus ajustes en %1$s</string>
     <string name="mobile_settings_backup_done">Copia guardada</string>
+    <string name="mobile_settings_no_file_picker">Este teléfono no tiene selector de archivos</string>
     <string name="mobile_settings_restore">Restaurar</string>
     <string name="mobile_settings_restore_summary">Desde una copia en %1$s</string>
     <string name="mobile_settings_auto_backup">Copia automática</string>

@@ -36,7 +36,7 @@ Settings
                                 Clear search history
     Stats                       its own screen (StatsFragment): watch time by day / week / month,
                                 streamed vs downloads, counts, top channels. Opt-in on first
-                                open; stored on the phone (LocalStats, retube_local_stats.xml),
+                                open; stored on the phone (LocalStats, pockettube_local_stats.xml),
                                 included in backups like the settings
   Video and audio
     Playback                    When a video ends · When you leave the app · speed · sleep timer ·

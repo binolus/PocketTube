@@ -13,8 +13,8 @@ import org.json.JSONObject;
 
 /**
  * The Stats page's numbers (Settings > Stats): watch time, videos, channels and downloads, kept
- * only in this app's private storage. Nothing here is sent anywhere by ReTube; the file goes into
- * backups like any setting (Daniel's call: Android's backup and ReTube's own zip, listed in
+ * only in this app's private storage. Nothing here is sent anywhere by PocketTube; the file goes into
+ * backups like any setting (Daniel's call: Android's backup and PocketTube's own zip, listed in
  * {@code Utils.BACKUP_PREFS}), so a restore or a new phone keeps them.
  *
  * <p>Nothing is recorded until the person says yes on the Stats page's first open; a no, or the
@@ -22,7 +22,7 @@ import org.json.JSONObject;
  */
 public final class LocalStats {
     private static final String TAG = LocalStats.class.getSimpleName();
-    static final String PREFS_NAME = "retube_local_stats";
+    static final String PREFS_NAME = "pockettube_local_stats";
     private static final String KEY_CONSENT = "consent";
     private static final String KEY_DATA = "data";
 

@@ -23,7 +23,7 @@ public final class StatsData {
     static final int KEEP_DAYS = 3660;
     static final int MAX_CHANNELS = 300;
 
-    /** What kind of video a stretch was: the "categories" ReTube knows without asking YouTube. */
+    /** What kind of video a stretch was: the "categories" PocketTube knows without asking YouTube. */
     public static final String KIND_VIDEO = "video";
     public static final String KIND_SHORTS = "shorts";
     public static final String KIND_LIVE = "live";

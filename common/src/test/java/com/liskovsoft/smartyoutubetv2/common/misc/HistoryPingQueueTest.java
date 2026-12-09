@@ -5,7 +5,7 @@ import static org.junit.Assert.assertNull;
 
 import org.junit.Test;
 
-/** RETUBE(history): a ping made while another is in flight is sent after it, not dropped. */
+/** POCKETTUBE(history): a ping made while another is in flight is sent after it, not dropped. */
 public class HistoryPingQueueTest {
     @Test
     public void firstPingIsSentRightAway() {

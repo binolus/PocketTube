@@ -59,7 +59,6 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
      * POCKETTUBE(import): Android's file picker, for rows that read a file (Backup > Import). The
      * system picker needs no storage permission, unlike the TV's file browser it replaces.
      */
-    private ActivityResultLauncher<String[]> mImportPicker;
     private ActivityResultLauncher<Uri> mFolderPicker;
     private ActivityResultLauncher<String[]> mBackupPicker;
     private boolean mFolderPickAudio;
@@ -91,11 +90,6 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
         mHighlight = requireArguments().getString(ARG_HIGHLIGHT);
         // Once: coming back to this page later (or after a recreation) shouldn't glow again.
         requireArguments().remove(ARG_HIGHLIGHT);
-        mImportPicker = registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
-            if (uri != null) {
-                SubscriptionImport.importFrom(requireContext(), uri);
-            }
-        });
         mBackupPicker = registerForActivityResult(new BackupRestore.PickBackup(), uri -> {
             if (uri != null) {
                 BackupRestore.restoreFrom(requireContext(), uri);
@@ -124,20 +118,7 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
         try {
             mFolderPicker.launch(DownloadFolders.get(requireContext(), audio));
         } catch (ActivityNotFoundException e) {
-            MobileSnackbar.show(requireContext(), R.string.mobile_settings_import_no_picker);
-        }
-    }
-
-    /**
-     * POCKETTUBE(import): picks the file to import subscriptions from. Any type: NewPipe's backup is a
-     * .zip, its subscriptions a .json, and some file managers label either one as anything.
-     */
-    public void pickSubscriptionsFile() {
-        try {
-            mImportPicker.launch(new String[] {"*/*"});
-        } catch (ActivityNotFoundException e) {
-            // A ROM without Android's file picker (DocumentsUI) on it.
-            MobileSnackbar.show(requireContext(), R.string.mobile_settings_import_no_picker);
+            MobileSnackbar.show(requireContext(), R.string.mobile_settings_no_file_picker);
         }
     }
 
@@ -146,7 +127,7 @@ public final class SettingsPageFragment extends Fragment implements SettingsAdap
         try {
             mBackupPicker.launch(new String[] {"*/*"});
         } catch (ActivityNotFoundException e) {
-            MobileSnackbar.show(requireContext(), R.string.mobile_settings_import_no_picker);
+            MobileSnackbar.show(requireContext(), R.string.mobile_settings_no_file_picker);
         }
     }
 

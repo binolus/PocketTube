@@ -16,7 +16,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
 
 /**
  * The folders downloads go to (Settings > General > Downloads). Unset means the default:
- * {@code Movies/ReTube} and {@code Music/ReTube} through MediaStore. A chosen folder is a
+ * {@code Movies/PocketTube} and {@code Music/PocketTube} through MediaStore. A chosen folder is a
  * Storage Access Framework tree the app holds a persistable grant for; it needs Android 8, where
  * MediaMuxer can write to a file descriptor. A folder whose grant is gone (deleted, or a restored
  * backup on another phone) counts as unset.
@@ -78,7 +78,7 @@ public final class DownloadFolders {
         }
     }
 
-    /** What the settings row shows: "Movies/ReTube (default)", or the chosen folder's path. */
+    /** What the settings row shows: "Movies/PocketTube (default)", or the chosen folder's path. */
     @NonNull
     public static CharSequence label(@NonNull Context context, boolean audio) {
         Uri tree = get(context, audio);

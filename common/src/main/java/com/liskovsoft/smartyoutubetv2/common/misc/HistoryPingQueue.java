@@ -5,7 +5,7 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * RETUBE(history): one watch-time ping in flight at a time, and none lost while one is.
+ * POCKETTUBE(history): one watch-time ping in flight at a time, and none lost while one is.
  *
  * <p>A ping used to be dropped whenever the previous one was still running. On autoplay the
  * previous video's end-of-play ping is still on the wire (/player sync + two tracking calls; seconds

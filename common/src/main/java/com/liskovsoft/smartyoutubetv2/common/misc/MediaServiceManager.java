@@ -525,13 +525,13 @@ public class MediaServiceManager implements OnAccountChange {
             return;
         }
 
-        // RETUBE(privacy): watch-time pings only feed a signed-in account's history. Signed out they
+        // POCKETTUBE(privacy): watch-time pings only feed a signed-in account's history. Signed out they
         // would tie everything watched to the persistent anonymous visitor id.
         if (!mSignInService.isSigned()) {
             return;
         }
 
-        // RETUBE(history): queued behind a ping in flight, never dropped - see HistoryPingQueue.
+        // POCKETTUBE(history): queued behind a ping in flight, never dropped - see HistoryPingQueue.
         HistoryPing ping = mHistoryPings.offer(video.videoId, new HistoryPing(video, positionMs), SystemClock.elapsedRealtime());
         if (ping != null) {
             sendHistoryPing(ping);
