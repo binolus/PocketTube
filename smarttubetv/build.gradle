@@ -462,8 +462,9 @@ dependencies {
 configurations {
     sabrProofProtoc
 }
+def sabrProofProtocClassifier = System.getProperty('os.name').toLowerCase().contains('windows') ? 'windows-x86_64' : 'linux-x86_64'
 dependencies {
-    sabrProofProtoc 'com.google.protobuf:protoc:3.22.3:linux-x86_64@exe'
+    sabrProofProtoc "com.google.protobuf:protoc:3.22.3:${sabrProofProtocClassifier}@exe"
 }
 def sabrProofProtoRoot = file('src/androidTest/proto')
 def sabrProofGeneratedJava = layout.buildDirectory.dir('generated/sabrProof/java')

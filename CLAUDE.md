@@ -1,8 +1,8 @@
 # PocketTube — Claude Code context
 
-PocketTube is a **phone-only fork of SmartTube** ("SmartTube for phones"): package
-`io.github.binolus.pockettube` (brand-neutral so a rename never touches the
-package; "arc" = the arch-"n" launcher mark), single product flavor `stmobile`,
+PocketTube is a **phone-only fork of SmartTube** ("SmartTube for phones"): application
+id `io.github.binolus.pockettube`, source packages `com.pockettube.*` (the launcher
+mark is a "P"), single product flavor `stmobile`,
 touch UI in
 `smarttubetv/src/stmobile/`, playback on **androidx.media3 1.10.1** (Cronet media
 path). The TV flavors and the vendored ExoPlayer fork were deleted in the
@@ -18,10 +18,11 @@ screen in `ui/settings/`: a new setting is a row there (design and per-row audit
 `docs/settings/`), never a row in the TV `*SettingsPresenter`s, which Settings no longer opens. GTM: `docs/gtm/` is the archived July plan (its copy breaks the current rules); the live launch plan lives outside the repo.
 
 ## Repos & commit order
-- Main: `origin` = github.com/binolus/PocketTube, branch `main`.
+- Main: `origin` = github.com/binolus/PocketTube (this fork), `upstream` =
+  github.com/aleixrodriala/newtube (where the code came from), branch `main`.
 - Submodules `MediaServiceCore` and `SharedModules` are **our forks**:
-  `origin` = aleixrodriala/<name> (HTTPS — SSH keys are not set up on this
-  Mac), `upstream` = yuliskov/<name>, branch `master`. Commit INSIDE the
+  `origin` = aleixrodriala/<name> (HTTPS), `upstream` = yuliskov/<name>, branch
+  `master`. Commit INSIDE the
   submodule first, push `origin master`, then commit the pointer bump in main.
 - Upstream (yuliskov) fixes are merged into the **submodule forks only**; the
   main repo never merges upstream (TV code is gone). Submodules have repo-local
@@ -31,8 +32,14 @@ screen in `ui/settings/`: a new setting is a row there (design and per-row audit
 ```
 ANDROID_HOME=<sdk> ./gradlew :smarttubetv:assembleStmobileDebug   # verification builds
 ANDROID_HOME=<sdk> ./gradlew :smarttubetv:assembleStmobileRelease # distribution
-# -> smarttubetv/build/outputs/apk/stmobile/<type>/PocketTube_<ver>_<abi>.apk
+# -> smarttubetv/build/outputs/renamed_apks/stmobile<Type>/PocketTube_<ver>_<abi>.apk
 ```
+Release signing reads `keystore.properties` in the repo root (git-ignored; the keystore
+lives in `D:\Android\keystore\pockettube_release.jks`). Tags are `v<versionName>` and
+`.github/workflows/fork-release.yml` builds the release and its `pockettube.json`
+update manifest; it needs the SIGNING_KEY / KEY_STORE_PASSWORD / ALIAS / KEY_PASSWORD
+Actions secrets.
+
 On an x86_64 emulator add `-PemulatorAbi` (native Cronet/J2V8; without it every
 CPU-bound timing runs through ARM translation — see HANDOFF §29).
 Use DEBUG builds for on-device verification — the NetPath per-chunk/cronet/
