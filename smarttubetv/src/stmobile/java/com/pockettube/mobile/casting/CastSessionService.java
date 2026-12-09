@@ -38,7 +38,7 @@ public class CastSessionService extends Service implements CastSessionManager.Li
 
     private static final String TAG = CastSessionService.class.getSimpleName();
 
-    public static final String CHANNEL_ID = "newtube_cast_channel";
+    public static final String CHANNEL_ID = "pockettube_cast_channel";
     private static final int NOTIFICATION_ID = 41338; // next to MobilePlaybackService's 41337
 
     private static final String ACTION_PLAY_PAUSE = "com.pockettube.mobile.casting.action.PLAY_PAUSE";

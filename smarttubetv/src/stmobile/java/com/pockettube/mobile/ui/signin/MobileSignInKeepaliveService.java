@@ -35,7 +35,7 @@ import com.liskovsoft.smartyoutubetv2.tv.R;
  * the user's return, the pre-service behavior.
  */
 public class MobileSignInKeepaliveService extends Service {
-    private static final String CHANNEL_ID = "newtube_signin";
+    private static final String CHANNEL_ID = "pockettube_signin";
     private static final int NOTIFICATION_ID = 7802;
 
     public static void start(Context context) {

@@ -97,7 +97,7 @@ that format-support integration.
 - All 161 focused Android tests pass: 51 API, 17 common and 93 app tests.
   All 27 offline benchmark tests pass. Debug and release builds pass.
 
-Private artifacts: `/tmp/newtube-media-cache-20260907-BEFtHR`:
+Private artifacts: `/tmp/pockettube-media-cache-20260907-BEFtHR`:
 `cache-red.log`, `cache-green-build.log`, `cache-fault-tests-release.log`,
 `benchmark-tests.log`, and sanitized `availability/playback.log`/`results.json`.
 The first green build had 11 cache tests; the final run adds four real-IO/size

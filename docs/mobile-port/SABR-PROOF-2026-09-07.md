@@ -41,7 +41,7 @@ fixture verifies this decoder helper without claiming YouTube/SABR success.
 
 ## Evidence
 
-Local artifacts: `/tmp/newtube-sabr-proof-20260907-tsuoW9`.
+Local artifacts: `/tmp/pockettube-sabr-proof-20260907-tsuoW9`.
 
 - Final full app unit-test run: **218 tests passed**, including 13 new metadata
   eligibility cases and 16 new protocol tests. Instrumentation APK builds passed.

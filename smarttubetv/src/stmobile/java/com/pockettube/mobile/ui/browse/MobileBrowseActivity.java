@@ -2033,9 +2033,9 @@ public class MobileBrowseActivity extends MobileActivity
     // process restore) got its section back from the presenter, but BottomNavigationView restored
     // its own "You" highlight over that feed and the You panel itself was lost. Carry the panel
     // state across; the presenter still owns which section is current.
-    private static final String STATE_YOU_SHOWING = "newtube:you_showing";
-    private static final String STATE_SECTION_FROM_YOU = "newtube:section_from_you";
-    private static final String STATE_SECTION_ID = "newtube:section_id";
+    private static final String STATE_YOU_SHOWING = "pockettube:you_showing";
+    private static final String STATE_SECTION_FROM_YOU = "pockettube:section_from_you";
+    private static final String STATE_SECTION_ID = "pockettube:section_id";
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {

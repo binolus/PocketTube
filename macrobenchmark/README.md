@@ -31,7 +31,7 @@ On machines without `keystore.properties`, the target application ID is `io.gith
 With the chosen Pixel awake, unlocked and exclusively owned, run:
 
 ```sh
-python3 tools/benchmark-pixel.py --serial SERIAL --output /tmp/newtube-release-fixture-run --mode fixture --iterations 5 --compilation keep
+python3 tools/benchmark-pixel.py --serial SERIAL --output /tmp/pockettube-release-fixture-run --mode fixture --iterations 5 --compilation keep
 ```
 
 The output must be a new directory. The tool verifies the installed target, captures its APK hash, saves/restores only `debug.arc.benchmark_fixture`, captures scoped fixture logs, and pulls AndroidX JSON/Perfetto artifacts. It does not change radios, proxy settings, media caches, credentials or server-client selectors. AndroidX's code-cache/profile effects are described above. It force-stops only the target and its own test process at cleanup. Review `run-state.json` for successful restoration. Private device-side artifacts are retained at the recorded unique path; remove only that exact run directory if no longer needed.
@@ -45,7 +45,7 @@ On an APK containing both dependency and app rules, this comparison measures the
 ## Generate, then validate an app-specific profile
 
 ```sh
-python3 tools/benchmark-pixel.py --serial SERIAL --output /tmp/newtube-release-profile-run --mode profile
+python3 tools/benchmark-pixel.py --serial SERIAL --output /tmp/pockettube-release-profile-run --mode profile
 ```
 
 `BaselineProfileRule` collects the same offline journey, requires a stable rule set, and filters to mobile/common/player and the GoogleCommon/YouTube API namespaces while excluding the fixture activity. The filter also excludes the TV base `MainApplication` and sharedutils helpers; it does not represent complete app-startup coverage. It intentionally emits no startup profile: a fixture-only entry path is not the production launcher or deep-link journey. This is a reproducible [on-device generation workflow](https://developer.android.com/topic/performance/baselineprofiles/create-baselineprofile), not a checked-in or validated optimization by itself. The direct rule avoids adding an AGP baseline-profile plugin before its AGP 9 compatibility is proven here.

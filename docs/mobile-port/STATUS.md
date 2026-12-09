@@ -1917,7 +1917,7 @@ app (ReVanced build on the same phone).
   flipping `MENU_ITEM_DEFAULT` alone only reaches fresh installs, because
   MainUIData's upgrade path enables a new default only for items MISSING from
   the persisted order list and this one was always in it. A one-shot migration
-  in `MobileMainApplication` (`newtube_migrations`, same pattern as the caption
+  in `MobileMainApplication` (`pockettube_migrations`, same pattern as the caption
   default) enables it once for existing installs; disabling it afterwards sticks.
 - **Save sheet reworded and completed**: title `Save to playlist` (was the TV
   `Add/Remove from playlist`, which also rendered twice - as the sheet title AND
@@ -2303,7 +2303,7 @@ open:
   libs as unaligned (`libcronet.105.0.5195.68.so` LOAD segment, plus libj2v8,
   libconscrypt_jni, libglide-webp). Runs fine on 4 KB-page devices today, but
   16 KB-only devices are coming; needs updated .so dependencies or repack.
-- Unstripped native libs (needs NDK 21); `newtube.json` update manifest for
+- Unstripped native libs (needs NDK 21); `pockettube.json` update manifest for
   the in-app updater.
 - 77 of the 78 strings in `smarttubetv/src/main/res/values/strings.xml` are TV
   leftovers nothing references any more (only `search_hint` survives). Dead

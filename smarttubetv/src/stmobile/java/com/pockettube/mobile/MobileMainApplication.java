@@ -199,7 +199,7 @@ public class MobileMainApplication extends MainApplication {
         // existing installs would keep yellow forever - rewrite the OLD default exactly once; any
         // style picked after this run sticks (the flag prevents re-migrating).
         android.content.SharedPreferences migrations =
-                getSharedPreferences("newtube_migrations", MODE_PRIVATE);
+                getSharedPreferences("pockettube_migrations", MODE_PRIVATE);
 
         // THEME (issue #8, mobile-only): Settings > User interface > Theme - System default / Light /
         // Dark, applied before any screen exists. The first launch of this version picks the

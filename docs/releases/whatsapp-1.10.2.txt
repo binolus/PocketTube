@@ -25,7 +25,7 @@ El «Unknown source error» todavía no está arreglado: esta versión es para e
 Adjunto el APK firmado para ARM64, como siempre. Android 7 o superior. Instálalo encima del anterior, sin desinstalar ni borrar datos.
 
 Novedades completas:
-https://github.com/aleixrodriala/newtube/blob/main/CHANGELOG.es.md
+https://github.com/binolus/PocketTube/blob/main/CHANGELOG.es.md
 
 Y la semana que viene… hablaremos del Gobierno.
 

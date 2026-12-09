@@ -6,7 +6,7 @@ Companion: `STATUS.md` (current state + backlog), root `CLAUDE.md` (hard rules).
 
 ## 1. Repo topology
 
-- `origin` = github.com/aleixrodriala/newtube (`main`).
+- `origin` = github.com/binolus/PocketTube (`main`).
 - Submodules `MediaServiceCore`, `SharedModules` = our forks; remote name
   `fork`, branch `master`. Commit inside the submodule → push `fork master` →
   commit the pointer bump in main. Upstream (yuliskov) fixes for YouTube
@@ -22,8 +22,8 @@ Companion: `STATUS.md` (current state + backlog), root `CLAUDE.md` (hard rules).
 | File | Role / non-obvious behavior |
 |---|---|
 | `Media3PlayerController` | Mirrors legacy ExoPlayerController's surface so activity delegation is unchanged. DASH source builds run OFF-MAIN on `SOURCE_BUILD_EXECUTOR` guarded by `mOpenGeneration` (stale builds dropped). Holds the one-slot pre-built-next-source stash: `prebuildNextSource`/`takeStashedSource` (consume-once); `resetPlayerState()` drops only MISMATCHED stash entries — an unconditional clear makes the feature self-evicting because `loadVideo` resets before the open the stash was built for. Persists the bandwidth estimate on `release()`. |
-| `Media3PlayerInitializer` | LoadControl presets driven by Settings→Player→Video buffer: LOW 30s/20s/min(48MB,cap/4), MEDIUM 50s/50s/min(96MB,cap/2), HIGH 75s/50s/min(192MB,cap)=pre-knob values, HIGHEST 120s/50s/min(288MB,RAM/12); cap=RAM/18. Read fresh in `createPlayer()` (engine restart applies it). One-shot pref alignment MEDIUM→HIGH (`newtube_player`/`buffer_default_aligned`): the persisted parse default was MEDIUM while the engine always ran baked HIGH — wiring without alignment silently downgrades every existing install. `setPrioritizeTimeOverSizeThresholds(true)`. |
-| `Media3SourceFactory` | Custom process-wide bandwidth meter seeded from prefs (`newtube_network`/`bw_estimate_bps`, clamped 100k–50M) — kills the post-restart ABR ladder walk. `FailFastLoadErrorPolicy`: 403/416 fail after 2 tries (walks the cause chain), backoff capped 1 s, 6 retries otherwise. `GOOGLEVIDEO_RANGE_QUERY=false` — parked experiment, see §5. Live URL manifests get `.setManifestParser(new LiveDashManifestParser())` — NOT static, per-source state. Generated-MPD path: static-forcing keyed on `formatInfo.isLive()` (past live streams mark type=dynamic per-format but must be normalized); genuinely-live last resort rides a `data:` URI (media3 `checkArgument(!manifest.dynamic)` forbids side-loading dynamic manifests). |
+| `Media3PlayerInitializer` | LoadControl presets driven by Settings→Player→Video buffer: LOW 30s/20s/min(48MB,cap/4), MEDIUM 50s/50s/min(96MB,cap/2), HIGH 75s/50s/min(192MB,cap)=pre-knob values, HIGHEST 120s/50s/min(288MB,RAM/12); cap=RAM/18. Read fresh in `createPlayer()` (engine restart applies it). One-shot pref alignment MEDIUM→HIGH (`pockettube_player`/`buffer_default_aligned`): the persisted parse default was MEDIUM while the engine always ran baked HIGH — wiring without alignment silently downgrades every existing install. `setPrioritizeTimeOverSizeThresholds(true)`. |
+| `Media3SourceFactory` | Custom process-wide bandwidth meter seeded from prefs (`pockettube_network`/`bw_estimate_bps`, clamped 100k–50M) — kills the post-restart ABR ladder walk. `FailFastLoadErrorPolicy`: 403/416 fail after 2 tries (walks the cause chain), backoff capped 1 s, 6 retries otherwise. `GOOGLEVIDEO_RANGE_QUERY=false` — parked experiment, see §5. Live URL manifests get `.setManifestParser(new LiveDashManifestParser())` — NOT static, per-source state. Generated-MPD path: static-forcing keyed on `formatInfo.isLive()` (past live streams mark type=dynamic per-format but must be normalized); genuinely-live last resort rides a `data:` URI (media3 `checkArgument(!manifest.dynamic)` forbids side-loading dynamic manifests). |
 | `LiveDashManifestParser` | THE reason live DVR works (media3 port of the legacy app-level parser; the vendored ExoPlayer fork's DASH code was stock — this parser was always the fix). First parse: zero-base (`Period.startMs=0`, SegmentList `presentationTimeOffset=0`, `startNumber=0` via reflection). Refreshes: append only new tail segments to the RETAINED manifest (window grows monotonically) and copy the fresh `publishTimeMs` forward — media3 1.10.1 has a publishTime staleness check (2.10.6 didn't) that otherwise loops `DashManifestStaleException`. Why needed: YouTube live manifests carry `presentationTimeOffset` ≈ stream age (e.g. 3.2e9 timescale units) + absolute `startNumber` (sq); stock media3 window math reads that as duration = −(stream age) → timebar duration 0 → DefaultTimeBar rejects all touches, LIVE chip inert. Zero-basing without accumulation breaks refresh continuity — both halves are required. |
 | `Media3PlayerCache` | 512 MB SimpleCache, sq-aware cache keys (`id+itag+lmt+xtags`) so live/OTF segments can't collide. |
 | `Media3TrackAdapter`, `Media3SubtitleManager`, `Media3DebugInfoManager` | Presets→constraints/native ABR; explicit picks→TrackSelectionOverride. |
@@ -250,7 +250,7 @@ seek rules hold on device: reveal controls first; only slow drags register.
 
 **Background audio-only ("Solo audio (pulsando HOME)"): PASS.**
 `MobilePlaybackService` isForeground=true type=MEDIA_PLAYBACK, transport
-notification on `newtube_playback_channel` with MediaSession token, ZERO
+notification on `pockettube_playback_channel` with MediaSession token, ZERO
 ForegroundServiceStartNotAllowedException across the whole session, audio
 position advances for minutes in background. Note: no engine re-init happens
 at HOME — the FGS is already up during foreground playback, so the
@@ -1849,7 +1849,7 @@ lines to grep and the bench harness.
   edge over the avoided path: < 2.5 s answer clears, a stall never renews, `reason=known-edge`) and
   EXPLORE (an edge not known to stall: a stall renews and adds it, `reason=healthy-edge`), bound to
   the verdict generation (`reason=stale-verdict|newer-evidence`).
-- Prefs `newtube_network` / `media_path_verdicts` (snapshot v3), loaded on the probe thread only.
+- Prefs `pockettube_network` / `media_path_verdicts` (snapshot v3), loaded on the probe thread only.
   Carrier verdicts survive a reboot within their lifetime; attachment verdicts only the same boot.
   `MediaHostPreconnect.RouteAdvisor` (MSC) swaps the Cronet warm for an OkHttp `generate_204` on a
   cronet-stall network. `MediaHttpClient.create` now builds every client from one shared base, so
@@ -1893,7 +1893,7 @@ lines to grep and the bench harness.
   anonymous "sign in" answer (bot check or age gate); on the device it had fired only when TV_TIZEN
   was absent from the rest of the plan. The probe is consumed when sent, not at `plan()`; recovery
   blame reads a per-video route anchor.
-- `BotWallPrefsStore` (prefs `newtube_player_routes` / `bot_wall`): walls, backoff, rotation,
+- `BotWallPrefsStore` (prefs `pockettube_player_routes` / `bot_wall`): walls, backoff, rotation,
   benches; boot-scoped, loaded off the main thread, process-learned state wins.
 - Latent bugs (Codex astra ideas pass): C1 same-position retry cap reset on every `onPlay`
   (`SamePositionCapTest`); C2 a next-video prefetch rewrote the client a 403 blamed, now the last 8
@@ -1918,7 +1918,7 @@ lines to grep and the bench harness.
 Pixel 9 (Android 17) there was no notification and no lock-screen player after X, although every
 Pixel pass had marked the park PASS: they checked `dumpsys media_session` (PAUSED) and `cmd
 media_session dispatch play/next` (worked) plus `isForeground=true`, never a visible notification.
-The app DID post it (`dumpsys notification`: id 41337, `newtube_playback_channel`, `category=
+The app DID post it (`dumpsys notification`: id 41337, `pockettube_playback_channel`, `category=
 transport`, `vis=PUBLIC`, `NO_CLEAR`, session PAUSED, `active item id=-1`), but SystemUI dropped it:
 its `MediaLog` buffer (`dumpsys activity service com.android.systemui/.SystemUIService buffers`)
 showed `media notification entered pipeline` then `exited pipeline` for our key, `loading media data
@@ -2041,7 +2041,7 @@ them human-paced; `psum.py runs/base runs/<label>` gives median/p90 and deltas; 
 frame -> READY, and whether the title was opened before, i.e. a resume); `benchlib.py` holds the
 device helpers and the input guard. r3d checks: `r3dlte.py`, `resume.py`; wall: `botwall_pixel.py`.
 ```bash
-px install -r 'C:\Temp\newtube\<dir>\<apk>'; px shell cmd package compile -m speed-profile -f io.github.binolus.pockettube
+px install -r 'C:\Temp\pockettube\<dir>\<apk>'; px shell cmd package compile -m speed-profile -f io.github.binolus.pockettube
 ./runall.sh candA; python3 pbench.py --suite chain --label candA --hops 16 --fresh     # Wi-Fi
 px shell svc wifi disable; ./runall.sh candA; px shell svc wifi enable                 # LTE
 python3 psum.py runs/base runs/candA
@@ -2100,7 +2100,7 @@ said it had happened.
   killed the transfer ("Background firewall chain enabled: true"). If the download ends while the app
   is in the background it posts "Update ready to install", which opens the installer.
 - A known update puts a dot on the You tab (until its sheet is opened) and a row at the top of You;
-  both persist across launches (prefs `newtube_app_updates`) while automatic checks are on.
+  both persist across launches (prefs `pockettube_app_updates`) while automatic checks are on.
 - The first launch at the version handed to the installer shows "Updated to PocketTube X · What's new".
 - The manifest now carries `downloadSize_<abi>` / `downloadSize` inside `package`
   (`tools/update_manifest.py`); the sheet shows the size when present. Every top-level key but
@@ -2109,7 +2109,7 @@ said it had happened.
 **Test recipe (no release needed):** build the new code twice from a scratch edit of the stmobile
 `versionCode`/`versionName` (e.g. 11003 and 11005; debug is release-signed when `keystore.properties`
 is present, so one replaces the other), serve a manifest plus the higher APK from the host, and point
-the lower build at it: `adb shell setprop debug.arc.update_manifest http://10.0.2.2:8765/newtube.json`,
+the lower build at it: `adb shell setprop debug.arc.update_manifest http://10.0.2.2:8765/pockettube.json`,
 then force-stop. x86_64 AVDs cannot install the real release APKs (no x86_64 libs in the universal
 one): the system installer answers "App not installed as app isn't compatible with your phone".
 Verified on the API 35 AVD: every sheet state, cancel, a download cut by the server, Home during the
@@ -2118,7 +2118,7 @@ Cancel returning to "Ready to install", install -> "App installed / Open" -> "Up
 What's new.
 
 On a real phone (Pixel 9, 2026-09-29, 1.10.5 -> 1.10.6 on the owner's signed-in app, `adb reverse
-tcp:8765 tcp:8765` and `http://127.0.0.1:8765/newtube.json`): every step worked, but the install
+tcp:8765 tcp:8765` and `http://127.0.0.1:8765/pockettube.json`): every step worked, but the install
 opened Android's "Open with" chooser, because three apps on that phone also claim APK files. Fixed in
 `bfabdb2c` (`AppUpdates.systemInstaller`: the system app declaring `ACTION_INSTALL_PACKAGE`, plus
 `<queries>` in the stmobile manifest) and re-verified 1.10.7 -> 1.10.8. The launch check has a minimum
@@ -2220,13 +2220,13 @@ Emulator, synthetic wall: no error, no reload, no rewind in 4/4 runs (walk 1.0-1
 buffered when it landed); a seek past the wall waits on a spinner for the walk and resumes at the
 target. Not yet on a phone; not seen signed in (by code the walk asks TV_TIZEN with the account).
 
-Reports: `~/projects/newtube-launch/netbench/r11-{pixel,mi8,emu-home}.md`, the TTFF analysis
+Reports: `~/projects/pockettube-launch/netbench/r11-{pixel,mi8,emu-home}.md`, the TTFF analysis
 `r11-ttff-analysis.md`; design and evidence `docs/player-sources/LANES.md` §2.3, §7-9.
 
 ## 35. Feeds that keep loading: ShelfTail, Up next's second page, Notifications (2026-09-30)
 
 Reddit report (signed in, 1.11.0): Home stops after a while (only back-to-top + refresh brings
-more), the related list under a video ends, Notifications is empty. Emulator `newtube_nogms_api35`,
+more), the related list under a video ends, Notifications is empty. Emulator `pockettube_nogms_api35`,
 signed out; NetPath `feed-grid section= action= in= size=` (grid size per update) and
 `related-list rows= size=` count the cards.
 
@@ -2354,7 +2354,7 @@ touches these next:
   flight (< 30 s) instead of a second request; offline (the same `NetworkInfo` test as
   `DownloadManager`) there is no automatic check, because the shared checker toasts "Internet
   connection not available!". Emulator test: `setprop debug.arc.update_manifest
-  http://10.0.2.2:8765/newtube.json` (debug builds), a local manifest one version higher,
+  http://10.0.2.2:8765/pockettube.json` (debug builds), a local manifest one version higher,
   `adb root` + `date` two hours ahead with the process kept alive, then back to the app.
 
 ## 37. Writing comments; chapters, the YouTube seek bar and hold for 2x (2026-09-30, 1.13.0)
@@ -2396,7 +2396,7 @@ commit messages `8ef63af9`..`d406874a`.
 Users reported that Auto takes too long to reach full quality and that a 1080p default "is not
 obeyed". Three causes, all measured on the Pixel 9 with a benchmark `.check` build
 (`tools/netbench` appbench, raw logs and `summarize.py` in
-`~/projects/newtube-launch/netbench/quality-start/`):
+`~/projects/pockettube-launch/netbench/quality-start/`):
 
 - **Vertical videos were capped at YouTube's 480p.** The Auto ceiling (and every Settings cap)
   was `setMaxVideoSize(1920, 1080)`; media3 checks `width <= max && height <= max` with no

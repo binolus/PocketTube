@@ -8,7 +8,7 @@
 
 **SmartTube for phones**, unofficial: a YouTube client for Android phones and tablets, built on
 [SmartTube](https://github.com/yuliskov/SmartTube) by [@yuliskov](https://github.com/yuliskov).
-PocketTube is a personal fork of [PocketTube](https://github.com/aleixrodriala/newtube) by [@aleixrodriala](https://github.com/aleixrodriala).<br>
+PocketTube is a personal fork by [@binolus](https://github.com/binolus).<br>
 Sign in with a code, keep it playing in the background, save videos for offline,
 and cast to SmartTube on your TV.
 
@@ -16,9 +16,7 @@ and cast to SmartTube on your TV.
 [![Android 7.0+](https://img.shields.io/badge/Android-7.0%2B-1E2A78?style=flat-square)](#download)
 [![License: MIT](https://img.shields.io/badge/license-MIT-1E2A78?style=flat-square)](LICENSE)
 [![Built on SmartTube](https://img.shields.io/badge/built_on-SmartTube-1E2A78?style=flat-square)](https://github.com/yuliskov/SmartTube)
-[![Discord](https://img.shields.io/badge/Discord-join-1E2A78?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/xu3v6euSHq)
-
-**[Website](https://newtube.org/) · [Download](#download) · [Features](#features) · [How sign-in works](#how-sign-in-works) · [FAQ](#faq) · [Translate](#translate) · [Credits](#built-on-smarttube)**
+**[GitHub](https://github.com/binolus/PocketTube) · [Download](#download) · [Features](#features) · [How sign-in works](#how-sign-in-works) · [FAQ](#faq) · [Translate](#translate) · [Credits](#built-on-smarttube)**
 
 <br>
 
@@ -115,7 +113,7 @@ YouTube app.
 
 ## Download
 
-<a href="https://github.com/aleixrodriala/newtube/releases/latest"><img src="images/badge_github.png" height="64" alt="Get it on GitHub"></a>
+<a href="https://github.com/binolus/PocketTube/releases/latest"><img src="images/badge_github.png" height="64" alt="Get it on GitHub"></a>
 
 | Your device | File |
 |:--|:--|
@@ -127,13 +125,13 @@ YouTube app.
 - **Requires Android 7.0 or newer.** PocketTube has its own package name
   (`io.github.binolus.pockettube`), so it installs next to SmartTube or the YouTube app.
 - **Updates:** with [Obtainium](https://obtainium.imranr.dev), choose *Add app* and paste
-  `https://github.com/aleixrodriala/newtube`, or install a newer APK over the old one. PocketTube
+  `https://github.com/binolus/PocketTube`, or install a newer APK over the old one. PocketTube
   also checks for new versions itself and offers them in the app.
 - **Verify what you install.** Every APK is signed with the same key. Its certificate SHA-256 is
   `2e:f9:9d:76:ed:fa:d9:88:ad:17:cd:ee:8b:a1:8c:63:4e:23:0f:e1:e3:cb:1f:dc:6c:db:02:49:37:0a:36:c9`.
   Check it with `apksigner verify --print-certs <file>.apk`. Each release also lists a SHA-256 for every file.
   From 1.10.3 the APKs are built by GitHub Actions from the tagged source; check that with
-  `gh attestation verify <file>.apk -R aleixrodriala/newtube`.
+  `gh attestation verify <file>.apk -R binolus/PocketTube`.
   PocketTube's key is not SmartTube's, so neither app can update the other.
 - **Distributed on GitHub**, not on Google Play.
 
@@ -224,14 +222,13 @@ fork of SmartTube, worth comparing. The two are separate projects. One differenc
 
 Up to 1.10.2 the APKs were built on the maintainer's computer. From 1.10.3 they're built by
 GitHub Actions from the tagged source, and each file has a build attestation you can check with
-`gh attestation verify <file>.apk -R aleixrodriala/newtube`. The builds aren't reproducible yet. Check the signing
+`gh attestation verify <file>.apk -R binolus/PocketTube`. The builds aren't reproducible yet. Check the signing
 certificate against the fingerprint under [Download](#download), and each file against the
 SHA-256 in its release notes. Every release is tagged, so you can read the exact source.
 The app has no analytics, no crash reporting and no ad SDKs, and the developer receives nothing.
 It talks to YouTube (which sees what you watch, as it would anywhere), to the community services
 you can switch off (SponsorBlock, DeArrow, Return YouTube Dislike), and to GitHub. Details are
-in [PRIVACY.md](PRIVACY.md). Every check, with links, is also on the website under
-[Trust and verification](https://newtube.org/#trust).
+in [PRIVACY.md](PRIVACY.md).
 
 </details>
 
@@ -259,7 +256,7 @@ something back, [support SmartTube](https://github.com/yuliskov/SmartTube#donati
 <summary><b>A video won't play. What now?</b></summary>
 
 YouTube sometimes refuses a video or an account. PocketTube retries through other routes, but not
-every video comes back. If one keeps failing, [open an issue](https://github.com/aleixrodriala/newtube/issues/new/choose)
+every video comes back. If one keeps failing, [open an issue](https://github.com/binolus/PocketTube/issues/new/choose)
 with the video link and your PocketTube version.
 
 </details>
@@ -278,16 +275,14 @@ SmartTube's original README is kept at [docs/UPSTREAM_README_SmartTube.md](docs/
 
 ## Translate
 
-PocketTube's phone screens are in English and Spanish so far. You can translate them in your browser
-on **[Weblate](https://hosted.weblate.org/projects/newtube/)**, with no coding and no GitHub
-account needed. The
-settings and messages inherited from SmartTube already exist in about 45 languages and just need
-their gaps filled. Weblate sends the translations here as pull requests, and each one ships in the
-next release. How it works and what to translate first: [TRANSLATING.md](TRANSLATING.md).
+PocketTube's phone screens are in English and Spanish so far. Translations are welcome as pull
+requests: the strings live in `smarttubetv/src/stmobile/res/values-*/strings_mobile.xml` and
+`common/src/main/res/values-*/strings.xml`, no coding needed. The settings and messages inherited
+from SmartTube already exist in about 45 languages and just need their gaps filled. How it works
+and what to translate first: [TRANSLATING.md](TRANSLATING.md).
 
 ## Building and contributing
 
-New releases, help and ideas are on the [PocketTube Discord](https://discord.gg/xu3v6euSHq).
 Issues and pull requests are welcome. Build instructions are in [docs/BUILDING.md](docs/BUILDING.md).
 The [changelog](CHANGELOG.md) covers every release, with a
 [Spanish edition](CHANGELOG.es.md) for the testers.
@@ -295,16 +290,6 @@ The [changelog](CHANGELOG.md) covers every release, with a
 ## License
 
 [MIT](LICENSE), the same as SmartTube. © yuliskov (SmartTube) and PocketTube contributors.
-
-## Star history
-
-<a href="https://www.star-history.com/#aleixrodriala/newtube&Date">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=aleixrodriala/newtube&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=aleixrodriala/newtube&type=Date">
-    <img alt="PocketTube's GitHub stars over time" src="https://api.star-history.com/svg?repos=aleixrodriala/newtube&type=Date" width="100%">
-  </picture>
-</a>
 
 ---
 

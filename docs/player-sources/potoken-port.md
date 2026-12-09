@@ -110,7 +110,7 @@ Line numbers are for `16e67076` (fork) or `476357b4` (upstream).
 - **Parse** (`JavaScriptUtil.kt:15-52`): if element 1 is a string it is base64-decoded and each byte gets +97 ("descramble"). Then:
   - `[0]` messageId, `[1]` inline interpreter JS, `[2]` trusted URL, `[3]` interpreterHash, `[4]` program, `[5]` globalName, `[7]` clientExperimentsStateBlob.
 - **What it lacks:** no youtube.com page is involved, so there is no `ytcfg` and no `EVENT_ID` [code].
-- **Measured** [log] `~/projects/newtube-launch/issue5/emu_fixed.log` 17:47:58: `POST …/jnn/v1/Create` 200 in 223 ms (26-byte body).
+- **Measured** [log] `~/projects/pockettube-launch/issue5/emu_fixed.log` 17:47:58: `POST …/jnn/v1/Create` 200 in 223 ms (26-byte body).
 
 ### 1.4 Program and interpreter
 

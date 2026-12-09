@@ -112,7 +112,7 @@ def _load_file(path: pathlib.Path):
     return data.get('defaults') or {}, data.get('variants') or [], data.get('axes') or {}
 
 
-SEED_FIRST = ('newtube.yaml', 'ytdlp.yaml')
+SEED_FIRST = ('pockettube.yaml', 'ytdlp.yaml')
 
 
 def _dir_files(d: pathlib.Path):

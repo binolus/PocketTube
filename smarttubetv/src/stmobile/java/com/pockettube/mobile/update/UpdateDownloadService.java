@@ -30,7 +30,7 @@ import com.pockettube.mobile.ui.update.MobileUpdateActivity;
  */
 public class UpdateDownloadService extends Service implements AppUpdates.Listener {
     private static final String TAG = "UpdateDownloadService";
-    private static final String CHANNEL_ID = "newtube_updates";
+    private static final String CHANNEL_ID = "pockettube_updates";
     private static final int PROGRESS_NOTIFICATION_ID = 0x4E5501;
     private static final int READY_NOTIFICATION_ID = 0x4E5502;
     private static final String ACTION_CANCEL = "com.pockettube.mobile.update.CANCEL";

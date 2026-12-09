@@ -19,7 +19,7 @@ import com.liskovsoft.youtubeapi.innertube.ytcfg.EmbedIdentityPersistence;
  * never blocks ({@code apply}).</p>
  */
 public final class EmbedIdentityPrefsStore implements EmbedIdentityPersistence.Store {
-    private static final String PREFS = "newtube_player_routes";
+    private static final String PREFS = "pockettube_player_routes";
     private static final String KEY = "embed_identity";
 
     private final Context mContext;

@@ -152,7 +152,7 @@ deduplication, network replacement, stale completion and bounded capacity.
 An isolated control retaining permanent suppression fails its regression;
 the repaired implementation passes.
 
-Private evidence is under `/tmp/newtube-startup-20260907`; the preconnect
-regression proof is under `/tmp/newtube-preconnect-proof`. Sanitized per-arm
+Private evidence is under `/tmp/pockettube-startup-20260907`; the preconnect
+regression proof is under `/tmp/pockettube-preconnect-proof`. Sanitized per-arm
 logs, `transport-matrix.md` and `init-range-metrics.json` retain the comparison.
 Raw device logs contain temporary signed URLs and must not be published.

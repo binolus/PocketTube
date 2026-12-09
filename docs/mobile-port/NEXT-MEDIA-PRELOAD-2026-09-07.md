@@ -90,7 +90,7 @@ playback reached position **10,323 ms** with **109 decoded frames** and **zero e
 Explicit quality pinning preserved the override and read **zero speculative bytes**.
 
 Private final evidence:
-`/tmp/newtube-pixel-startup-abr-20260907-hFM2tk/preload-final-instrumentation.txt`.
+`/tmp/pockettube-pixel-startup-abr-20260907-hFM2tk/preload-final-instrumentation.txt`.
 The earlier `577f` hardware run is superseded by this final-build check.
 
 An ordinary generated-DASH autoplay check was also attempted on final debug `420478…`, with
@@ -108,7 +108,7 @@ This attempt demonstrates speculative-error cancellation and continued ordinary 
 **does not pass real-network preload readiness/handoff acceptance** or establish an autoplay
 TTFF improvement. The production gate remains off. All 19 recorded controls were restored,
 the phone was released with Browse foreground, and no app data was cleared. Private evidence:
-`/tmp/newtube-pixel-startup-abr-20260907-hFM2tk/final-autoplay-acceptance`.
+`/tmp/pockettube-pixel-startup-abr-20260907-hFM2tk/final-autoplay-acceptance`.
 
 Do not promote the default based only on offline unit and hardware tests. The following
 ordinary Pixel checks remain required:

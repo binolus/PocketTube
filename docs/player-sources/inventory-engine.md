@@ -134,7 +134,7 @@ Where the visitor is chosen: `VideoInfoApiHelper.java:36-39,53-63`. It goes into
 Signature and n-transform:
 - Both are data-driven, not decided per client. `VideoInfoServiceBase.decipherFormats` (`:135-178`) collects every format's `s` (signatureCipher) and `n` and solves them with the V8/EJS solver on the **TV player JS** (the playerUrl comes from `youtube.com/tv`). The `player-sig` NetPath line reports distinct/non-null counts per open.
 - **Needs no JS player:** VISIONOS, ANDROID_VR, ANDROID, IOS. This comes from the comments at `Constants.kt:100-105` and `VIS:46-47`, and from yt-dlp's `REQUIRE_JS_PLAYER=False` for these clients.
-- **Ciphered (signature and n):** TV_TIZEN (`AC:97`, "~0.2-0.6 s signature solve"), TV_DOWNGRADED and TVHTML5_SIMPLY ("22 ciphered formats", `AC:111-112`, HANDOFF §26). WEB_EMBED answered with signatureCipher on `dQw4w9WgXcQ` (`~/projects/newtube-launch/issue5/findings.md`).
+- **Ciphered (signature and n):** TV_TIZEN (`AC:97`, "~0.2-0.6 s signature solve"), TV_DOWNGRADED and TVHTML5_SIMPLY ("22 ciphered formats", `AC:111-112`, HANDOFF §26). WEB_EMBED answered with signatureCipher on `dQw4w9WgXcQ` (`~/projects/pockettube-launch/issue5/findings.md`).
 - **WEB_EMBED, `_WB5hh7WOb4` family:** direct URLs with `n` only, `player-sig … n=3/26 s=0/0` (Pixel, 2026-09-28).
 - **Every client still asks for `signatureTimestamp`.** So even token-free and cipher-free clients depend on the player JS having been fetched and parsed. When sts is unknown the body carries `-1` (test `QueryBuilderTimestampTest.missingOrInvalidCachedTimestampRetainsPreviousSentinelWithoutCrashing`).
 
@@ -559,7 +559,7 @@ All are `adb shell setprop` values. Most are read at process start, so force-sto
 
 ### 5.2 NetPath lines to parse
 
-All lines use tag `NetPath`, via `android.util.Log`, so they are present in release builds too, except `load[…]`. Real examples come from `~/projects/newtube-launch/issue5/pixel/b-kids2-lte.log` (benchmark build type, `-PsideBySide`, 2026-09-28).
+All lines use tag `NetPath`, via `android.util.Log`, so they are present in release builds too, except `load[…]`. Real examples come from `~/projects/pockettube-launch/issue5/pixel/b-kids2-lte.log` (benchmark build type, `-PsideBySide`, 2026-09-28).
 
 There is **no line called `player-outcome`**. The per-client outcome line is `player-result`.
 

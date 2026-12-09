@@ -61,7 +61,7 @@ public final class ThemeMode {
     public static final int LIGHT = 1;
     public static final int DARK = 2;
 
-    private static final String PREFS = "newtube_theme";
+    private static final String PREFS = "pockettube_theme";
     private static final String KEY_MODE = "mode";
     private static final String KEY_PURE_BLACK = "pure_black";
 

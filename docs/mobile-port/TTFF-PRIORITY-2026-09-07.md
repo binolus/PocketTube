@@ -173,7 +173,7 @@ with no first frame. The screen still displayed the explicit bot-check reason;
 no pinned task was present. No subsequent playback requests were initiated by
 the test. Real-video end-to-end acceptance remains blocked, not passed.
 
-Follow-up artifacts: `/tmp/newtube-existing-session-20260907-WKwsic`, containing
+Follow-up artifacts: `/tmp/pockettube-existing-session-20260907-WKwsic`, containing
 the build/test log, sanitized availability capture/results and denial screenshot.
 The narrow runtime patch and new tests are uncommitted in `MediaServiceCore`;
 no submodule branch was changed and no commits or pushes were made.
@@ -217,7 +217,7 @@ not only advancing audio position. The fixture's reproduction command is in
 `smarttubetv/src/debug/assets/README.md`; debug assets/activity are not release
 features. Do not benchmark other connected devices implicitly.
 
-Private evidence: `/tmp/newtube-ttff-priority-20260907-hsSv9w`: `fixture-*.txt`,
+Private evidence: `/tmp/pockettube-ttff-priority-20260907-hsSv9w`: `fixture-*.txt`,
 `availability`, `final-availability`, `explicit-retry*.log`,
 `infrastructure-observed.log`, local-fixture screenshot, and build/test logs.
 No account/cache contents were cleared or exported.

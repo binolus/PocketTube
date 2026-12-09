@@ -123,7 +123,7 @@ app UID received 3,848,702 bytes. The slow first media transfer is now a larger
 part of startup than in the 1500 kbit/s case.
 
 Private sanitized logs, JSON results, per-host proxy counters/timelines, and
-screenshots: `/tmp/newtube-pixel-network-20260907-os5xFV`.
+screenshots: `/tmp/pockettube-pixel-network-20260907-os5xFV`.
 
 ## Parser candidate and outage follow-up
 
@@ -135,7 +135,7 @@ passed **175 tests in 26 suites, with zero skips, failures, or errors**. Debug a
 release builds passed.
 
 The immutable debug APK is
-`/tmp/newtube-ttff-upstream-20260907-WL5QR2/parser-debug.apk`, SHA-256
+`/tmp/pockettube-ttff-upstream-20260907-WL5QR2/parser-debug.apk`, SHA-256
 `88c4e8a365b863b21a1f75956dc45d3fa67308376942e15328f21a250e95dbec`.
 It was installed in place at 22:24:27 and its device hash matched. The release
 artifact is `parser-release.apk` in the same private directory, SHA-256

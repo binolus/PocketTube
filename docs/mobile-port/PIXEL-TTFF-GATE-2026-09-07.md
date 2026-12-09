@@ -67,7 +67,7 @@ at the app UID, including API/artwork traffic and forward-buffer downloads.
 ## Evidence and device handoff
 
 Private sanitized evidence is under
-`/tmp/newtube-pixel-ttff-baseline-20260907-ChOBBw`: the four `cellular-*-[ab]`
+`/tmp/pockettube-pixel-ttff-baseline-20260907-ChOBBw`: the four `cellular-*-[ab]`
 directories, `cellular-500-u-vna`, `cellular-500-yi0`, their `results.json` and
 `playback.log`, and `cellular-250-b.png`. Earlier `normal-cold` and
 `normal-unlocked` captures are excluded: the first ran while the phone was

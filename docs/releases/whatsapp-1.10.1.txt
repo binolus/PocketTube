@@ -38,7 +38,7 @@ La primera vez que tu operador se atasca, ese vídeo aún tarda unos 7-8 s mient
 Adjunto el APK firmado para ARM64, como siempre. Android 7 o superior. Instálalo encima del anterior, sin desinstalar ni borrar datos.
 
 Novedades completas:
-https://github.com/aleixrodriala/newtube/blob/main/CHANGELOG.es.md
+https://github.com/binolus/PocketTube/blob/main/CHANGELOG.es.md
 
 —¿Oiga? ¿Sigue ahí? Pues nada, que ya está. Que lo instalen.
 

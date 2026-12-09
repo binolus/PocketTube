@@ -31,7 +31,7 @@ import com.pockettube.mobile.ui.common.MobileActivity;
  */
 public class MobileSettingsActivity extends MobileActivity {
     /** Open straight on this page (e.g. Captions from the player), with the top level behind it. */
-    public static final String EXTRA_PAGE = "newtube:settings_page";
+    public static final String EXTRA_PAGE = "pockettube:settings_page";
 
     public static Intent intent(@NonNull Context context, @Nullable String pageId) {
         Intent intent = new Intent(context, MobileSettingsActivity.class);

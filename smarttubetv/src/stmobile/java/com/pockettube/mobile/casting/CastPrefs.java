@@ -23,7 +23,7 @@ import java.util.List;
  */
 public final class CastPrefs {
 
-    private static final String PREFS_NAME = "newtube_cast";
+    private static final String PREFS_NAME = "pockettube_cast";
     private static final String KEY_PAIRED_SCREENS = "paired_screens";
     private static final String KEY_RECEIVER_APP_PREFIX = "receiver_app:";
     private static final String FIELD_SEP = "\u0001";

@@ -11,7 +11,7 @@ import java.util.Map;
  * previous video's end-of-play ping is still on the wire (/player sync + two tracking calls; seconds
  * on mobile data) when the next video's first ping fires, so that one was dropped - and with no
  * pause or seek in a PiP window, nothing else saved the video until a 3-minute tick. A process
- * killed before then left it out of History (upstream newtube issue #187).
+ * killed before then left it out of History (upstream pockettube issue #187).
  *
  * <p>Now a ping that arrives while one runs waits, keyed by video: a newer ping for the same video
  * replaces its waiting one (the later position wins), pings for other videos keep their order.

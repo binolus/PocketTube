@@ -6,9 +6,9 @@ a rival got roasted on r/fossdroid for reading AI-generated, so nothing here sha
 
 > **Before posting anything: fill the URL tokens.** Every file uses literal placeholders because
 > the repo isn't pushed yet. Once it's live, find-and-replace across this folder:
-> - `{{REPO_URL}}` → `https://github.com/OWNER/newtube` (real owner/name)
-> - `{{RELEASES_URL}}` → `https://github.com/OWNER/newtube/releases/latest`
-> - `{{SITE_URL}}` → `https://newtube.app`
+> - `{{REPO_URL}}` → `https://github.com/OWNER/pockettube` (real owner/name)
+> - `{{RELEASES_URL}}` → `https://github.com/OWNER/pockettube/releases/latest`
+> - `{{SITE_URL}}` → `https://pockettube.app`
 >
 > Sanity check after replacing: `grep -rn "{{" docs/gtm/content/` should return nothing.
 > Never link a bare `.apk` where a store/Release is expected — always the **Releases page**.

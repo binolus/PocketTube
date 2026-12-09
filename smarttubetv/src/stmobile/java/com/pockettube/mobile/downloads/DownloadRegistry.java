@@ -51,7 +51,7 @@ public final class DownloadRegistry {
     private final List<DownloadItem> mItems = new ArrayList<>();
     private final List<Listener> mListeners = new CopyOnWriteArrayList<>();
     private final ExecutorService mWriter = Executors.newSingleThreadExecutor(r -> {
-        Thread t = new Thread(r, "newtube-downloads-registry");
+        Thread t = new Thread(r, "pockettube-downloads-registry");
         t.setDaemon(true);
         return t;
     });

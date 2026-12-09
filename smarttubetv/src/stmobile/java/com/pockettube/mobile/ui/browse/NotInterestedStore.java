@@ -15,7 +15,7 @@ import java.util.LinkedHashSet;
  */
 final class NotInterestedStore {
 
-    private static final String PREFS_NAME = "newtube_not_interested";
+    private static final String PREFS_NAME = "pockettube_not_interested";
     private static final String KEY_VIDEO_IDS = "video_ids";
     static final int MAX_ENTRIES = 500;
 

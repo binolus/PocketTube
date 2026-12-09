@@ -13,7 +13,7 @@ is the phone stage.
 harness/
   netbench                  entry point (python3)
   nb/                       the harness (net, identity, playerjs, innertube, media, classify, runner, report)
-  variants/newtube.yaml     nt-*    PocketTube's current request per AppClient (+ supportXhr/IOS/GEO siblings)
+  variants/pockettube.yaml     nt-*    PocketTube's current request per AppClient (+ supportXhr/IOS/GEO siblings)
   variants/ytdlp.yaml       ytdlp-* GENERATED from the yt-dlp checkout (tools/gen_ytdlp_variants.py)
   variants/examples.yaml    x-*     README examples and single-change experiments
   variants/astra.yaml       x-*     compatibility arms from ../novel/astra.md (cookie-free control)

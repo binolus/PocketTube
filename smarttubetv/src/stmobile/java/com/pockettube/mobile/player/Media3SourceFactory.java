@@ -195,7 +195,7 @@ public class Media3SourceFactory {
     // on network replacement and now finds a seed learned on the same class of link. Values remain
     // clamped; corrupt/pathological prefs fall back to media3's country x network-type table.
     /** Package-private: MediaPathRouting keeps its verdicts in the same (already loaded) file. */
-    static final String NETWORK_PREFS_NAME = "newtube_network";
+    static final String NETWORK_PREFS_NAME = "pockettube_network";
     /** Read once as a migration source for installs that predate per-network seeds. */
     private static final String KEY_BITRATE_ESTIMATE = "bw_estimate_bps";
     private static final String KEY_BITRATE_ESTIMATE_PREFIX = "bw_estimate_bps_net_";

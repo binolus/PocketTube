@@ -107,6 +107,6 @@ of the map that was empty.
 
 - Where the form expects a download, use the GitHub **Releases** page
   ({{REPO_URL}}/releases/latest), not a bare `.apk` URL.
-- Fill URL tokens once the repo is public: {{REPO_URL}} → github.com/OWNER/newtube,
-  {{SITE_URL}} → newtube.app.
+- Fill URL tokens once the repo is public: {{REPO_URL}} → github.com/OWNER/pockettube,
+  {{SITE_URL}} → pockettube.app.
 - SmartTube upstream credit: https://github.com/yuliskov/SmartTube

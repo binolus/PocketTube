@@ -18,7 +18,7 @@ screen in `ui/settings/`: a new setting is a row there (design and per-row audit
 `docs/settings/`), never a row in the TV `*SettingsPresenter`s, which Settings no longer opens. GTM: `docs/gtm/` is the archived July plan (its copy breaks the current rules); the live launch plan lives outside the repo.
 
 ## Repos & commit order
-- Main: `origin` = github.com/aleixrodriala/newtube, branch `main`.
+- Main: `origin` = github.com/binolus/PocketTube, branch `main`.
 - Submodules `MediaServiceCore` and `SharedModules` are **our forks**:
   `origin` = aleixrodriala/<name> (HTTPS — SSH keys are not set up on this
   Mac), `upstream` = yuliskov/<name>, branch `master`. Commit INSIDE the

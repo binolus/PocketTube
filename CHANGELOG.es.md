@@ -40,7 +40,7 @@ Inicio y Suscripciones.
   Con los controles ocultos, el segundo toque los volvía a esconder.
 - **Traducciones:** el rumano ya cubre casi todas las pantallas propias de la
   app, gracias a quienes traducen en
-  [Weblate](https://hosted.weblate.org/projects/newtube/).
+  [Weblate](https://hosted.weblate.org/projects/pockettube/).
 
 ## 1.16.2 — 19-10-2026 — Edición Dani Rovira
 
@@ -115,7 +115,7 @@ puro, los vídeos verticales de pie y un minuto que ya no tartamudea.
   más fiabilidad (arreglos de SmartTube).
 - **Traducciones:** las pantallas propias de la app ya están en ruso y chino
   simplificado, y a medias en rumano, gracias a quienes traducen en
-  [Weblate](https://hosted.weblate.org/projects/newtube/).
+  [Weblate](https://hosted.weblate.org/projects/pockettube/).
 
 ## 1.15.3 — 13-10-2026 — Edición Berto Romero
 
@@ -129,7 +129,7 @@ una versión que no vas a notar: un cambio de compilación camino de F-Droid.
   propia del código Cronet de media3, así que la app ya no lleva una
   biblioteca que declara Google Play Services. No cambia nada en cómo cargan
   los vídeos.
-- **Las traducciones están abiertas en [Weblate](https://hosted.weblate.org/projects/newtube/).**
+- **Las traducciones están abiertas en [Weblate](https://hosted.weblate.org/projects/pockettube/).**
 
 ## 1.15.2 — 13-10-2026 — Edición Joaquín Reyes
 
@@ -297,7 +297,7 @@ progreso como la de YouTube.
   arriba al momento. Tus comentarios tienen un menú ⋮ con Eliminar, previa
   confirmación. Un comentario a medias te espera hasta que cambias de vídeo, y
   si falla la publicación la app dice por qué y conserva el texto.
-- **Capítulos** ([#13](https://github.com/aleixrodriala/newtube/issues/13)).
+- **Capítulos** ([#13](https://github.com/binolus/PocketTube/issues/13)).
   Los capítulos de un vídeo aparecen en la barra de progreso como pequeños
   cortes, y el nombre del capítulo actual va detrás del tiempo («1:10 /
   4:26:52 · Introducción ›»). Tócalo para ver la lista completa con un
@@ -331,7 +331,7 @@ acaba y adiós a los Shorts.
 
 ### Nuevo
 
-- **Tema claro** ([#8](https://github.com/aleixrodriala/newtube/issues/8)).
+- **Tema claro** ([#8](https://github.com/binolus/PocketTube/issues/8)).
   Ajustes → Interfaz de usuario → Tema: Predeterminado del sistema, Claro u
   Oscuro. El reproductor sigue oscuro en los dos, como el de YouTube. Las
   instalaciones nuevas siguen al sistema; al actualizar desde una versión
@@ -345,7 +345,7 @@ acaba y adiós a los Shorts.
   cerrarlo, arrástralo hacia abajo o pulsa Atrás.
 - **«No me interesa» y «No recomendar canal»** vuelven al menú de las
   tarjetas de Inicio con la sesión iniciada
-  ([#1](https://github.com/aleixrodriala/newtube/issues/1)). La tarjeta sale
+  ([#1](https://github.com/binolus/PocketTube/issues/1)). La tarjeta sale
   de Inicio cuando YouTube lo acepta; si no, un mensaje lo dice y la tarjeta
   se queda.
 - **La pista de audio, en su propia fila.** En los vídeos en más de un idioma
@@ -438,7 +438,7 @@ sola hoja.
   segundo en los móviles (unos segundos en los emuladores, más lentos), a veces
   repitió unos segundos, y siguió.
 - **Los vídeos para niños se reproducen.** Paraban con «Unknown source error»
-  ([#5](https://github.com/aleixrodriala/newtube/issues/5)): el servicio de
+  ([#5](https://github.com/binolus/PocketTube/issues/5)): el servicio de
   YouTube al que PocketTube pregunta primero los rechaza, y los siguientes también,
   o retenían el vídeo por su anuncio previo y se rendían. Ahora PocketTube pregunta,
   en un orden medido en móviles reales, al que sí los sirve, y espera el anuncio
@@ -462,7 +462,7 @@ sola hoja.
   (películas, 2,35:1) los controles a pantalla completa oscurecían solo una
   franja 16:9, con bordes marcados sobre la imagen, y el minirreproductor
   estiraba el vídeo a su tarjeta
-  ([#9](https://github.com/aleixrodriala/newtube/issues/9)). Ahora el
+  ([#9](https://github.com/binolus/PocketTube/issues/9)). Ahora el
   oscurecido cubre todo el vídeo, los controles no quedan bajo la cámara y el
   minirreproductor muestra el vídeo con su forma.
 
@@ -519,7 +519,7 @@ actualizaciones» funciona.
   sigue los dos (las etiquetas de las pestañas, solo el tamaño de pantalla, una
   regla de Material), y Ajustes → Interfaz de usuario → Escala de interfaz
   amplía todo por encima
-  ([#3](https://github.com/aleixrodriala/newtube/issues/3)). Con los ajustes por
+  ([#3](https://github.com/binolus/PocketTube/issues/3)). Con los ajustes por
   defecto, la barra superior, las pestañas y los menús salen algo más grandes
   que antes (un 4% en un Pixel 9, un 18% en un móvil de pruebas con botones de
   navegación), del mismo tamaño que en las demás apps. Si habías subido la
@@ -528,14 +528,14 @@ actualizaciones» funciona.
 - **Buscar actualizaciones funciona.** Ajustes → Acerca de → Buscar
   actualizaciones buscaba un archivo que las versiones de PocketTube no publicaban,
   y fallaba con «Value Not of type java.lang.String»
-  ([#4](https://github.com/aleixrodriala/newtube/issues/4)). Ahora cada versión
+  ([#4](https://github.com/binolus/PocketTube/issues/4)). Ahora cada versión
   lo lleva, la 1.10.2 y la 1.10.3 también pueden actualizarse desde la app, y si
   la búsqueda falla lo dice con palabras normales.
 
 ### Sigue limitado
 
 - **Algunos vídeos para niños siguen parando con «Unknown source error»**
-  ([#5](https://github.com/aleixrodriala/newtube/issues/5)). Ya sabemos por qué
+  ([#5](https://github.com/binolus/PocketTube/issues/5)). Ya sabemos por qué
   y cómo reproducirlos, y lo estamos midiendo en móviles reales antes de
   publicarlo.
 
@@ -564,7 +564,7 @@ GitHub.
 - **Los ajustes no pierden el sitio.** Marcar una casilla o elegir una opción a
   media página ya no te devuelve arriba del todo, y al volver de una subpágina
   regresas a donde estabas
-  ([#2](https://github.com/aleixrodriala/newtube/issues/2)).
+  ([#2](https://github.com/binolus/PocketTube/issues/2)).
 - **Android antiguos.** En móviles con una versión anterior a Android 10, una
   clase que solo existe desde Android 10 podía impedir que PocketTube obtuviera el
   token que pide YouTube, y entonces todos los vídeos fallaban con «Can't get
@@ -577,7 +577,7 @@ GitHub.
 
 - **Los APK se compilan en los servidores de GitHub** a partir del código de la
   etiqueta, con una atestación de compilación para cada archivo: `gh attestation
-  verify <archivo>.apk -R aleixrodriala/newtube`. Además pesan unos 20 MB menos,
+  verify <archivo>.apk -R binolus/PocketTube`. Además pesan unos 20 MB menos,
   porque la biblioteca del motor de JavaScript ya no lleva sus símbolos de
   depuración.
 

@@ -63,7 +63,7 @@ abstract class GenerateSabrNotices extends DefaultTask {
     @TaskAction void generate() {
         files.copy {
             from(notices)
-            into(outputDirectory.dir('newtube-sabr-legal'))
+            into(outputDirectory.dir('pockettube-sabr-legal'))
         }
     }
 }

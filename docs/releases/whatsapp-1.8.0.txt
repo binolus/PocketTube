@@ -33,7 +33,7 @@ YouTube todavía puede rechazar vídeos o cuentas; no prometemos curar todos los
 Adjunto el APK firmado para móviles ARM64, como la vez anterior. Android 7 o superior. Instálalo encima del anterior, sin desinstalar ni borrar datos.
 
 Novedades completas:
-https://github.com/aleixrodriala/newtube/blob/main/CHANGELOG.es.md
+https://github.com/binolus/PocketTube/blob/main/CHANGELOG.es.md
 
 Actualicen ustedes.
 Yo espero.

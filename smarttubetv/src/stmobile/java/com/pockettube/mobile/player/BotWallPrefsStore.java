@@ -20,7 +20,7 @@ import com.liskovsoft.youtubeapi.videoinfo.V2.VideoInfoService;
  * {@link #save} only ever runs after that and never blocks ({@code apply}).</p>
  */
 public final class BotWallPrefsStore implements VideoInfoService.BotWallStore {
-    private static final String PREFS = "newtube_player_routes";
+    private static final String PREFS = "pockettube_player_routes";
     private static final String KEY = "bot_wall";
 
     private final Context mContext;

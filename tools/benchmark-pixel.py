@@ -140,7 +140,7 @@ def main():
                 if not rules or any('BenchmarkPlaybackActivity' in rule for rule in rules):
                     raise RuntimeError('Generated profile is empty or contains fixture-only classes')
                 app_methods = sum('->' in rule and re.search(
-                    r'Lcom/(?:newtube/mobile|liskovsoft/(?:smartyoutubetv2/common|googlecommon|youtubeapi))/',
+                    r'Lcom/(?:pockettube/mobile|liskovsoft/(?:smartyoutubetv2/common|googlecommon|youtubeapi))/',
                     rule) is not None for rule in rules)
                 if app_methods == 0:
                     raise RuntimeError('Generated profile contains no app-specific methods')

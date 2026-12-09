@@ -15,7 +15,7 @@ import android.content.SharedPreferences;
  */
 public final class PlayerGesturePrefs {
 
-    private static final String PREFS_NAME = "newtube_gestures";
+    private static final String PREFS_NAME = "pockettube_gestures";
     private static final String KEY_LEVEL_SWIPES = "level_swipes";
     private static final String KEY_SEEK_SWIPE = "seek_swipe";
 

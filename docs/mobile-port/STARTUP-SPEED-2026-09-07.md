@@ -115,8 +115,8 @@ The new harness tests mock every subprocess and cover preflight rejection plus c
 success, failure and timeout without issuing any real device command.
 
 Private build/test evidence is retained in
-`/tmp/newtube-startup-preload-20260907-0vb4Ic/`; Pixel evidence is in
-`/tmp/newtube-pixel-startup-abr-20260907-hFM2tk/`. The network-measured candidate is
+`/tmp/pockettube-startup-preload-20260907-0vb4Ic/`; Pixel evidence is in
+`/tmp/pockettube-pixel-startup-abr-20260907-hFM2tk/`. The network-measured candidate is
 `11626d61c30f2ad616d1b26a6fc7463b7650e1a584cac20074a2d7e40b97482a`.
 The subsequent offline-preload debug APK is
 `577fcd6e7b0b1231413ed001948608cbde42e055ce77effcbca79dd228f07943`.

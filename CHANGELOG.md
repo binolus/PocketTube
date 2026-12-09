@@ -38,7 +38,7 @@ Subscriptions.
   the controls were hidden, the second tap hid them again instead.
 - **Translations:** Romanian now covers almost all of the app's own screens,
   thanks to the translators on
-  [Weblate](https://hosted.weblate.org/projects/newtube/).
+  [Weblate](https://hosted.weblate.org/projects/pockettube/).
 
 ## 1.16.2 — 2026-10-19 — Dani Rovira Edition
 
@@ -107,7 +107,7 @@ vertical videos and a minute that no longer stutters.
   (fixes from SmartTube upstream).
 - **Translations:** the app's own screens are now in Russian and
   Simplified Chinese, and half in Romanian, thanks to the translators on
-  [Weblate](https://hosted.weblate.org/projects/newtube/).
+  [Weblate](https://hosted.weblate.org/projects/pockettube/).
 
 ## 1.15.3 — 2026-10-13 — Berto Romero Edition
 
@@ -120,7 +120,7 @@ for a release you won't notice: a build change on the way to F-Droid.
   built-in Cronet engine (HTTP/3 and HTTP/2), now through PocketTube's own copy
   of media3's Cronet code, so the app no longer carries a library that
   declares Google Play Services. Nothing changes in how videos load.
-- **Translations are open on [Weblate](https://hosted.weblate.org/projects/newtube/).**
+- **Translations are open on [Weblate](https://hosted.weblate.org/projects/pockettube/).**
 
 ## 1.15.2 — 2026-10-13 — Joaquín Reyes Edition
 
@@ -280,7 +280,7 @@ video's chapters, hold the video for 2x, and a seek bar like YouTube's.
   away. Your own comments get a ⋮ menu with Delete, after a confirmation. A
   half-written comment waits for you until you change videos, and if posting
   fails the app says why and keeps your text.
-- **Chapters** ([#13](https://github.com/aleixrodriala/newtube/issues/13)).
+- **Chapters** ([#13](https://github.com/binolus/PocketTube/issues/13)).
   A video's chapters show on the seek bar as small gaps, and the current
   chapter's name sits after the time ("1:10 / 4:26:52 · Introduction ›"). Tap
   it for the full list with a frame of each chapter, then tap a chapter to
@@ -314,7 +314,7 @@ loading, and no more Shorts.
 
 ### New
 
-- **Light theme** ([#8](https://github.com/aleixrodriala/newtube/issues/8)).
+- **Light theme** ([#8](https://github.com/binolus/PocketTube/issues/8)).
   Settings → User interface → Theme: System default, Light or Dark. The
   player stays dark in both, like YouTube's. New installs follow the system;
   an update from an earlier version keeps the dark theme until you change it.
@@ -326,7 +326,7 @@ loading, and no more Shorts.
   the panel down or press Back to close it.
 - **"Not interested" and "Don't recommend channel"** are back in the menu of
   Home cards when you're signed in
-  ([#1](https://github.com/aleixrodriala/newtube/issues/1)). The card leaves
+  ([#1](https://github.com/binolus/PocketTube/issues/1)). The card leaves
   Home once YouTube takes it; if YouTube doesn't, a message says so and the
   card stays.
 - **Audio track, in its own row.** On videos in more than one language
@@ -415,7 +415,7 @@ sooner, and updates come in one sheet.
   two phones: the video paused for about a second on the phones (a few seconds
   on the slower emulators), sometimes repeated a few seconds, and played on.
 - **Made-for-kids videos play.** They stopped with "Unknown source error"
-  ([#5](https://github.com/aleixrodriala/newtube/issues/5)): the YouTube
+  ([#5](https://github.com/binolus/PocketTube/issues/5)): the YouTube
   service PocketTube asks first refuses them, and what it tried next was refused
   too, or held the video for its pre-roll ad and gave up. PocketTube now asks, in
   an order measured on real phones, the one that serves them, and waits out an
@@ -437,7 +437,7 @@ sooner, and updates come in one sheet.
 - **Wide videos fill the screen properly.** On videos wider than 16:9 (films,
   2.35:1) the fullscreen controls dimmed only a 16:9 strip, leaving hard edges
   across the picture, and the mini player stretched the video to its card
-  ([#9](https://github.com/aleixrodriala/newtube/issues/9)). The dimming now
+  ([#9](https://github.com/binolus/PocketTube/issues/9)). The dimming now
   covers the whole video, the controls stay clear of the camera cutout, and the
   mini player shows the video at its own shape.
 
@@ -491,21 +491,21 @@ follows the size you chose on your phone, and Check for updates works.
   feed. Now the rest of the app follows both (the tab labels only the display
   size, a Material rule), and Settings → User interface → UI scale zooms
   everything on top of them
-  ([#3](https://github.com/aleixrodriala/newtube/issues/3)). At default settings
+  ([#3](https://github.com/binolus/PocketTube/issues/3)). At default settings
   the top bar, tabs and menus come out a little larger than before (4% on a
   Pixel 9, 18% on a test phone with navigation buttons), the same size as in
   other apps. If you had raised UI
   scale to read more easily, try a lower value: it now enlarges the feed too.
 - **Check for updates works.** Settings → About → Check for updates looked for a
   file PocketTube's releases didn't publish, and failed with "Value Not of type
-  java.lang.String" ([#4](https://github.com/aleixrodriala/newtube/issues/4)).
+  java.lang.String" ([#4](https://github.com/binolus/PocketTube/issues/4)).
   Every release now carries it, 1.10.2 and 1.10.3 can update from the app too,
   and a failed check says so in plain words.
 
 ### Still limited
 
 - **Some made-for-kids videos still stop with "Unknown source error"**
-  ([#5](https://github.com/aleixrodriala/newtube/issues/5)). We found why and a
+  ([#5](https://github.com/binolus/PocketTube/issues/5)). We found why and a
   way to play them, and it is being measured on real phones before it ships.
 
 ## 1.10.3 — 2026-09-28 — Martes y Trece Edition
@@ -530,7 +530,7 @@ and the APKs are now built on GitHub's servers.
 - **Settings keep their place.** Ticking a box or picking an option halfway down
   a long settings page no longer throws you back to its top, and going back from
   a sub-page returns you to where you were
-  ([#2](https://github.com/aleixrodriala/newtube/issues/2)).
+  ([#2](https://github.com/binolus/PocketTube/issues/2)).
 - **Older Android versions.** On phones older than Android 10, a class that only
   exists from Android 10 on could stop PocketTube from getting the token YouTube
   asks for, and then every video failed with "Can't get video info" (seen by
@@ -543,7 +543,7 @@ and the APKs are now built on GitHub's servers.
 
 - **Release APKs are built on GitHub's servers** from the tagged source, with a
   build attestation for every file: `gh attestation verify <file>.apk -R
-  aleixrodriala/newtube`. They're also about 20 MB smaller, because the
+  binolus/PocketTube`. They're also about 20 MB smaller, because the
   JavaScript engine's library no longer ships with its debug symbols.
 
 ## 1.10.2 — 2026-09-28 — Tip y Coll Edition

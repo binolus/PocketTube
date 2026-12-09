@@ -4,7 +4,7 @@
 **Positioning (lead everywhere):** *"SmartTube, but for your Android phone."*
 
 Placeholders (documented in `website/README.md`; one `sed` fills them once the repo is pushed):
-`{{REPO_URL}}` = `https://github.com/OWNER/newtube` · `{{RELEASES_URL}}` = `{{REPO_URL}}/releases/latest` · `{{DOMAIN}}` = `https://newtube.app`
+`{{REPO_URL}}` = `https://github.com/OWNER/pockettube` · `{{RELEASES_URL}}` = `{{REPO_URL}}/releases/latest` · `{{DOMAIN}}` = `https://pockettube.app`
 
 ## Product truth (accurate — do not overclaim)
 - Open-source (**MIT**), ad-free YouTube client for Android **phones/tablets**; a touch-first fork of **SmartTube** (ad-free YouTube app for Android **TV**; MIT, © yuliskov). App is BUILT and available.

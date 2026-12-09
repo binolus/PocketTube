@@ -163,7 +163,7 @@ mStatsMapA:
             return f'Status: ok\nActivity: {PACKAGE}/com.example.Player\n'
 
         instance.open_video = open_video
-        with TemporaryDirectory(prefix='newtube-benchmark-test-') as output:
+        with TemporaryDirectory(prefix='pockettube-benchmark-test-') as output:
             instance.out = Path(output)
             with patch.object(benchmark.time, 'monotonic', clock.monotonic), \
                     patch.object(benchmark.time, 'sleep', clock.sleep), \

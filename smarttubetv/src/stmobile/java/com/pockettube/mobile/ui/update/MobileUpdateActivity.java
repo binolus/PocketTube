@@ -55,7 +55,7 @@ import java.util.List;
  * to find the button again. "What's new" after an update reuses the sheet.</p>
  */
 public class MobileUpdateActivity extends MobileActivity implements AppUpdates.Listener {
-    private static final String EXTRA_MODE = "newtube:update_mode";
+    private static final String EXTRA_MODE = "pockettube:update_mode";
     /** The You tab's update row: what is known (checks only when that is old). */
     private static final int MODE_UPDATE = 0;
     /** Check for updates: always asks the server. */
@@ -198,9 +198,9 @@ public class MobileUpdateActivity extends MobileActivity implements AppUpdates.L
         mSheet.show();
     }
 
-    private static final String STATE_INSTALL_WHEN_READY = "newtube:update_install_when_ready";
-    private static final String STATE_ASKING_PERMISSION = "newtube:update_asking_permission";
-    private static final String STATE_AWAITING_PERMISSION = "newtube:update_awaiting_permission";
+    private static final String STATE_INSTALL_WHEN_READY = "pockettube:update_install_when_ready";
+    private static final String STATE_ASKING_PERMISSION = "pockettube:update_asking_permission";
+    private static final String STATE_AWAITING_PERMISSION = "pockettube:update_awaiting_permission";
 
     @Override
     protected void onSaveInstanceState(@NonNull Bundle outState) {

@@ -19,11 +19,11 @@ public class CastPrefsTest {
     private Context context;
     @Before public void setUp() {
         context = RuntimeEnvironment.getApplication();
-        context.getSharedPreferences("newtube_cast", Context.MODE_PRIVATE).edit().clear().commit();
+        context.getSharedPreferences("pockettube_cast", Context.MODE_PRIVATE).edit().clear().commit();
     }
 
     @Test public void legacyDataSurvivesWithoutAnInventedAdFreeClaim() {
-        context.getSharedPreferences("newtube_cast", Context.MODE_PRIVATE).edit()
+        context.getSharedPreferences("pockettube_cast", Context.MODE_PRIVATE).edit()
                 .putString("paired_screens", "legacy\u0001SmartTube").commit();
         CastTarget target = CastPrefs.getPairedTargets(context).get(0);
         assertEquals("legacy", target.getScreen().getScreenId());

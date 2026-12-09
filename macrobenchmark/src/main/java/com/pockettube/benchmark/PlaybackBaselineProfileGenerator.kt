@@ -30,7 +30,7 @@ class PlaybackBaselineProfileGenerator {
             maxIterations = 5,
             stableIterations = 2,
             strictStability = true,
-            outputFilePrefix = "newtube-offline-playback",
+            outputFilePrefix = "pockettube-offline-playback",
             // A fixture's route is not the production launcher/deep-link journey.
             includeInStartupProfile = false,
             filterPredicate = FixtureWorkload::appRule,

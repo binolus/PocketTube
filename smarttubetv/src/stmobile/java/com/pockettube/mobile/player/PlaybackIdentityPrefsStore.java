@@ -19,7 +19,7 @@ import com.liskovsoft.youtubeapi.videoinfo.V2.sources.PlaybackWallMemory;
  */
 public final class PlaybackIdentityPrefsStore implements PlaybackIdentityBook.Store,
         PlaybackWallMemory.Store {
-    private static final String PREFS = "newtube_player_routes";
+    private static final String PREFS = "pockettube_player_routes";
     private static final String KEY_IDENTITY = "playback_identity";
     /** PlaybackWallMemory's snapshot. */
     public static final String KEY_WALLS = "playback_walls";

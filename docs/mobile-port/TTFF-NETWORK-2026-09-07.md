@@ -107,7 +107,7 @@ The focused test selection is:
 ```
 
 The immutable three-upstream-fix baseline is
-`/tmp/newtube-ttff-upstream-20260907-WL5QR2/upstream-fixes-debug.apk`, SHA-256
+`/tmp/pockettube-ttff-upstream-20260907-WL5QR2/upstream-fixes-debug.apk`, SHA-256
 `fc20a2170bb2dbdabb41d8cbf0f059a7db8e15b1f669d9349d1a3d6cd6ed979f`.
 The parser candidate is `parser-debug.apk` in the same directory, SHA-256
 `88c4e8a365b863b21a1f75956dc45d3fa67308376942e15328f21a250e95dbec`.
@@ -121,7 +121,7 @@ No commits, pushes, branch switches, or dependency-pointer updates were made;
 the dependency changes remain in their existing submodule worktrees.
 
 Private sanitized device evidence:
-`/tmp/newtube-pixel-ttff-baseline-20260907-ChOBBw` and
-`/tmp/newtube-pixel-network-20260907-os5xFV`.
+`/tmp/pockettube-pixel-ttff-baseline-20260907-ChOBBw` and
+`/tmp/pockettube-pixel-network-20260907-os5xFV`.
 Build/test logs and immutable APKs:
-`/tmp/newtube-ttff-upstream-20260907-WL5QR2`.
+`/tmp/pockettube-ttff-upstream-20260907-WL5QR2`.

@@ -34,7 +34,7 @@ import java.util.concurrent.Executors;
  */
 public final class MobileDownloadService extends Service {
     private static final String TAG = MobileDownloadService.class.getSimpleName();
-    private static final String CHANNEL_ID = "newtube_downloads";
+    private static final String CHANNEL_ID = "pockettube_downloads";
     private static final int NOTIFICATION_ID = 0x4E54_0010;
     private static final int DONE_NOTIFICATION_BASE = 0x4E54_0100;
 
@@ -42,7 +42,7 @@ public final class MobileDownloadService extends Service {
     private static final String ACTION_CANCEL = "com.pockettube.mobile.downloads.CANCEL";
     private static final String EXTRA_ITEM_ID = "item_id";
 
-    private final ExecutorService mWorker = Executors.newSingleThreadExecutor(r -> new Thread(r, "newtube-download"));
+    private final ExecutorService mWorker = Executors.newSingleThreadExecutor(r -> new Thread(r, "pockettube-download"));
     private DownloadRegistry mRegistry;
     private NotificationManager mNotifications;
     @Nullable private PowerManager.WakeLock mWakeLock;

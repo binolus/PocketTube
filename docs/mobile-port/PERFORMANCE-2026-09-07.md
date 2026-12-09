@@ -186,7 +186,7 @@ counters include API/artwork traffic. PSS is sparse-sampled main-process PSS,
 not peak memory, isolated decoder process memory, or an energy measurement.
 Expensive samples stay off the first-frame path except unresolved opens at 8 s.
 
-Private evidence directory: `/tmp/newtube-perf-20260907-BYcmn2` (not committed).
+Private evidence directory: `/tmp/pockettube-perf-20260907-BYcmn2` (not committed).
 Use `baseline-controlled`, `candidate-controlled`, `warmup-*`, `gate-*`, and
 `final-normal`, plus thread-stat files, build logs, and PiP screenshots. Ignore
 the earlier exploratory `baseline`, `baseline-matrix`, and `baseline-fixed`

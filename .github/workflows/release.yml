@@ -5,7 +5,7 @@ name: Build release
 # draft stays a manual step, and publishing is what starts the VirusTotal scan.
 #
 # The attestation lets anyone check that an APK was built here, from the tagged source:
-#   gh attestation verify PocketTube_<version>_arm64-v8a.apk -R aleixrodriala/newtube
+#   gh attestation verify PocketTube_<version>_arm64-v8a.apk -R binolus/PocketTube
 #
 # The signing key only exists in the `release` environment's secrets, which only `main` and
 # `v*` tags can use: RELEASE_KEYSTORE_BASE64 (the .jks file, base64), RELEASE_KEYSTORE_PASSWORD,
@@ -143,13 +143,13 @@ jobs:
           (cd dist && sha256sum -- *.apk > SHA256SUMS && cat SHA256SUMS)
 
       # The in-app updater's manifest, served from the release as
-      # releases/latest/download/newtube.json once it's published (update-feed.yml also copies
+      # releases/latest/download/pockettube.json once it's published (update-feed.yml also copies
       # it to the "latest" pre-release that 1.10.3 and older read).
       - name: Write the update manifest
         if: env.TAG != ''
         run: |
-          python3 tools/update_manifest.py --tag "$TAG" --dist dist --out dist/newtube.json
-          cat dist/newtube.json
+          python3 tools/update_manifest.py --tag "$TAG" --dist dist --out dist/pockettube.json
+          cat dist/pockettube.json
 
       - name: Attest the build
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2

@@ -66,7 +66,7 @@ Earlier local-asset decoder tests are not substitutes.
 
 With the owner's approval, upstream MediaServiceCore was cloned separately at
 `0b01a01730f256b3dde3cc9eb4d8ac90e48f3946` into
-`/tmp/newtube-upstream-20260907-fptdTZ/MediaServiceCore`.
+`/tmp/pockettube-upstream-20260907-fptdTZ/MediaServiceCore`.
 Existing local yt-dlp source: `/home/aleix/projects/yt-dlp`, revision
 `bbc809a1161d3bfca51fa36f59dda35556ee85a0`.
 
@@ -91,7 +91,7 @@ Debug and release APK builds pass, including release lint. The first diagnostic
 test run failed on host Android initialization; running those tests under
 Robolectric fixed the harness, and the complete second run passed.
 
-Private artifacts: `/tmp/newtube-player-metadata-20260907-tW37c3`, including
+Private artifacts: `/tmp/pockettube-player-metadata-20260907-tW37c3`, including
 `build-test-2.log`, `release-build.log`, `benchmark-tests.log` and sanitized
 `availability/playback.log`.
 The failed availability result is preserved as originally captured; do not use

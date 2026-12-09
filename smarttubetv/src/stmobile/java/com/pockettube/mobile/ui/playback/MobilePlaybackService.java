@@ -65,7 +65,7 @@ public class MobilePlaybackService extends Service {
 
     private static final String TAG = MobilePlaybackService.class.getSimpleName();
 
-    public static final String CHANNEL_ID = "newtube_playback_channel";
+    public static final String CHANNEL_ID = "pockettube_playback_channel";
     private static final int NOTIFICATION_ID = 41337;
     /** Cap the notification/lock-screen art at a sane size instead of decoding the full-res image. */
     // hqdefault is 480px wide; asking for 512 forced a much larger CDN rendition for a tiny icon.

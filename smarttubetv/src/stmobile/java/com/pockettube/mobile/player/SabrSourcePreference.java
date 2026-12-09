@@ -25,7 +25,7 @@ import com.liskovsoft.youtubeapi.videoinfo.models.SabrVodCapability;
  * a data saving (~11% fewer bytes) paid for with startup (~66 ms), so it stays opt-in.
  */
 public final class SabrSourcePreference {
-    private static final String PREFS = "newtube_playback_sources";
+    private static final String PREFS = "pockettube_playback_sources";
     /** Historical key: the "prefer SABR over working DASH links" experiment. */
     private static final String KEY_PREFER = "sabr_vod";
     private SabrSourcePreference() {}

@@ -163,7 +163,7 @@ public class SabrPlayerControllerTest {
         assertFalse(SabrSourcePreference.isFallbackEnabled(context));
     }
 
-    private static final String PREFS = "newtube_playback_sources";
+    private static final String PREFS = "pockettube_playback_sources";
 
     @Implements(DebugMediaShaper.class)
     public static class Overrides {

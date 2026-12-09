@@ -35,7 +35,7 @@ import com.liskovsoft.youtubeapi.service.YouTubeServiceManager;
  */
 public final class SessionWarmup {
     private static final String TAG = SessionWarmup.class.getSimpleName();
-    private static final String PREFS_NAME = "newtube_session";
+    private static final String PREFS_NAME = "pockettube_session";
     private static final String KEY_SETUP_DONE = "first_setup_done";
     /** Big Buck Bunny (Blender Foundation) - public, stable for a decade, region-free. */
     private static final String WARMUP_VIDEO_ID = "aqz-KE-bpKQ";

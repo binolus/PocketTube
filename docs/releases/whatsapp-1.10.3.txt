@@ -26,7 +26,7 @@ El «Unknown source error» de algunos Xiaomi sigue sin arreglar. Si te pasa, Aj
 Adjunto el APK firmado para ARM64, como siempre. Android 7 o superior. Instálalo encima del anterior, sin desinstalar ni borrar datos.
 
 Novedades completas:
-https://github.com/aleixrodriala/newtube/blob/main/CHANGELOG.es.md
+https://github.com/binolus/PocketTube/blob/main/CHANGELOG.es.md
 
 —¿Y por dónde íbamos?
 —Por la 1.10.3, señora. Por la 1.10.3.

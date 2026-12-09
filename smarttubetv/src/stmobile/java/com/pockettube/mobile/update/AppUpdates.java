@@ -52,7 +52,7 @@ import java.util.List;
  */
 public final class AppUpdates implements AppUpdateCheckerListener {
     private static final String TAG = "AppUpdates";
-    private static final String PREFS = "newtube_app_updates";
+    private static final String PREFS = "pockettube_app_updates";
     /** A newer version a check found, so the You tab keeps offering it across launches. */
     private static final String KEY_KNOWN_CODE = "known_version_code";
     private static final String KEY_KNOWN_NAME = "known_version_name";
@@ -135,7 +135,7 @@ public final class AppUpdates implements AppUpdateCheckerListener {
 
     /**
      * Debug builds can point the updater at a test manifest - an update-flow check needs a newer
-     * version to be offered: {@code adb shell setprop debug.arc.update_manifest http://10.0.2.2:8000/newtube.json}
+     * version to be offered: {@code adb shell setprop debug.arc.update_manifest http://10.0.2.2:8000/pockettube.json}
      */
     private static String[] manifestUrls(Context context) {
         String override = BuildConfig.DEBUG ? MobileMainApplication.getDebugSystemProperty("debug.arc.update_manifest") : "";
