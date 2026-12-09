@@ -31,6 +31,8 @@ import com.pockettube.mobile.ui.common.Motion;
  */
 public final class MobileMiniPlayerController {
     private static final long TICK_MS = 500;
+    /** How long the card's buttons stay after a touch, before the picture is left bare again. */
+    private static final long CONTROLS_MS = 3_000;
     private static final long ENTRY_DURATION_MS = 280;
     /** POCKETTUBE(motion): the longest the expanding player waits for this card to fold. */
     private static final long FOLD_WAIT_MS = 50;
@@ -77,6 +79,13 @@ public final class MobileMiniPlayerController {
         mPlayPause = activity.findViewById(R.id.mobile_mini_play_pause);
         mClose = activity.findViewById(R.id.mobile_mini_close);
         mProgress = activity.findViewById(R.id.mobile_mini_progress);
+        mFadeOutControls = () -> {
+            for (View view : new View[] {mPlayPause, mClose, mProgress}) {
+                view.animate().cancel();
+                view.animate().alpha(0f).setDuration(Motion.FADE_OUT_MS).setInterpolator(Motion.STANDARD).start();
+            }
+            setControlsClickable(false);
+        };
 
         View.OnClickListener expand = v -> {
             if (mClosing || !MiniPlayerBridge.isActive()) {
@@ -94,6 +103,7 @@ public final class MobileMiniPlayerController {
                 player.setPlayWhenReady(!player.getPlayWhenReady());
                 updatePlayPause(player);
             }
+            showControls();
         });
 
         mClose.setOnClickListener(v -> close());
@@ -109,6 +119,7 @@ public final class MobileMiniPlayerController {
                 close(toTranslationX, durationMs);
             }
         }, mFrame, mBar);
+        mSwipe.setOnTouchDown(this::showControls);
         MiniCardCorner.attach(mBar, topBars);
     }
 
@@ -234,7 +245,7 @@ public final class MobileMiniPlayerController {
 
         if (mButtonsFadePending && !animateFromPlayer) {
             mButtonsFadePending = false;
-            fadeInControls();
+            showControls();
         }
 
         mBar.post(() -> {
@@ -341,6 +352,7 @@ public final class MobileMiniPlayerController {
         mBar.animate().cancel();
         mEntryAnimating = false;
         mButtonsFadePending = false;
+        Utils.removeCallbacks(mFadeOutControls);
         resetTransform();
         mBar.setAlpha(1f);
         mBar.setVisibility(View.GONE);
@@ -353,6 +365,26 @@ public final class MobileMiniPlayerController {
             view.animate().alpha(1f).setDuration(Motion.FADE_IN_MS).setInterpolator(Motion.STANDARD).start();
         }
     }
+
+    /**
+     * POCKETTUBE(mini-controls): the buttons fade in with the card (or on a touch) and leave after
+     * {@link #CONTROLS_MS}; a hidden button stops being clickable, so the touch expands the card
+     * instead of pressing an invisible X.
+     */
+    private void showControls() {
+        mButtonsFadePending = false;
+        fadeInControls();
+        setControlsClickable(true);
+        Utils.removeCallbacks(mFadeOutControls);
+        Utils.postDelayed(mFadeOutControls, CONTROLS_MS);
+    }
+
+    private void setControlsClickable(boolean clickable) {
+        mPlayPause.setClickable(clickable);
+        mClose.setClickable(clickable);
+    }
+
+    private final Runnable mFadeOutControls;
 
     private void attachTexture() {
         if (mTexture == null) {

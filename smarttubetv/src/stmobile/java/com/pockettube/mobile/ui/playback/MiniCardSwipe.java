@@ -26,10 +26,10 @@ import com.pockettube.mobile.ui.common.MagneticDrag;
  * commit point - where it catches up with the finger; back under 56 dp it sticks again, with the
  * same click. The spring back has SystemUI's small bounce.</p>
  *
- * <p>POCKETTUBE(mini-corner): any other drag - up, down, or sideways away from the screen edge the
- * card is docked on - moves the card instead. It follows the finger and, let go, springs to the
- * corner it was heading for (MiniCardCorner), which every screen then shows it in. Sideways
- * toward that edge still swipes it away.</p>
+ * <p>POCKETTUBE(mini-corner): a vertical or diagonal drag moves the card instead. It follows the
+ * finger and, let go, springs to the corner it was heading for (MiniCardCorner), which every
+ * screen then shows it in. A sideways drag either way still swipes it away - the card listens to
+ * the finger, not to which edge it happens to be docked on.</p>
  *
  * <p>Shared by Home's card (MobileBrowseActivity) and the Search/Channel one
  * (MobileMiniPlayerController); each host does its own closing in {@link Callback}.</p>
@@ -79,6 +79,9 @@ public final class MiniCardSwipe implements View.OnTouchListener {
     private boolean mIgnoring;
     @Nullable
     private VelocityTracker mVelocity;
+    /** POCKETTUBE(mini-controls): the card is touched again - the host shows its buttons. */
+    @Nullable
+    private Runnable mOnTouchDown;
 
     /** Returns the swipe, so the host can {@link #stop} it before moving the card itself. */
     public static MiniCardSwipe attach(View card, Callback callback, View... touchTargets) {
@@ -89,6 +92,11 @@ public final class MiniCardSwipe implements View.OnTouchListener {
             }
         }
         return swipe;
+    }
+
+    /** POCKETTUBE(mini-controls): run on every touch that lands on the card. */
+    public void setOnTouchDown(@Nullable Runnable onTouchDown) {
+        mOnTouchDown = onTouchDown;
     }
 
     /**
@@ -136,6 +144,9 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                 recycleVelocity();
                 mVelocity = VelocityTracker.obtain();
                 trackVelocity(event);
+                if (mOnTouchDown != null) {
+                    mOnTouchDown.run();
+                }
                 return false; // the view still sees the press (ripple, click)
             case MotionEvent.ACTION_MOVE: {
                 if (mIgnoring) {
@@ -155,8 +166,7 @@ public final class MiniCardSwipe implements View.OnTouchListener {
                     }
                     MiniCardCorner corner = MiniCardCorner.of(mCard);
                     boolean sideways = Math.abs(dx) > Math.abs(dy) * 1.5f;
-                    boolean outward = corner == null || (corner.isLeft() ? dx < 0 : dx > 0);
-                    if (sideways && outward) {
+                    if (sideways) {
                         mDragging = true;
                     } else if (corner != null) {
                         mMoving = true;
