@@ -2,6 +2,11 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.1.1 - 2026-12-11
+
+### Fixed
+
+- **Reopening the app after Android killed it no longer leaves a dead player.** A restored watch page with nothing to play now lands on Home instead of a loader that never ends.
 ## 2.1.0 - 2026-12-11
 
 ### New
