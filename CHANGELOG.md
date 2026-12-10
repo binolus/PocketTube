@@ -2,6 +2,19 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.1.0 - 2026-12-11
+
+### New
+
+- **Watch later, kept on the phone.** Signed out, Watch later is the phone's own list: Save to Watch later in a video's menu (or the button on a thumbnail), a Watch later tab, and playing a video there queues the rest of the list.
+- **Sort playlist.** The account's Watch later sorts with YouTube's own orders (date added, most popular, date published) from the Sort button.
+- **Reorder the bottom bar.** Settings > Tabs lists the tabs with a drag handle; the bar follows the new order.
+- **Settings > App > PocketTube.** The fork's own switches: mini player swipe-to-close, mini player controls auto-hide, and tap-to-seek. All on by default.
+- **Tap to seek.** A tap on the seek bar jumps there (switchable in the page above).
+
+### Fixed
+
+- **Watch later marks are thread-safe**, put back when the request fails, and cleared on sign-out.
 ## 2.0.1 - 2026-12-09
 
 A quick patch on top of 2.0.0.
