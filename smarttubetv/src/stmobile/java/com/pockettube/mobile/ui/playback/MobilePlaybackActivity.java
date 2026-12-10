@@ -566,7 +566,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
 
-        if (!shouldFinishWithoutVideo(savedInstanceState != null,
+        if (!shouldFinishWithoutVideo(isSameProcess(savedInstanceState),
                 PlayerTransitionBridge.hasPending(), mPresenter.getVideo() != null)) {
             return;
         }
@@ -580,14 +580,34 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     /**
-     * Decision half of {@link #finishIfNothingToPlay}, split out so the exact conditions are
-     * unit-testable without an Activity. Bail out ONLY on a fresh launch that carries no video
-     * anywhere: saved state means a configuration recreate (the presenter still owns the video),
-     * and a pending card morph means a tap is in flight.
+     * A restore within the same process (a configuration recreate): the presenter still owns the
+     * video. After process death Android restores the Activity WITH saved state while the
+     * presenter starts empty, so savedInstanceState alone cannot tell the two apart - the token
+     * written in {@link #onSaveInstanceState} can.
      */
-    static boolean shouldFinishWithoutVideo(boolean hasSavedState, boolean hasPendingTransition,
+    private static boolean isSameProcess(@Nullable Bundle savedInstanceState) {
+        return savedInstanceState != null
+                && savedInstanceState.getLong(STATE_PROCESS_TOKEN, 0) == PROCESS_TOKEN;
+    }
+
+    /**
+     * Decision half of {@link #finishIfNothingToPlay}, split out so the exact conditions are
+     * unit-testable without an Activity. Bail out ONLY when nothing can play: no video in the
+     * presenter, no pending card morph, and no same-process restore that would have kept it.
+     */
+    static boolean shouldFinishWithoutVideo(boolean sameProcess, boolean hasPendingTransition,
             boolean presenterHasVideo) {
-        return !hasSavedState && !hasPendingTransition && !presenterHasVideo;
+        return !sameProcess && !hasPendingTransition && !presenterHasVideo;
+    }
+
+    /** Written in the instance state: another value on restore means the process died. */
+    private static final String STATE_PROCESS_TOKEN = "playback_process_token";
+    private static final long PROCESS_TOKEN = new java.util.Random().nextLong();
+
+    @Override
+    protected void onSaveInstanceState(@NonNull Bundle outState) {
+        super.onSaveInstanceState(outState);
+        outState.putLong(STATE_PROCESS_TOKEN, PROCESS_TOKEN);
     }
 
     @Override

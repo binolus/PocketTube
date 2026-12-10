@@ -34,7 +34,7 @@ public class MobilePlaybackLaunchTest {
     @Test
     public void bareLaunchWithoutAVideoBailsOut() {
         assertTrue(MobilePlaybackActivity.shouldFinishWithoutVideo(
-                /* hasSavedState= */ false, /* hasPendingTransition= */ false,
+                /* sameProcess= */ false, /* hasPendingTransition= */ false,
                 /* presenterHasVideo= */ false));
     }
 
@@ -55,13 +55,23 @@ public class MobilePlaybackLaunchTest {
     }
 
     /**
-     * A configuration recreate (rotation, PiP resize) always has saved state and keeps its video
-     * in the presenter; it must never be mistaken for a bare relaunch.
+     * A configuration recreate (rotation, PiP resize) is a restore in the SAME process, where the
+     * presenter still owns whatever there was; it must never be mistaken for a bare relaunch.
      */
     @Test
-    public void configurationRecreateIsNeverTreatedAsEmpty() {
+    public void sameProcessRestoreIsNeverTreatedAsEmpty() {
         assertFalse(MobilePlaybackActivity.shouldFinishWithoutVideo(true, false, false));
         assertFalse(MobilePlaybackActivity.shouldFinishWithoutVideo(true, false, true));
         assertFalse(MobilePlaybackActivity.shouldFinishWithoutVideo(true, true, false));
+    }
+
+    /**
+     * The case the old check missed: Android restores the Activity with saved state after the
+     * process died, while the presenter is a fresh, empty singleton. Nothing can play, so it must
+     * land on Home instead of a dead watch page with a spinning loader.
+     */
+    @Test
+    public void restoreAfterProcessDeathWithoutAVideoBailsOut() {
+        assertTrue(MobilePlaybackActivity.shouldFinishWithoutVideo(false, false, false));
     }
 }
