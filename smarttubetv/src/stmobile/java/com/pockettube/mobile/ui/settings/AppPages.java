@@ -28,6 +28,7 @@ import com.pockettube.mobile.CardMenuMigration;
 import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.downloads.DownloadFolders;
 import com.pockettube.mobile.downloads.DownloadPrefs;
+import com.pockettube.mobile.ui.browse.CardButtons;
 import com.pockettube.mobile.ui.browse.TabOrder;
 import com.pockettube.mobile.ui.browse.WatchLaterTab;
 import com.pockettube.mobile.ui.common.MobileSnackbar;
@@ -229,6 +230,10 @@ final class AppPages {
                 .option(context.getString(R.string.mobile_settings_thumbnails_middle), ClickbaitRemover.THUMB_QUALITY_MIDDLE)
                 .option(context.getString(R.string.mobile_settings_thumbnails_end), ClickbaitRemover.THUMB_QUALITY_END)
                 .bind(mainUIData::getThumbQuality, mainUIData::setThumbQuality));
+
+        rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_card_buttons)));
+        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_card_watch_later), null,
+                () -> CardButtons.isWatchLaterOn(context), on -> CardButtons.setWatchLaterOn(context, on)));
 
         rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_original_titles),
                 context.getString(R.string.mobile_settings_original_titles_summary),

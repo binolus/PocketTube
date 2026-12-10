@@ -308,4 +308,6 @@
     <string name="mobile_settings_seek_tap">Tocar para saltar</string>
     <string name="mobile_settings_seek_tap_summary">Un toque en la barra salta ahí. Desactivado: solo arrastrar salta, como en YouTube</string>
     <string name="mobile_settings_tabs_watch_later">Ver más tarde</string>
+    <string name="mobile_settings_card_buttons">Botones en las miniaturas</string>
+    <string name="mobile_settings_card_watch_later">Ver más tarde</string>
 </resources>

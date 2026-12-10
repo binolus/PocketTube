@@ -58,6 +58,9 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
     private OnVideoClickListener mChannelClickListener;
     /** Held here; ChannelAvatars holds it weakly, so it goes away with this adapter. */
     private final ChannelAvatars.Listener mAvatarListener = this::onAvatarsChanged;
+    private boolean mCardButtons;
+    private CardButtons.WatchLaterList mWatchLaterList;
+    private String mCardButtonsShown = "";
 
     public VideoCardAdapter(OnVideoClickListener clickListener) {
         this(clickListener, null);
@@ -129,6 +132,63 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         }
     }
 
+    /**
+     * Home, Subscriptions and Search: the {@link CardButtons} on each video's thumbnail, those that
+     * are switched on in Settings.
+     */
+    public void setCardButtons(boolean shown) {
+        if (mCardButtons == shown) {
+            return;
+        }
+        mCardButtons = shown;
+        notifyCardButtons();
+    }
+
+    /**
+     * The list is Watch later itself (null: it isn't): every card's Watch later button shows it
+     * saved, and a tap takes the video out through {@code list}.
+     */
+    public void setWatchLaterList(CardButtons.WatchLaterList list) {
+        boolean changed = (mWatchLaterList == null) != (list == null);
+        mWatchLaterList = list;
+        if (changed) {
+            notifyCardButtons();
+        }
+    }
+
+    private boolean hasCardButtons() {
+        return mCardButtons || mWatchLaterList != null;
+    }
+
+    /** After Settings: shows or hides the buttons that were switched on or off there. */
+    public void syncCardButtons(Context context) {
+        if (hasCardButtons() && !mCardButtonsShown.equals(CardButtons.signature(context))) {
+            notifyCardButtons();
+        }
+    }
+
+    private void notifyCardButtons() {
+        if (getItemCount() > 0) {
+            notifyItemRangeChanged(0, getItemCount(), PAYLOAD_BUTTONS);
+        }
+    }
+
+    private void onCardButtonChanged(Video video) {
+        java.util.List<Video> current = getCurrentList();
+        for (int i = 0; i < current.size(); i++) {
+            if (video.videoId != null && video.videoId.equals(current.get(i).videoId)) {
+                notifyItemChanged(i, PAYLOAD_SYNC);
+            }
+        }
+    }
+
+    private void bindCardButtons(VideoViewHolder card) {
+        if (hasCardButtons()) {
+            mCardButtonsShown = CardButtons.signature(card.itemView.getContext());
+        }
+        card.bindCardButtons(mCardButtons ? this::onCardButtonChanged : null, mWatchLaterList);
+    }
+
     /** Full-span rows (channel results) for the grid's SpanSizeLookup in multi-column layouts. */
     public boolean isFullSpan(int position) {
         return position >= 0 && position < getItemCount() && getItemViewType(position) == VIEW_TYPE_CHANNEL;
@@ -151,6 +211,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         } else {
             ((VideoViewHolder) holder).bind(getItem(position), mLongClickListener);
             ((VideoViewHolder) holder).bindChannelAvatar(mChannelClickListener);
+            bindCardButtons((VideoViewHolder) holder);
         }
     }
 
@@ -195,6 +256,8 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
     private static final Object PAYLOAD_SYNC = new Object();
     /** POCKETTUBE(feed-avatars): the card's channel avatar arrived or changed (ChannelAvatars). */
     private static final Object PAYLOAD_AVATAR = new Object();
+    /** Thumbnail buttons switched on or off. */
+    private static final Object PAYLOAD_BUTTONS = new Object();
 
     @Override
     public void onBindViewHolder(@NonNull RecyclerView.ViewHolder holder, int position,
@@ -206,6 +269,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             }
             // A sync can also bring the card its channel (Video.sync after playback).
             card.bindChannelAvatar(mChannelClickListener);
+            bindCardButtons(card);
         } else {
             super.onBindViewHolder(holder, position, payloads);
         }
@@ -224,6 +288,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
         private final TextView mMeta;
         private final View mOverflow;
         private final ImageView mAvatar; // null on layouts without one
+        private final ImageView mWatchLater; // null on layouts without one
         private Video mVideo;
         private String mBoundThumbUrl;
         private String mBoundAvatarUrl;
@@ -239,6 +304,7 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
             mMeta = itemView.findViewById(R.id.video_meta);
             mOverflow = itemView.findViewById(R.id.video_overflow);
             mAvatar = itemView.findViewById(R.id.video_channel_avatar);
+            mWatchLater = itemView.findViewById(R.id.video_watch_later);
 
             itemView.setOnClickListener(v -> {
                 if (mVideo != null && clickListener != null) {
@@ -502,6 +568,36 @@ public class VideoCardAdapter extends ListAdapter<Video, RecyclerView.ViewHolder
                     .error(R.drawable.bg_card_avatar_placeholder)
                     .transition(com.bumptech.glide.load.resource.drawable.DrawableTransitionOptions.withCrossFade(150))
                     .into(mAvatar);
+        }
+
+        void bindCardButtons(CardButtons.OnChanged onChanged, CardButtons.WatchLaterList list) {
+            if (mWatchLater == null) {
+                return;
+            }
+            Context context = itemView.getContext();
+            Video video = mVideo;
+
+            if ((onChanged != null || list != null) && video != null && CardButtons.isWatchLaterOn(context)
+                    && CardButtons.canSaveForLater(video)) {
+                boolean saved = list != null || CardButtons.isSaved(context, video);
+                mWatchLater.setImageResource(saved ? R.drawable.ic_mobile_check : R.drawable.icon_watch_later);
+                mWatchLater.setContentDescription(context.getString(
+                        saved ? R.string.remove_video_from_watch_later : R.string.add_video_to_watch_later));
+                mWatchLater.setVisibility(View.VISIBLE);
+                mWatchLater.setOnClickListener(v -> {
+                    if (mVideo == null) {
+                        return;
+                    }
+                    if (list != null) {
+                        CardButtons.removeFromWatchLater(context, mVideo, list);
+                    } else {
+                        CardButtons.toggleWatchLater(context, mVideo, onChanged);
+                    }
+                });
+            } else {
+                mWatchLater.setVisibility(View.GONE);
+                mWatchLater.setOnClickListener(null);
+            }
         }
 
         /**
