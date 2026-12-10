@@ -21,11 +21,14 @@ import com.liskovsoft.smartyoutubetv2.common.prefs.MainUIData;
 import com.liskovsoft.smartyoutubetv2.common.prefs.SearchData;
 import com.liskovsoft.smartyoutubetv2.common.utils.ClickbaitRemover;
 import com.liskovsoft.smartyoutubetv2.tv.R;
+import androidx.annotation.Nullable;
+
 import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 import com.pockettube.mobile.CardMenuMigration;
 import com.pockettube.mobile.PocketTubePrefs;
 import com.pockettube.mobile.downloads.DownloadFolders;
 import com.pockettube.mobile.downloads.DownloadPrefs;
+import com.pockettube.mobile.ui.browse.TabOrder;
 import com.pockettube.mobile.ui.browse.WatchLaterTab;
 import com.pockettube.mobile.ui.common.MobileSnackbar;
 import com.pockettube.mobile.ui.common.ThemeMode;
@@ -270,9 +273,17 @@ final class AppPages {
                 MediaGroup.TYPE_PLAYBACK_QUEUE, MediaGroup.TYPE_BLOCKED_CHANNELS};
 
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_tabs_bottom_bar)));
-        addSectionToggles(context, rows, sections, bottomBar, true);
-        rows.add(SettingsRow.toggle(context.getString(R.string.mobile_settings_tabs_watch_later), null,
-                () -> WatchLaterTab.isOn(context), on -> WatchLaterTab.setOn(context, on)));
+        // The bar's rows are the order itself: drag a handle to move a tab.
+        java.util.function.Consumer<List<Integer>> onReorder = order -> TabOrder.set(context, order);
+        for (int id : TabOrder.get(context)) {
+            SettingsRow row = id == TabOrder.WATCH_LATER
+                    ? SettingsRow.toggle(context.getString(R.string.mobile_settings_tabs_watch_later), null,
+                            () -> WatchLaterTab.isOn(context), on -> WatchLaterTab.setOn(context, on))
+                    : sectionToggle(context, sections, id);
+            if (row != null) {
+                rows.add(row.reorderable(id, onReorder));
+            }
+        }
         rows.add(SettingsRow.header(context.getString(R.string.mobile_settings_tabs_you)));
         addSectionToggles(context, rows, sections, you, true);
         rows.add(SettingsRow.header(context.getString(R.string.mobile_you_explore)));
@@ -295,6 +306,28 @@ final class AppPages {
         rows.add(SettingsRow.note(context.getString(R.string.mobile_settings_tabs_note)));
 
         return new SettingsPages.Page(context.getString(R.string.mobile_settings_tabs), rows);
+    }
+
+    /** One section's on/off row, or null when the section cannot be pinned. */
+    @Nullable
+    private static SettingsRow sectionToggle(Context context, Map<Integer, Integer> sections, int sectionId) {
+        if (sectionId == MediaGroup.TYPE_SETTINGS || sectionId == MediaGroup.TYPE_SHORTS) {
+            return null;
+        }
+        Integer titleRes = null;
+        for (Map.Entry<Integer, Integer> entry : sections.entrySet()) {
+            if (entry.getValue() == sectionId) {
+                titleRes = entry.getKey();
+                break;
+            }
+        }
+        if (titleRes == null) {
+            return null;
+        }
+        SidebarService sidebar = SidebarService.instance(context);
+        return SettingsRow.toggle(context.getString(sectionTitle(titleRes)), null,
+                () -> sidebar.isSectionPinned(sectionId),
+                on -> BrowsePresenter.instance(context).enableSection(sectionId, on));
     }
 
     private static void addSectionToggles(Context context, List<SettingsRow> rows, Map<Integer, Integer> sections,

@@ -62,4 +62,16 @@
         android:importantForAccessibility="no"
         android:visibility="gone" />
 
+    <ImageView
+        android:id="@+id/settings_row_drag"
+        android:layout_width="40dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="-8dp"
+        android:contentDescription="@null"
+        android:importantForAccessibility="no"
+        android:scaleType="center"
+        android:src="@drawable/ic_queue_drag"
+        android:visibility="gone" />
+
 </LinearLayout>
