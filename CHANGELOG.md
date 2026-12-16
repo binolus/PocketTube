@@ -2,6 +2,27 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.2.0 - 2026-12-16
+
+A batch of player, history, download and sharing fixes merged from upstream NewTube.
+
+### Fixed
+
+- **A released session texture is never adopted again** by the player or its mini card (#123).
+- **The docked mini player works on Android 10 and older** (#184).
+- **Autoplay history updates are serialized**, and stale account work is dropped (#187).
+- **HLS quality selection** matches reused track ids and handles missing dimensions.
+- **Live DASH** ignores stale windows, and URL byte slices are cached separately.
+- **Downloads validate media byte ranges** before resuming.
+- **Bandwidth handover callbacks** stay alive, and media cache keys are isolated by origin.
+- **Search suggestions** stay off submitted results on older Android (#122).
+- **Music videos on Home** get their channel avatar again (#146).
+- **DeArrow titles and thumbnails** reach Up next (#129).
+- **A preloaded autoplay source is discarded** when its format answer changes.
+- **An empty video delivered after playback teardown is ignored.**
+- **Opaque share links** (`vnd.youtube:<id>` with an optional timestamp) open the right video.
+- **A completed video keeps its server progress** instead of an older local position.
+- **The proxy test** closes its responses and resolves DNS lazily.
 ## 2.1.1 - 2026-12-11
 
 ### Fixed
