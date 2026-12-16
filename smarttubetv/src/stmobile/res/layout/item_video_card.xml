@@ -84,7 +84,7 @@
                 android:padding="6dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/icon_watch_later"
-                android:tint="@android:color/white"
+                app:tint="@android:color/white"
                 android:visibility="gone" />
 
         </com.google.android.material.card.MaterialCardView>

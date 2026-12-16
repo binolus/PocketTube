@@ -279,6 +279,9 @@ android {
 
     lint {
         abortOnError = true
+        // The app keeps the ~45 languages inherited from SmartTube; a new string falls back to
+        // English everywhere else by design (TRANSLATING.md), so this is not a build error.
+        warning 'MissingTranslation'
         // media3 player APIs are @UnstableApi; release runs lintVital with abortOnError, so the
         // opt-in check must stay off (the code deliberately uses the unstable player surface).
         disable 'UnsafeOptInUsageError'

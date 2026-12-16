@@ -61,7 +61,7 @@
             android:contentDescription="@string/mobile_mini_close"
             android:padding="15dp"
             android:src="@drawable/ic_sheet_close"
-            android:tint="@color/mobile_player_on_video" />
+            app:tint="@color/mobile_player_on_video" />
 
         <ProgressBar
             android:id="@+id/mobile_mini_progress"

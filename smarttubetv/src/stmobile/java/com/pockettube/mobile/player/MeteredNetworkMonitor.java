@@ -1,5 +1,6 @@
 package com.pockettube.mobile.player;
 
+import android.annotation.SuppressLint;
 import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
@@ -202,6 +203,7 @@ final class MeteredNetworkMonitor {
     }
 
     /** Pure: metered exactly when Android does not report the link as (temporarily) unmetered. */
+    @SuppressLint("WrongConstant") // NET_CAPABILITY_TEMPORARILY_NOT_METERED is a stable hidden constant
     static boolean isMetered(@Nullable NetworkCapabilities capabilities) {
         if (capabilities == null) {
             return false;

@@ -10,7 +10,7 @@
     android:id="@+id/mobile_browse_root"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/pockettubeColorBackground"><!--
+><!--
     No fitsSystemWindows needed: MobileActivity.applyMobileSystemBars() keeps the decor fitting
     the system windows (solid app-colored status/nav bars), so this layout never renders
     under the bars regardless of what the player did to the display in between. -->
@@ -337,7 +337,7 @@
                 android:contentDescription="@string/mobile_mini_close"
                 android:padding="15dp"
                 android:src="@drawable/ic_sheet_close"
-                android:tint="@color/mobile_player_on_video" />
+                app:tint="@color/mobile_player_on_video" />
 
             <ProgressBar
                 android:id="@+id/mobile_mini_progress"

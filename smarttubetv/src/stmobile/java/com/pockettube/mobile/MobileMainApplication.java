@@ -942,6 +942,7 @@ public class MobileMainApplication extends MainApplication {
         // Feeds are per-account, so an account switch must drop every snapshot (memory + disk)
         // or the next repaint shows the previous user's feed.
         FeedCache.init(this);
+        FeedCache.preload(); // the disk reads run on a worker, not in the first paint
         MediaServiceManager.instance().addAccountListener(account -> FeedCache.clear());
         // Channel avatars of the Home/Subscriptions cards (not per account: no clear on a switch).
         com.pockettube.mobile.ui.common.ChannelAvatars.init(this);

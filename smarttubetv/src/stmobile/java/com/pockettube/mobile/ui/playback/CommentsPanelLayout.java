@@ -1,5 +1,6 @@
 package com.pockettube.mobile.ui.playback;
 
+import android.annotation.SuppressLint;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
@@ -39,6 +40,7 @@ import com.pockettube.mobile.ui.common.Haptics;
  * <p>Nothing here knows about comments: {@link CommentsPanel} fills the sheet and decides what a
  * dismissal means.</p>
  */
+@SuppressLint("RestrictedApi") // MaterialBottomContainerBackHelper drives the predictive-back animation
 public class CommentsPanelLayout extends FrameLayout implements NestedScrollingParent3 {
 
     public interface Callback {

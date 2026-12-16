@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_player_back">返回</string>
     <string name="mobile_player_minimize">最小化</string>
     <string name="mobile_player_play">播放</string>
     <string name="mobile_player_pause">暂停</string>
@@ -167,25 +166,15 @@
     <string name="mobile_refresh_error">无法刷新。</string>
     <string name="mobile_mini_play_pause">播放或暂停</string>
     <string name="mobile_mini_expand">展开播放器</string>
-    <string name="pin_playlist">添加播放列表至侧边栏</string>
-    <string name="pin_channel">添加频道至侧边栏</string>
-    <string name="pinned_to_sidebar">已添加至侧边栏</string>
-    <string name="unpin_from_sidebar">从侧边栏移除</string>
-    <string name="unpinned_from_sidebar">已从侧边栏移除</string>
     <string name="subscribe_to_channel">订阅频道</string>
-    <string name="unsubscribe_from_channel">退订频道</string>
-    <string name="subscribe_unsubscribe_from_channel">订阅/退订频道</string>
     <string name="share_link">分享链接</string>
     <string name="mobile_you_pinned">已置顶</string>
     <string name="pin_unpin_from_sidebar">添加至侧边栏或从中移除</string>
-    <string name="mobile_settings_experimental">实验性</string>
     <string name="mobile_settings_gestures">手势</string>
     <string name="mobile_settings_gesture_levels">滑动调节亮度和音量</string>
     <string name="mobile_settings_gesture_levels_summary">在全屏视频的左侧或右侧上下滑动</string>
     <string name="mobile_settings_gesture_seek">滑动快进快退</string>
     <string name="mobile_settings_gesture_seek_summary">在视频上左右滑动</string>
-    <string name="subscribed_to_channel">已订阅</string>
-    <string name="unsubscribed_from_channel">已退订</string>
     <string name="mobile_player_settings">设置</string>
     <string name="mobile_more_options_for">%1$s 的更多选项</string>
     <string name="mobile_comment_likes">%1$s 个赞</string>
@@ -196,32 +185,22 @@
     <string name="mobile_cast_searching">正在查找设备…</string>
     <string name="mobile_cast_empty">在此 Wi-Fi 网络上未找到设备</string>
     <string name="mobile_cast_subtitle_no_ads">在手机上控制画质</string>
-    <string name="mobile_cast_subtitle_youtube_app">电视上的 YouTube 或 SmartTube</string>
     <string name="mobile_cast_chooser_title">投放到 %1$s</string>
     <string name="mobile_cast_option_direct_title">直接投放</string>
     <string name="mobile_cast_option_direct_subtitle">画质由此手机控制 · 无字幕</string>
-    <string name="mobile_cast_option_app_title">通过电视 App 播放</string>
-    <string name="mobile_cast_option_app_subtitle">直播和字幕必需 · 画质用电视遥控器控制</string>
-    <string name="mobile_cast_connecting_youtube_app">正在连接电视上的 YouTube App…</string>
     <string name="mobile_cast_direct_live_unsupported">直播需要在电视上使用 YouTube 或 SmartTube</string>
     <string name="mobile_cast_direct_incompatible">此视频无法直接投放（没有电视能播放的格式）</string>
     <string name="mobile_cast_direct_load_failed">无法为直接投放准备此视频</string>
     <string name="mobile_cast_direct_no_wifi">直接投放需要手机和电视连接同一 Wi-Fi</string>
-    <string name="mobile_cast_link_code">通过电视代码关联</string>
-    <string name="mobile_cast_link_code_subtitle">适用于 YouTube 和 SmartTube</string>
     <string name="mobile_cast_code_hint">12 位代码</string>
     <string name="mobile_cast_code_title">关联电视</string>
     <string name="mobile_cast_code_app_label">电视 App</string>
     <string name="mobile_cast_code_choose_app">选择你电视上打开的 App。</string>
     <string name="mobile_cast_code_open_smarttube">在电视上的 SmartTube 中打开：</string>
     <string name="mobile_cast_code_open_youtube">在电视上的 YouTube 中打开：</string>
-    <string name="mobile_cast_code_find">在任一电视 App 中找到代码：</string>
     <string name="mobile_cast_code_youtube_path">设置 → 通过电视代码关联</string>
     <string name="mobile_cast_code_smarttube_path">设置 → 远程控制</string>
-    <string name="mobile_cast_code_helper">可以带横线和空格</string>
-    <string name="mobile_cast_code_smarttube_benefit">提示：使用 SmartTube 可以在电视上控制画质和字幕。</string>
     <string name="mobile_cast_code_positive">关联</string>
-    <string name="mobile_cast_code_invalid">代码应为 12 位数字</string>
     <string name="mobile_cast_pairing">正在与电视关联…</string>
     <string name="mobile_cast_pair_failed">无法用此代码关联。请检查后重试。</string>
     <string name="mobile_cast_connecting">正在连接 %1$s…</string>
@@ -245,9 +224,7 @@
     <string name="mobile_cast_identify_app">此代码来自哪个电视 App？</string>
     <string name="mobile_cast_onboarding_title">电视上有 SmartTube 吗？</string>
     <string name="mobile_cast_onboarding_body">配对一次，你投放的视频就会在 SmartTube 中打开。</string>
-    <string name="mobile_cast_pair_smarttube">配对 SmartTube</string>
     <string name="mobile_cast_receiver_no_playback">电视 App 未开始播放</string>
-    <string name="mobile_cast_switching_tv_app">正在电视上打开 YouTube 控制…</string>
     <string name="mobile_cast_choose_method">选择投放方式</string>
     <string name="mobile_cast_more_options">电视播放选项</string>
     <string name="mobile_cast_controls_title">电视播放选项</string>
@@ -352,6 +329,5 @@
     <string name="mobile_about_share">分享 PocketTube</string>
     <string name="mobile_about_share_desc">把链接发给可能会喜欢它的人</string>
     <string name="mobile_about_share_text">PocketTube —— 一款基于 SmartTube 的手机 YouTube 客户端：%1$s</string>
-    <string name="sabr_vod_option">即使链接可用也优先 SABR（实验性；下一个 VOD）</string>
     <string name="sabr_vod_stopped">实验性 SABR 播放已停止。点播放重试，或在设置中禁用 SABR。</string>
 </resources>

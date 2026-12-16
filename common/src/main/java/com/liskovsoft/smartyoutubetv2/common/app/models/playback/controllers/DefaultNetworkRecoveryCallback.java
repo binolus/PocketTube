@@ -1,5 +1,6 @@
 package com.liskovsoft.smartyoutubetv2.common.app.models.playback.controllers;
 
+import android.annotation.SuppressLint;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
@@ -90,6 +91,7 @@ final class DefaultNetworkRecoveryCallback extends ConnectivityManager.NetworkCa
      * The app's own view of its default network: {@code getActiveNetwork()} is null while the
      * default network is blocked for this UID, so a validated answer here is one the app can use.
      */
+    @SuppressLint("MissingPermission") // declared in the app manifest; the catch below covers a strict OEM
     static boolean isDefaultNetworkUsable(ConnectivityManager cm) {
         if (cm == null) {
             return true;

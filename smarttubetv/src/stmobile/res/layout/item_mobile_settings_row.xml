@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- A settings row: optional leading icon (top-level pages), title, optional summary (what it
      does, or the current value of a choice), optional trailing switch. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -12,7 +12,7 @@
     android:paddingStart="@dimen/mobile_settings_row_inset"
     android:paddingEnd="@dimen/mobile_settings_row_inset">
 
-    <ImageView
+    <ImageView xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/settings_row_icon"
         android:layout_width="24dp"
         android:layout_height="24dp"
@@ -20,10 +20,10 @@
         android:contentDescription="@null"
         android:importantForAccessibility="no"
         android:scaleType="fitCenter"
-        android:tint="@color/mobile_color_on_surface"
+        app:tint="@color/mobile_color_on_surface"
         android:visibility="gone" />
 
-    <LinearLayout
+    <LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_weight="1"
@@ -31,7 +31,7 @@
         android:paddingTop="@dimen/mobile_settings_row_padding_vertical"
         android:paddingBottom="@dimen/mobile_settings_row_padding_vertical">
 
-        <TextView
+        <TextView xmlns:app="http://schemas.android.com/apk/res-auto"
             android:id="@+id/settings_row_title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -39,7 +39,7 @@
             android:textSize="@dimen/mobile_settings_row_title_size"
             tools:text="Background play" />
 
-        <TextView
+        <TextView xmlns:app="http://schemas.android.com/apk/res-auto"
             android:id="@+id/settings_row_summary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -52,7 +52,7 @@
 
     </LinearLayout>
 
-    <com.google.android.material.switchmaterial.SwitchMaterial
+    <com.google.android.material.switchmaterial.SwitchMaterial xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/settings_row_switch"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
@@ -62,7 +62,7 @@
         android:importantForAccessibility="no"
         android:visibility="gone" />
 
-    <ImageView
+    <ImageView xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/settings_row_drag"
         android:layout_width="40dp"
         android:layout_height="48dp"

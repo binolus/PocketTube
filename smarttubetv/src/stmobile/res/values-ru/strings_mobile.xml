@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_player_back">Назад</string>
     <string name="mobile_player_minimize">Свернуть</string>
     <string name="mobile_player_play">Воспроизвести</string>
     <string name="mobile_player_pause">Пауза</string>
@@ -174,25 +173,15 @@
     <string name="mobile_refresh_error">Не удалось обновить.</string>
     <string name="mobile_mini_play_pause">Воспроизведение или пауза</string>
     <string name="mobile_mini_expand">Развернуть плеер</string>
-    <string name="pin_playlist">Закрепить плейлист в разделе «Вы»</string>
-    <string name="pin_channel">Закрепить канал в разделе «Вы»</string>
-    <string name="pinned_to_sidebar">Закреплено в разделе «Вы»</string>
-    <string name="unpin_from_sidebar">Открепить от раздела «Вы»</string>
-    <string name="unpinned_from_sidebar">Откреплено от раздела «Вы»</string>
     <string name="subscribe_to_channel">Подписаться</string>
-    <string name="unsubscribe_from_channel">Отписаться</string>
-    <string name="subscribe_unsubscribe_from_channel">Подписаться или отписаться</string>
     <string name="share_link">Поделиться</string>
     <string name="mobile_you_pinned">Закреплённые</string>
     <string name="pin_unpin_from_sidebar">Закрепить в разделе «Вы»</string>
-    <string name="mobile_settings_experimental">Экспериментально</string>
     <string name="mobile_settings_gestures">Жесты</string>
     <string name="mobile_settings_gesture_levels">Свайп для яркости и громкости</string>
     <string name="mobile_settings_gesture_levels_summary">Вверх и вниз слева или справа от полноэкранного видео</string>
     <string name="mobile_settings_gesture_seek">Свайп для перемотки</string>
     <string name="mobile_settings_gesture_seek_summary">В сторону по видео</string>
-    <string name="subscribed_to_channel">Вы подписаны</string>
-    <string name="unsubscribed_from_channel">Вы отписаны</string>
     <string name="mobile_player_settings">Настройки</string>
     <string name="mobile_more_options_for">Ещё опции для %1$s</string>
     <string name="mobile_comment_likes">%1$s лайков</string>
@@ -203,32 +192,22 @@
     <string name="mobile_cast_searching">Поиск устройств…</string>
     <string name="mobile_cast_empty">В этой сети Wi-Fi устройства не найдены</string>
     <string name="mobile_cast_subtitle_no_ads">Управление качеством на телефоне</string>
-    <string name="mobile_cast_subtitle_youtube_app">YouTube или SmartTube на ТВ</string>
     <string name="mobile_cast_chooser_title">Трансляция на %1$s</string>
     <string name="mobile_cast_option_direct_title">Прямая трансляция</string>
     <string name="mobile_cast_option_direct_subtitle">Качество управляется с телефона · без субтитров</string>
-    <string name="mobile_cast_option_app_title">Воспроизведение через ТВ-приложение</string>
-    <string name="mobile_cast_option_app_subtitle">Требуется для трансляций и субтитров · качество управляется с пульта ТВ</string>
-    <string name="mobile_cast_connecting_youtube_app">Подключение к приложению YouTube на ТВ…</string>
     <string name="mobile_cast_direct_live_unsupported">Для прямых трансляций требуются YouTube или SmartTube на ТВ</string>
     <string name="mobile_cast_direct_incompatible">Это видео нельзя транслировать напрямую (нет формата, который ТВ может воспроизвести)</string>
     <string name="mobile_cast_direct_load_failed">Не удалось подготовить это видео для прямой трансляции</string>
     <string name="mobile_cast_direct_no_wifi">Для прямой трансляции телефон и ТВ должны быть в одной сети Wi-Fi</string>
-    <string name="mobile_cast_link_code">Связь с ТВ по коду</string>
-    <string name="mobile_cast_link_code_subtitle">Работает с YouTube и SmartTube</string>
     <string name="mobile_cast_code_hint">12-значный код</string>
     <string name="mobile_cast_code_title">Связать ТВ</string>
     <string name="mobile_cast_code_app_label">ТВ-приложение</string>
     <string name="mobile_cast_code_choose_app">Выберите приложение, открытое на вашем ТВ.</string>
     <string name="mobile_cast_code_open_smarttube">В SmartTube на вашем ТВ откройте:</string>
     <string name="mobile_cast_code_open_youtube">В YouTube на вашем ТВ откройте:</string>
-    <string name="mobile_cast_code_find">Найдите код в любом из ТВ-приложений:</string>
     <string name="mobile_cast_code_youtube_path">Настройки → Связь с ТВ по коду</string>
     <string name="mobile_cast_code_smarttube_path">Настройки → Пульт</string>
-    <string name="mobile_cast_code_helper">Дефисы и пробелы допустимы</string>
-    <string name="mobile_cast_code_smarttube_benefit">Совет: с SmartTube вы получаете управление качеством и субтитрами на ТВ.</string>
     <string name="mobile_cast_code_positive">Связать</string>
-    <string name="mobile_cast_code_invalid">Код должен содержать 12 цифр</string>
     <string name="mobile_cast_pairing">Связывание с ТВ…</string>
     <string name="mobile_cast_pair_failed">Не удалось связаться с этим кодом. Проверьте его и попробуйте снова.</string>
     <string name="mobile_cast_connecting">Подключение к %1$s…</string>
@@ -252,9 +231,7 @@
     <string name="mobile_cast_identify_app">Из какого ТВ-приложения этот код?</string>
     <string name="mobile_cast_onboarding_title">SmartTube на вашем ТВ?</string>
     <string name="mobile_cast_onboarding_body">Сопрягите один раз, и видео, которые вы транслируете, будут открываться в SmartTube.</string>
-    <string name="mobile_cast_pair_smarttube">Сопряжение SmartTube</string>
     <string name="mobile_cast_receiver_no_playback">ТВ-приложение не начало воспроизведение</string>
-    <string name="mobile_cast_switching_tv_app">Открытие элементов управления YouTube на ТВ…</string>
     <string name="mobile_cast_choose_method">Выберите способ трансляции</string>
     <string name="mobile_cast_more_options">Параметры воспроизведения на ТВ</string>
     <string name="mobile_cast_controls_title">Параметры воспроизведения на ТВ</string>
@@ -359,6 +336,5 @@
     <string name="mobile_about_share">Поделиться PocketTube</string>
     <string name="mobile_about_share_desc">Отправить ссылку тому, кому она понравится</string>
     <string name="mobile_about_share_text">PocketTube — клиент YouTube для телефонов на базе SmartTube: %1$s</string>
-    <string name="sabr_vod_option">Предпочитать SABR, даже когда ссылки работают (экспериментально; следующее VOD)</string>
     <string name="sabr_vod_stopped">Экспериментальное воспроизведение SABR остановлено. Нажмите воспроизведение для повтора или отключите SABR в настройках.</string>
 </resources>

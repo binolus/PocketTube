@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_player_back">Înapoi</string>
     <string name="mobile_player_minimize">Minimizează</string>
     <string name="mobile_player_play">Redare</string>
     <string name="mobile_player_pause">Întrerupe</string>
@@ -173,22 +172,13 @@
     <string name="mobile_refresh_error">Nu s-a putut reîmprospăta.</string>
     <string name="mobile_mini_play_pause">Redare sau pauză</string>
     <string name="mobile_mini_expand">Extinde fereastra player-ului</string>
-    <string name="pin_playlist">Salvează lista de redare în „Tu”</string>
-    <string name="pin_channel">Adaugă canalul la „Tu”</string>
-    <string name="pinned_to_sidebar">Fixat pentru tine</string>
-    <string name="unpin_from_sidebar">Dezactivează fixarea de la „Tu”</string>
     <string name="subscribe_to_channel">Abonare</string>
-    <string name="unsubscribe_from_channel">Dezabonare</string>
-    <string name="subscribe_unsubscribe_from_channel">Abonare sau dezabonare</string>
     <string name="share_link">Distribuie</string>
     <string name="mobile_you_pinned">Fixat</string>
-    <string name="mobile_settings_experimental">Experimental</string>
     <string name="mobile_settings_gestures">Gesturi</string>
     <string name="mobile_settings_gesture_levels">Glisează pentru a regla luminozitatea și volumul</string>
     <string name="mobile_settings_gesture_levels_summary">Sus și jos, în stânga sau dreapta videoclipului afișat pe ecranul complet</string>
     <string name="mobile_settings_gesture_seek">Glisează pentru a căuta</string>
-    <string name="subscribed_to_channel">Abonat</string>
-    <string name="unsubscribed_from_channel">Dezabonat</string>
     <string name="mobile_player_settings">Setări</string>
     <string name="mobile_more_options_for">Mai multe opțiuni pentru %1$s</string>
     <string name="mobile_comment_likes">%1$s aprecieri</string>
@@ -197,34 +187,24 @@
     <string name="mobile_cast_searching">Se caută dispozitive…</string>
     <string name="mobile_cast_empty">Nu s-au găsit dispozitive în această rețea Wi-Fi</string>
     <string name="mobile_cast_subtitle_no_ads">Controale de calitate pe telefonul tău</string>
-    <string name="mobile_cast_subtitle_youtube_app">YouTube sau SmartTube pe televizor</string>
     <string name="mobile_mini_close">Închide player-ul</string>
     <string name="mobile_cast_picker_title">Transmite pe</string>
     <string name="mobile_cast_chooser_title">Transmisie pe %1$s</string>
     <string name="mobile_cast_option_direct_title">Transmisie în direct</string>
     <string name="mobile_cast_option_direct_subtitle">Calitatea se reglează de pe telefon · fără subtitrări</string>
-    <string name="mobile_cast_option_app_title">Redare prin aplicația TV</string>
-    <string name="mobile_cast_option_app_subtitle">Necesar pentru transmisiuni și subtitrări · calitatea se reglează de pe telecomanda televizorului</string>
-    <string name="mobile_cast_connecting_youtube_app">Conectarea la aplicația YouTube de pe televizor…</string>
     <string name="mobile_cast_direct_live_unsupported">Pentru transmisiunile în direct este necesar să ai YouTube sau SmartTube pe televizor</string>
     <string name="mobile_cast_direct_incompatible">Acest videoclip nu poate fi redat direct (nu există un format compatibil cu televizorul)</string>
     <string name="mobile_cast_direct_load_failed">Nu am reușit să pregătesc acest videoclip pentru difuzare în direct</string>
     <string name="mobile_cast_direct_no_wifi">Pentru transmisiunea în direct, telefonul și televizorul trebuie să fie conectate la aceeași rețea Wi-Fi</string>
-    <string name="mobile_cast_link_code">Conectare la televizor prin cod</string>
-    <string name="mobile_cast_link_code_subtitle">Funcționează cu YouTube și SmartTube</string>
     <string name="mobile_cast_code_hint">Cod format din 12 cifre</string>
     <string name="mobile_cast_code_title">Conectare TV</string>
     <string name="mobile_cast_code_app_label">Aplicație TV</string>
     <string name="mobile_cast_code_choose_app">Alege aplicația deschisă pe televizorul tău.</string>
     <string name="mobile_cast_code_open_smarttube">În aplicația SmartTube de pe televizor, deschide:</string>
     <string name="mobile_cast_code_open_youtube">Pe YouTube, de pe televizor, deschide:</string>
-    <string name="mobile_cast_code_find">Găsește codul în oricare dintre aplicațiile TV:</string>
     <string name="mobile_cast_code_youtube_path">Setări → Conectare cu codul TV</string>
     <string name="mobile_cast_code_smarttube_path">Setări → Telecomandă</string>
-    <string name="mobile_cast_code_helper">Liniuțele și spațiile sunt permise</string>
-    <string name="mobile_cast_code_smarttube_benefit">Sfat: cu SmartTube beneficiezi de control asupra calității și a subtitrărilor direct de pe televizor.</string>
     <string name="mobile_cast_code_positive">Conectare</string>
-    <string name="mobile_cast_code_invalid">Codul trebuie să conțină 12 cifre</string>
     <string name="mobile_cast_pairing">Conectarea la televizor…</string>
     <string name="mobile_cast_pair_failed">Nu s-a putut realiza legătura cu acel cod. Verifică-l și încearcă din nou.</string>
     <string name="mobile_cast_connecting">Se stabilește conexiunea cu %1$s…</string>
@@ -248,9 +228,7 @@
     <string name="mobile_cast_identify_app">Din ce aplicație TV provine acest cod?</string>
     <string name="mobile_cast_onboarding_title">SmartTube pe televizorul tău?</string>
     <string name="mobile_cast_onboarding_body">Conectează o singură dată, iar videoclipurile pe care le transmiți se vor deschide în SmartTube.</string>
-    <string name="mobile_cast_pair_smarttube">Conectarea SmartTube</string>
     <string name="mobile_cast_receiver_no_playback">Aplicația TV nu a început redarea</string>
-    <string name="mobile_cast_switching_tv_app">Activarea comenzilor YouTube pe televizor…</string>
     <string name="mobile_cast_choose_method">Alege modul de difuzare</string>
     <string name="mobile_cast_more_options">Setări de redare pe televizor</string>
     <string name="mobile_cast_controls_title">Setări de redare pe televizor</string>
@@ -355,9 +333,7 @@
     <string name="mobile_about_share">Distribuie PocketTube</string>
     <string name="mobile_about_share_desc">Trimite linkul cuiva căruia i-ar plăcea</string>
     <string name="mobile_about_share_text">PocketTube — un client YouTube pentru telefoane, bazat pe SmartTube: %1$s</string>
-    <string name="sabr_vod_option">Preferă SABR chiar și atunci când linkurile funcționează (în fază experimentală; următorul VOD)</string>
     <string name="sabr_vod_stopped">Redarea experimentală SABR a fost oprită. Atinge butonul de redare pentru a încerca din nou sau dezactivează SABR din Setări.</string>
-    <string name="unpinned_from_sidebar">A fost eliminat din secțiunea „Tu”</string>
     <string name="pin_unpin_from_sidebar">Fixează în secțiunea „Tu”</string>
     <string name="mobile_settings_gesture_seek_summary">Într-o parte pe videoclip</string>
 </resources>

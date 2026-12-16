@@ -114,7 +114,7 @@
                     android:padding="12dp"
                     android:scaleType="fitCenter"
                     android:src="@drawable/ic_player_minimize"
-                    android:tint="@color/mobile_player_on_video" />
+                    app:tint="@color/mobile_player_on_video" />
 
                 <!-- paddingEnd must clear the full top-right options row (mobile_player_options):
                      3 icon buttons * 48dp (no end margin) = 144dp. Otherwise the wrapped
@@ -162,7 +162,7 @@
                         android:padding="12dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_mobile_cast"
-                        android:tint="@color/mobile_player_on_video" />
+                        app:tint="@color/mobile_player_on_video" />
 
                     <ImageButton
                         android:id="@+id/mobile_player_subtitles"
@@ -187,7 +187,7 @@
                         android:padding="12dp"
                         android:scaleType="fitCenter"
                         android:src="@drawable/ic_mobile_settings"
-                        android:tint="@color/mobile_player_on_video" />
+                        app:tint="@color/mobile_player_on_video" />
 
                 </LinearLayout>
 
@@ -489,7 +489,7 @@
                     android:layout_height="48dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_mobile_cast"
-                    android:tint="@color/mobile_player_on_video" />
+                    app:tint="@color/mobile_player_on_video" />
 
                 <TextView
                     android:id="@+id/mobile_cast_overlay_title"
@@ -890,7 +890,7 @@
                             android:layout_height="20dp"
                             android:contentDescription="@string/mobile_watch_save"
                             android:src="@drawable/ic_player_playlist_add"
-                            android:tint="@color/mobile_color_on_surface" />
+                            app:tint="@color/mobile_color_on_surface" />
 
                         <TextView
                             android:id="@+id/mobile_watch_save_label"
@@ -1114,7 +1114,7 @@
                             android:layout_height="22dp"
                             android:contentDescription="@null"
                             android:src="@drawable/ic_player_queue"
-                            android:tint="@color/mobile_color_on_surface" />
+                            app:tint="@color/mobile_color_on_surface" />
 
                         <LinearLayout
                             android:layout_width="0dp"

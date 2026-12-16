@@ -19,6 +19,8 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 /**
  * Process-wide stale-while-revalidate snapshots of the feed grids, keyed by section id.
@@ -60,6 +62,11 @@ public final class FeedCache {
     private static final Set<Integer> sFromLastSession = new HashSet<>();
     /** One disk attempt per section per process — a missing/corrupt file shouldn't be re-read. */
     private static final Set<Integer> sDiskRestoreTried = new HashSet<>();
+    /** Reads the persisted sections off the main thread; the UI only ever sees memory. */
+    private static final ExecutorService sDiskReader =
+            Executors.newSingleThreadExecutor(r -> new Thread(r, "feed-cache-read"));
+    /** Bumped by {@link #clear()}: a read from the old account must not land after it. */
+    private static int sDiskGeneration;
     private static volatile Context sAppContext;
 
     private FeedCache() {
@@ -103,26 +110,62 @@ public final class FeedCache {
     }
 
     /**
-     * Like {@link #get} but falls through to the persisted snapshot on the first in-memory
-     * miss (the cold-start path). The restored list is cached in memory so section switches
-     * before the refetch lands don't re-read disk, and it is display-only (see class doc).
+     * Like {@link #get}, and asks for the persisted snapshot to be read on the first in-memory
+     * miss (the cold-start path). The read runs on {@link #sDiskReader}: this is called from the
+     * main thread while a section paints, and parsing 40 cards per section there was jank. The
+     * restored list is cached in memory, is display-only (see class doc), and {@link #preload()}
+     * usually has it ready before the first paint.
      */
     public static synchronized List<Video> getOrRestore(int sectionId) {
         List<Video> cached = sSnapshots.get(sectionId);
         if (cached != null) {
             return new ArrayList<>(cached);
         }
+        restoreAsync(sectionId);
+        return null;
+    }
+
+    /** Reads every persisted section in the background, so a cold start's first paint has cards. */
+    public static void preload() {
+        Context context = sAppContext;
+        if (context == null) {
+            return;
+        }
+        File[] files = snapshotDir(context).listFiles();
+        if (files == null) {
+            return;
+        }
+        for (File file : files) {
+            String name = file.getName();
+            if (!name.endsWith(".snap")) {
+                continue;
+            }
+            try {
+                restoreAsync(Integer.parseInt(name.substring(0, name.length() - ".snap".length())));
+            } catch (NumberFormatException ignored) {
+            }
+        }
+    }
+
+    private static synchronized void restoreAsync(int sectionId) {
         if (sAppContext == null || !sDiskRestoreTried.add(sectionId)) {
-            return null;
+            return;
         }
-        List<Video> restored = readSnapshotFile(sectionId);
-        if (restored == null || restored.isEmpty()) {
-            return null;
-        }
-        sSnapshots.put(sectionId, restored);
-        sFromLastSession.add(sectionId);
-        Log.d(TAG, "Restored %s videos from disk for section %s", restored.size(), sectionId);
-        return new ArrayList<>(restored);
+        final int generation = sDiskGeneration;
+        sDiskReader.execute(() -> {
+            List<Video> restored = readSnapshotFile(sectionId);
+            if (restored == null || restored.isEmpty()) {
+                return;
+            }
+            synchronized (FeedCache.class) {
+                if (generation != sDiskGeneration || sSnapshots.containsKey(sectionId)) {
+                    return; // the account changed, or a fetch already replaced it
+                }
+                sSnapshots.put(sectionId, restored);
+                sFromLastSession.add(sectionId);
+            }
+            Log.d(TAG, "Restored %s videos from disk for section %s", restored.size(), sectionId);
+        });
     }
 
     /**
@@ -171,6 +214,7 @@ public final class FeedCache {
         sFromLastSession.clear();
         sSnapshotGroups.clear();
         sDiskRestoreTried.clear();
+        sDiskGeneration++;
         final Context context = sAppContext;
         if (context == null) {
             return;

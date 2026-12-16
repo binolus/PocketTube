@@ -18,6 +18,7 @@ import io.reactivex.rxjava3.disposables.Disposable;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class ChatController extends BasePlayerController {
     private static final String TAG = ChatController.class.getSimpleName();
@@ -150,7 +151,7 @@ public class ChatController extends BasePlayerController {
         String authorName = chatItem.getAuthorName();
 
         for (String spammer : BLACK_LIST) {
-            if (authorName.toLowerCase().contains(spammer.toLowerCase())) {
+            if (authorName.toLowerCase(Locale.ROOT).contains(spammer.toLowerCase(Locale.ROOT))) {
                 return false;
             }
         }

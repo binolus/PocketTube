@@ -69,6 +69,9 @@ public class PlayerUIController extends BasePlayerController {
         }
         getPlayer().resetSuggestedPosition();
     };
+    /** How many times a non-playing moment re-arms the hide timer before it is left alone. */
+    private static final int MAX_UI_AUTO_HIDE_RECHECKS = 3;
+    private int mUiAutoHideRechecks;
     private final Runnable mUiAutoHideHandler = () -> {
         if (getPlayer() == null) {
             return;
@@ -80,8 +83,9 @@ public class PlayerUIController extends BasePlayerController {
                 getPlayer().showOverlay(false);
                 mOverlayHideTimeMs = System.currentTimeMillis();
             }
-        } else {
-            // in seeking state? doing recheck...
+        } else if (mUiAutoHideRechecks++ < MAX_UI_AUTO_HIDE_RECHECKS) {
+            // A seek or a dialog is a short non-playing moment: recheck a few times, then stop.
+            // Rechecking forever (the old behaviour) kept a 3 s timer loop alive while paused.
             enableUiAutoHideTimeout();
         }
     };
@@ -110,6 +114,7 @@ public class PlayerUIController extends BasePlayerController {
 
     @Override
     public void onNewVideo(Video item) {
+        mUiAutoHideRechecks = 0;
         enableUiAutoHideTimeout();
 
         if (item != null && !item.equals(getVideo())) {
@@ -123,6 +128,7 @@ public class PlayerUIController extends BasePlayerController {
         disableUiAutoHideTimeout();
 
         if (shown) {
+            mUiAutoHideRechecks = 0;
             enableUiAutoHideTimeout();
         }
     }

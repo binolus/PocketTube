@@ -98,6 +98,7 @@ import com.liskovsoft.youtubeapi.service.internal.MediaServiceData;
 
 import java.io.UnsupportedEncodingException;
 import java.util.ArrayList;
+import java.util.Locale;
 import java.util.Collection;
 import java.util.List;
 import java.util.UUID;
@@ -859,7 +860,7 @@ public class Utils {
         //return "https://countryflagsapi.com/png/" + countryCode;
 
         // https://flagpedia.net/download/api
-        return String.format("https://flagcdn.com/w160/%s.png", countryCode.toLowerCase());
+        return String.format("https://flagcdn.com/w160/%s.png", countryCode.toLowerCase(Locale.ROOT));
     }
 
     public static void showPlayerControls(Context context, boolean show) {
@@ -1132,7 +1133,7 @@ public class Utils {
     }
 
     private static String createTransactionID() {
-        return UUID.randomUUID().toString().replaceAll("-", "").toUpperCase();
+        return UUID.randomUUID().toString().replaceAll("-", "").toUpperCase(Locale.ROOT);
     }
 
     /**

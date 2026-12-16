@@ -1,5 +1,6 @@
 package com.pockettube.mobile.ui.playback;
 
+import android.annotation.SuppressLint;
 import android.animation.Animator;
 import android.animation.AnimatorListenerAdapter;
 import android.animation.ValueAnimator;
@@ -2970,6 +2971,7 @@ public class MobilePlaybackActivity extends MobileActivity
      * left in fullscreen lands back in fullscreen. Deliberately posted: re-asserting the lock while
      * the PiP-to-fullscreen transition is still running makes the window rotate mid-animation.
      */
+    @SuppressLint("WrongConstant") // the stored orientation is one of the ActivityInfo constants
     private void restoreOrientationLockAfterPip() {
         if (mPrePipOrientation == ORIENTATION_NONE) {
             return;

@@ -9,6 +9,7 @@ import com.liskovsoft.sharedutils.querystringparser.UrlQueryString;
 import com.liskovsoft.sharedutils.querystringparser.UrlQueryStringFactory;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
@@ -346,7 +347,7 @@ public class IntentExtractor {
         long multiplier = 1;
 
         if (unit != null && !unit.isEmpty()) {
-            switch (unit.toLowerCase()) {
+            switch (unit.toLowerCase(Locale.ROOT)) {
                 case "s":
                     multiplier = 1000;
                     break;

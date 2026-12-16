@@ -1,5 +1,6 @@
 package com.pockettube.mobile.ui.common;
 
+import android.annotation.SuppressLint;
 import android.content.Context;
 import android.os.Build;
 import android.os.SystemClock;
@@ -88,6 +89,7 @@ public final class Haptics {
      * A drag crossed the point where letting go acts ({@code engaged}), or came back behind it.
      * The Pixel plays the same click both ways; the platform fallback has a pair.
      */
+    @SuppressLint("NewApi") // the composition API is reached only through composer(), which checks SDK 33
     public static void threshold(@Nullable View view, boolean engaged) {
         if (view == null) {
             return;
@@ -111,6 +113,7 @@ public final class Haptics {
      * (0..1). Call it on every move - it paces itself - and it stays silent where the phone has no
      * primitives: a platform tick every 60 ms would be a buzz, not a grain.
      */
+    @SuppressLint("NewApi") // same: composer() gates the primitives on SDK 33
     public static void tension(@Nullable View view, float progress) {
         if (view == null || progress <= 0f) {
             return;

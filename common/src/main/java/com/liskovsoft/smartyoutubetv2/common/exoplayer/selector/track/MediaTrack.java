@@ -1,5 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.track;
 
+import java.util.Locale;
+
 import com.liskovsoft.sharedutils.helpers.Helpers;
 import com.liskovsoft.smartyoutubetv2.common.exoplayer.selector.TrackSelectorManager;
 
@@ -61,7 +63,7 @@ public abstract class MediaTrack {
             return false;
         }
 
-        codec = codec.toLowerCase();
+        codec = codec.toLowerCase(Locale.ROOT);
 
         return Helpers.containsAny(codec, "vp9", "vp09");
     }
@@ -71,7 +73,7 @@ public abstract class MediaTrack {
             return false;
         }
 
-        codec = codec.toLowerCase();
+        codec = codec.toLowerCase(Locale.ROOT);
 
         return codec.contains("avc");
     }
@@ -81,7 +83,7 @@ public abstract class MediaTrack {
             return false;
         }
 
-        codec = codec.toLowerCase();
+        codec = codec.toLowerCase(Locale.ROOT);
 
         return codec.contains("av01");
     }

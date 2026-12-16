@@ -2,7 +2,6 @@
 <resources>
     <!-- PocketTube branding: override SmartTube's app_name for the mobile flavor only -->
     <string name="app_name" translatable="false">PocketTube</string>
-    <string name="mobile_player_back">Back</string>
     <string name="mobile_player_minimize">Minimize</string>
     <string name="mobile_player_play">Play</string>
     <string name="mobile_player_pause">Pause</string>
@@ -247,18 +246,10 @@
     <string name="mobile_mini_expand">Expand player</string>
     <!-- POCKETTUBE(menu): card-menu wording for the phone (overrides common's TV sidebar/channel
          phrasing). Pinned items live in the You tab, not a sidebar. -->
-    <string name="pin_playlist">Pin playlist to You</string>
-    <string name="pin_channel">Pin channel to You</string>
-    <string name="pinned_to_sidebar">Pinned to You</string>
-    <string name="unpin_from_sidebar">Unpin from You</string>
-    <string name="unpinned_from_sidebar">Unpinned from You</string>
     <string name="subscribe_to_channel">Subscribe</string>
-    <string name="unsubscribe_from_channel">Unsubscribe</string>
-    <string name="subscribe_unsubscribe_from_channel">Subscribe or unsubscribe</string>
     <string name="share_link">Share</string>
     <string name="mobile_you_pinned">Pinned</string>
     <string name="pin_unpin_from_sidebar">Pin to You</string>
-    <string name="mobile_settings_experimental">Experimental</string>
     <!-- POCKETTUBE(gestures): Settings > Player, the switches for the optional player swipes (#12). -->
     <string name="mobile_settings_gestures">Gestures</string>
     <string name="mobile_settings_gesture_levels">Swipe for brightness and volume</string>
@@ -266,8 +257,6 @@
     <string name="mobile_settings_gesture_seek">Swipe to seek</string>
     <string name="mobile_settings_gesture_seek_summary">Sideways on the video</string>
     <!-- Default-locale twins of the values-es overrides below (lint ExtraTranslation). -->
-    <string name="subscribed_to_channel">Subscribed</string>
-    <string name="unsubscribed_from_channel">Unsubscribed</string>
     <string name="mobile_player_settings">Settings</string>
     <string name="mobile_more_options_for">More options for %1$s</string>
     <!-- POCKETTUBE(feed-avatars): a Home/Subscriptions card's channel avatar, for TalkBack. -->
@@ -289,39 +278,27 @@
     <!-- Cast-device row: the default mode's promise, nothing else. -->
     <string name="mobile_cast_subtitle_no_ads">Quality controls on your phone</string>
     <!-- Lounge-only row (saved screen / DIAL TV): plain statement of what will play. -->
-    <string name="mobile_cast_subtitle_youtube_app">YouTube or SmartTube on the TV</string>
     <!-- Chooser header for a Cast device offering both modes; tapping it goes back to the list. -->
     <string name="mobile_cast_chooser_title">Cast to %1$s</string>
     <!-- Chooser option 1 (default, listed first): Route A. Subtitle carries the one real cost. -->
     <string name="mobile_cast_option_direct_title">Direct cast</string>
     <string name="mobile_cast_option_direct_subtitle">Quality controlled from your phone · no subtitles</string>
     <!-- Chooser option 2: Lounge via saved screen or the mdx shim. -->
-    <string name="mobile_cast_option_app_title">Play through the TV app</string>
-    <string name="mobile_cast_option_app_subtitle">Required for live and subtitles · quality controlled with the TV remote</string>
     <!-- mdx shim in flight: launching the TV's YouTube app and reading its Lounge screenId. -->
-    <string name="mobile_cast_connecting_youtube_app">Connecting to the YouTube app on the TV…</string>
     <!-- Route A load refusals: the session stays up, only this video can't be direct-cast. -->
     <string name="mobile_cast_direct_live_unsupported">Live streams need YouTube or SmartTube on the TV</string>
     <string name="mobile_cast_direct_incompatible">This video can\'t be direct-cast (no format the TV can play)</string>
     <string name="mobile_cast_direct_load_failed">Couldn\'t prepare this video for direct cast</string>
     <string name="mobile_cast_direct_no_wifi">Direct cast needs the phone and TV on the same Wi-Fi</string>
-    <string name="mobile_cast_link_code">Link with TV code</string>
-    <string name="mobile_cast_link_code_subtitle">Works with YouTube and SmartTube</string>
     <string name="mobile_cast_code_hint">12-digit code</string>
     <string name="mobile_cast_code_title">Link TV</string>
     <string name="mobile_cast_code_app_label">TV app</string>
     <string name="mobile_cast_code_choose_app">Choose the app open on your TV.</string>
     <string name="mobile_cast_code_open_smarttube">In SmartTube on your TV, open:</string>
     <string name="mobile_cast_code_open_youtube">In YouTube on your TV, open:</string>
-    <string name="mobile_cast_code_find">Find the code in either TV app:</string>
-    <string name="mobile_cast_code_youtube" translatable="false">YouTube</string>
     <string name="mobile_cast_code_youtube_path">Settings → Link with TV code</string>
-    <string name="mobile_cast_code_smarttube" translatable="false">SmartTube</string>
     <string name="mobile_cast_code_smarttube_path">Settings → Remote control</string>
-    <string name="mobile_cast_code_helper">Dashes and spaces are okay</string>
-    <string name="mobile_cast_code_smarttube_benefit">Tip: with SmartTube you get quality and subtitle controls on the TV.</string>
     <string name="mobile_cast_code_positive">Link</string>
-    <string name="mobile_cast_code_invalid">The code should have 12 digits</string>
     <string name="mobile_cast_pairing">Linking with the TV…</string>
     <string name="mobile_cast_pair_failed">Couldn\'t link with that code. Check it and try again.</string>
     <string name="mobile_cast_connecting">Connecting to %1$s…</string>
@@ -348,9 +325,7 @@
     <string name="mobile_cast_identify_app">Which TV app is this code from?</string>
     <string name="mobile_cast_onboarding_title">SmartTube on your TV?</string>
     <string name="mobile_cast_onboarding_body">Pair it once and the videos you cast open in SmartTube.</string>
-    <string name="mobile_cast_pair_smarttube">Pair SmartTube</string>
     <string name="mobile_cast_receiver_no_playback">The TV app did not start playback</string>
-    <string name="mobile_cast_switching_tv_app">Opening YouTube controls on the TV…</string>
     <string name="mobile_cast_choose_method">Choose casting method</string>
     <string name="mobile_cast_more_options">TV playback options</string>
     <string name="mobile_cast_controls_title">TV playback options</string>
@@ -470,7 +445,6 @@
     <string name="mobile_about_repo_url" translatable="false">https://github.com/binolus/PocketTube</string>
     <string name="mobile_about_site_url" translatable="false">https://github.com/binolus/PocketTube</string>
     <!-- Experimental SABR playback (was strings_sabr.xml) -->
-    <string name="sabr_vod_option">Prefer SABR even when links work (experimental; next VOD)</string>
     <string name="sabr_vod_stopped">Experimental SABR playback stopped. Tap play to retry, or disable SABR in Settings.</string>
 
         <string name="mobile_card_watch_later_already">Already in Watch later. Tap again to remove it.</string>

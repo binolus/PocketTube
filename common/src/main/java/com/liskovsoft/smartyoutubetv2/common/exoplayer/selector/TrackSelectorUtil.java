@@ -1,5 +1,7 @@
 package com.liskovsoft.smartyoutubetv2.common.exoplayer.selector;
 
+import java.util.Locale;
+
 import android.text.TextUtils;
 import android.util.Pair;
 import com.liskovsoft.sharedutils.helpers.Helpers;
@@ -160,7 +162,7 @@ public class TrackSelectorUtil {
             return null;
         }
 
-        String codec = codecNameFull.toLowerCase();
+        String codec = codecNameFull.toLowerCase(Locale.ROOT);
 
         String[] codecNames = {CODEC_PREFIX_AV1, CODEC_PREFIX_AVC, CODEC_PREFIX_VP9, CODEC_PREFIX_VP09, CODEC_PREFIX_MP4A, CODEC_PREFIX_VORBIS};
 

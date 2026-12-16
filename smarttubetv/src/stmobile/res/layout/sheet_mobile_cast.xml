@@ -169,7 +169,7 @@
                     android:layout_height="24dp"
                     android:contentDescription="@null"
                     android:src="@drawable/ic_mobile_back_arrow"
-                    android:tint="@color/mobile_color_on_surface" />
+                    app:tint="@color/mobile_color_on_surface" />
 
                 <TextView
                     android:id="@+id/cast_chooser_title"

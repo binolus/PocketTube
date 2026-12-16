@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?attr/pockettubeColorBackground"
+
     android:orientation="vertical">
 
     <LinearLayout
@@ -71,7 +71,7 @@
                     android:layout_height="48dp"
                     android:importantForAccessibility="no"
                     android:src="@drawable/ic_settings_stats"
-                    android:tint="@color/mobile_color_on_surface_secondary" />
+                    app:tint="@color/mobile_color_on_surface_secondary" />
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -183,7 +183,7 @@
                             android:padding="8dp"
                             android:scaleType="fitCenter"
                             android:src="@drawable/ic_mobile_stats_chevron_left"
-                            android:tint="@color/mobile_color_on_surface" />
+                            app:tint="@color/mobile_color_on_surface" />
 
                         <ImageButton
                             android:id="@+id/stats_next"
@@ -196,7 +196,7 @@
                             android:rotation="180"
                             android:scaleType="fitCenter"
                             android:src="@drawable/ic_mobile_stats_chevron_left"
-                            android:tint="@color/mobile_color_on_surface" />
+                            app:tint="@color/mobile_color_on_surface" />
 
                     </LinearLayout>
 

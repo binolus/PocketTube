@@ -2,7 +2,7 @@
 <!-- TV-volume slider overlay (CastVolumeOverlay): floats top-center over whichever activity the
      volume keys were pressed in while a cast session is connected. Accent tint matches the
      "connected" cast-icon tint. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/mobile_cast_volume_overlay"
     android:layout_width="wrap_content"
@@ -16,14 +16,14 @@
     android:paddingHorizontal="16dp"
     android:paddingVertical="8dp">
 
-    <ImageView
+    <ImageView xmlns:app="http://schemas.android.com/apk/res-auto"
         android:layout_width="20dp"
         android:layout_height="20dp"
         android:contentDescription="@string/mobile_cast_tv_volume_label"
         android:src="@drawable/ic_mobile_cast"
-        android:tint="@color/mobile_player_cast_active" />
+        app:tint="@color/mobile_player_cast_active" />
 
-    <SeekBar
+    <SeekBar xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/cast_volume_slider"
         android:layout_width="180dp"
         android:layout_height="wrap_content"
@@ -33,7 +33,7 @@
         android:progressTint="@color/mobile_player_cast_active"
         android:thumbTint="@color/mobile_player_cast_active" />
 
-    <TextView
+    <TextView xmlns:app="http://schemas.android.com/apk/res-auto"
         android:id="@+id/cast_volume_value"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
