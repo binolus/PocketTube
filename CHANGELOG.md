@@ -2,6 +2,26 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.3.0 - 2026-12-16
+
+A quality pass: lint is clean again, and the main thread does less.
+
+### Improved
+
+- **Locale-safe formatting everywhere**: lower/upper-casing and formatted ids pass an explicit Locale, so dates, numbers and matching stay right in locales such as Arabic or Turkish.
+- **Feed snapshots restore off the main thread**, preloaded at app start, instead of parsing files during the first paint.
+- **Fewer unused resources**: 218 unused strings, dimensions, colors and integers removed from the app module.
+
+### Fixed
+
+- **The player's auto-hide timer no longer re-arms every 3 seconds while paused**; it rechecks a few times for a seek or a dialog and then stops.
+- **The primary accent is AA-contrast on the light theme** (`#FF0000` -> `#DC0000`): 4.64:1 instead of 4.00:1.
+- **Overdraw**: the activity and fragment roots no longer paint the background the window already paints.
+- **`android:tint` on AppCompat widgets is `app:tint`**, so the tint applies on older Android too.
+
+### Build
+
+- **Lint reports 0 errors** for both modules: `MissingTranslation` is a warning by policy (English fallback), the documented false positives carry `@SuppressLint`, and `ACCESS_NETWORK_STATE` is declared where the network-recovery code lives.
 ## 2.2.0 - 2026-12-16
 
 A batch of player, history, download and sharing fixes merged from upstream NewTube.
