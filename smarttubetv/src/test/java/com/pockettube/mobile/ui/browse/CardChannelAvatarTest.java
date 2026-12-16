@@ -1,4 +1,4 @@
-package com.newtube.mobile.ui.browse;
+package com.pockettube.mobile.ui.browse;
 
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertTrue;
