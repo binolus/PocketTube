@@ -2,6 +2,11 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.3.1 - 2026-12-16
+
+### Fixed
+
+- **The bottom bar shows the label of the active tab only.** With every label on, the long ones (Subscriptions, Watch later) nearly touched while You floated alone - the tabs were centred evenly, the text gaps were not.
 ## 2.3.0 - 2026-12-16
 
 A quality pass: lint is clean again, and the main thread does less.
