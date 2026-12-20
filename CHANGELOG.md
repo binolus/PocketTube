@@ -2,6 +2,32 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.4.0 - 2026-12-20
+
+Upstream NewTube 1.17.2 ("Tricicle Edition") merged, plus two audit fixes.
+
+### Improved
+
+- **Player**: a manual quality pick survives a retry or engine restart; HLS streams that reuse a format ID for different resolutions pick the right track; bandwidth estimates for Wi-Fi and mobile stay separate; the media cache is keyed per origin.
+- **Watch history**: quick transitions between videos no longer drop updates, and a fully watched video keeps its remote progress instead of an older local one.
+- **Live playback** ignores out-of-date DVR updates (a late one could add the same segment twice).
+- **Downloads** validate the returned byte range, length and end of file before accepting a resumed transfer.
+- **Translations**: Brazilian Portuguese, Estonian, Indonesian, Polish, Romanian and Russian.
+
+### Fixed
+
+- **Mini player on Android 10 and earlier** is reused instead of restarting the video (#184).
+- **Search suggestions stay off the results** on Android 7 and 8 (#122), and You → Channels keeps its list after opening a channel (#181).
+- **A released video surface is never reused** (#123); music videos on Home show their channel avatar again (#146); Up next refreshes late DeArrow titles and thumbnails (#129).
+- **Chapter taps** are ignored while the controls are hidden or fading (#103).
+- **The web proxy** no longer logs the address with credentials, and its test uses the address just entered.
+- **Cronet now gets the proxy through the public `ProxyOptions` API** instead of reflecting Android's private `LoadedApk.mReceivers`; the old engine is only shut down when it has no request in flight, so changing the proxy never stalls playback.
+- **Storage permissions are capped at Android 9** (`maxSdkVersion=28`): the shared-storage backup only runs there and on Android 10 (via `requestLegacyExternalStorage`); from Android 11 the app uses its own media folder.
+
+### Build
+
+- `NetPathLoadListener` and `PlayerSheetManager` moved out of `MobilePlaybackActivity` (9045 lines, from 9468).
+
 ## 2.3.1 - 2026-12-16
 
 ### Fixed
