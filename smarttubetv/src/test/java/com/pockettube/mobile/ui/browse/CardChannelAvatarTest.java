@@ -35,3 +35,4 @@ public class CardChannelAvatarTest {
         return video;
     }
 }
+

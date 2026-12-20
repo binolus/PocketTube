@@ -49,3 +49,4 @@ public class SessionTextureUsableTest {
         assertFalse(MiniPlayerBridge.getSessionTexture() != null);
     }
 }
+

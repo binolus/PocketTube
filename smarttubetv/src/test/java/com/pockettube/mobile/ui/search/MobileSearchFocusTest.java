@@ -44,3 +44,4 @@ public class MobileSearchFocusTest {
         assertEquals(1, requests[0]);
     }
 }
+

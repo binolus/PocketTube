@@ -81,7 +81,7 @@ public class StreamFetcherTest {
         target.delete();
         StreamFetcher fetcher = new StreamFetcher("test-agent");
 
-        assertNull(fetcher.fetchSmall("file:///data/user/0/io.github.binolus.pockettube/files/downloads/x.jpg", target));
+        assertNull(fetcher.fetchSmall("file:///data/user/0/io.github.aleixrodriala.arc/files/downloads/x.jpg", target));
         assertFalse(target.exists());
     }
 
@@ -222,3 +222,4 @@ public class StreamFetcherTest {
         assertEquals("ABCD", Files.readString(part.toPath()));
     }
 }
+

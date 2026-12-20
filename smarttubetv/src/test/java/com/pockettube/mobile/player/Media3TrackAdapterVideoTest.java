@@ -119,3 +119,4 @@ public class Media3TrackAdapterVideoTest {
         assertEquals(expected, override.mediaTrackGroup.getFormat(override.trackIndices.get(0)));
     }
 }
+

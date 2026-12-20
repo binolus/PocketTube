@@ -32,3 +32,4 @@ public class ChapterTapGuardTest {
         assertFalse(MobilePlaybackActivity.canOpenChaptersOnTap(true, true, true, 1.0f));
     }
 }
+
