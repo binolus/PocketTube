@@ -449,6 +449,10 @@ public class MobilePlaybackActivity extends MobileActivity
     private final Runnable mProgressUpdateRunnable = this::onProgressTick;
     private final Runnable mLineUpdateRunnable = this::onLineTick;
 
+    /** The sheets over the player: show, dismiss, "a sheet is up" and row hand-off (own state). */
+    private final PlayerSheetManager mSheets =
+            new PlayerSheetManager(this, this::layoutOrientation, this::cancelAutoHide, this::armAutoHide);
+
     // ---------------------------------------------------------------------------------
     // Lifecycle
     // ---------------------------------------------------------------------------------
@@ -1490,7 +1494,7 @@ public class MobilePlaybackActivity extends MobileActivity
         PlayerTransitionBridge.LaunchSnapshot launch = PlayerTransitionBridge.take();
 
         mIsResumed = true;
-        if (mControlsVisible && !isPlayerSheetShown()) {
+        if (mControlsVisible && !mSheets.isShown()) {
             // POCKETTUBE(sheet-landscape): back from a picker screen (Repeat, Zoom...) that held the
             // controls up. It only paused this screen, so onStart's countdown does not run.
             armAutoHide();
@@ -1906,11 +1910,11 @@ public class MobilePlaybackActivity extends MobileActivity
 
         refreshContentInsets();
         int orientation = layoutOrientation(newConfig.orientation);
-        if (orientation != mSheetsOrientation) {
+        if (mSheets.needsDismissForOrientation(orientation)) {
             // POCKETTUBE(sheet-landscape): a sheet is sized and its window's bars set for the shape
             // it opened over - the fullscreen video, or the watch page - and the other one has
             // just taken its place.
-            dismissPlayerSheets();
+            mSheets.dismissAll();
         }
         applyWatchLayoutForOrientation(orientation);
         applySystemBarsForOrientation(orientation);
@@ -1942,7 +1946,7 @@ public class MobilePlaybackActivity extends MobileActivity
      */
     @Override
     protected boolean onThemeChanged(int night) {
-        dismissPlayerSheets();
+        mSheets.dismissAll();
         for (androidx.fragment.app.Fragment fragment : getSupportFragmentManager().getFragments()) {
             if (fragment instanceof androidx.fragment.app.DialogFragment) {
                 ((androidx.fragment.app.DialogFragment) fragment).dismissAllowingStateLoss();
@@ -3098,13 +3102,13 @@ public class MobilePlaybackActivity extends MobileActivity
         cancelAutoHide();
         // Permission gate + picker open live in CastPickerLauncher (shared with Browse);
         // presentation stays ours - showPlayerSheet is the immersive-safe presenter.
-        CastPickerLauncher.open(this, this::showPlayerSheet);
+        CastPickerLauncher.open(this, mSheets::show);
     }
 
     @Override
     public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults);
-        CastPickerLauncher.handlePermissionResult(this, requestCode, this::showPlayerSheet);
+        CastPickerLauncher.handlePermissionResult(this, requestCode, mSheets::show);
     }
 
     /**
@@ -3357,7 +3361,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
 
         sheet.setContentView(sheetRoot(content));
-        showPlayerSheet(sheet);
+        mSheets.show(sheet);
     }
 
     private void addCastSheetHeader(LinearLayout content, int titleRes, int summaryRes) {
@@ -3425,7 +3429,7 @@ public class MobilePlaybackActivity extends MobileActivity
                         dialog.dismiss();
                     });
         }
-        showPlayerSheet(dialog);
+        mSheets.show(dialog);
     }
 
     private String currentReceiverCaptionsLabel() {
@@ -3473,7 +3477,7 @@ public class MobilePlaybackActivity extends MobileActivity
         if (tracks.isEmpty()) {
             content.findViewById(R.id.captions_sheet_empty).setVisibility(View.VISIBLE);
         }
-        showPlayerSheet(dialog);
+        mSheets.show(dialog);
     }
 
     private void applyReceiverCaption(@Nullable FormatItem item) {
@@ -3715,7 +3719,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private void onAutoHideTick() {
-        if (!mControlsVisible || mIsStopped || isPlayerSheetShown()) {
+        if (!mControlsVisible || mIsStopped || mSheets.isShown()) {
             return; // a sheet re-arms this when the last one closes (showPlayerSheet)
         }
 
@@ -4192,7 +4196,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 null, true, this::openPlayerMoreMenu);
 
         sheet.setContentView(sheetRoot(content));
-        showPlayerSheet(sheet);
+        mSheets.show(sheet);
     }
 
     /** The gear sheet's "More" level: the long tail of SmartTube player actions. */
@@ -4243,7 +4247,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 stateLabel(statsOn), false, () -> openPlayerOption(R.id.action_video_stats, false));
 
         sheet.setContentView(sheetRoot(content));
-        showPlayerSheet(sheet);
+        mSheets.show(sheet);
     }
 
     /**
@@ -4320,129 +4324,6 @@ public class MobilePlaybackActivity extends MobileActivity
         return speedLabel(speed <= 0 ? 1f : speed);
     }
 
-    /**
-     * POCKETTUBE(theme): the sheets shown over this screen, closed by a theme change (onThemeChanged)
-     * and by a turn to the other orientation (onConfigurationChanged).
-     */
-    private final List<java.lang.ref.WeakReference<BottomSheetDialog>> mShownSheets = new ArrayList<>();
-
-    /** The layout orientation the last sheet opened in. */
-    private int mSheetsOrientation = Configuration.ORIENTATION_UNDEFINED;
-
-    private void dismissPlayerSheets() {
-        for (java.lang.ref.WeakReference<BottomSheetDialog> ref : mShownSheets) {
-            BottomSheetDialog sheet = ref.get();
-            if (sheet != null && sheet.isShowing()) {
-                sheet.dismiss();
-            }
-        }
-        mShownSheets.clear();
-    }
-
-    /**
-     * A bare BottomSheetDialog over the player misbehaves two ways: it opens half-collapsed at the
-     * default auto peek height (tall content ends up cut off below the screen edge), and in the
-     * immersive landscape player its focusable window re-summons the system bars, shifting the
-     * sheet's layout so it lands partly off-screen. Every in-player sheet must open through here:
-     * expanded and never collapsible, shown focus-less first with the player's hidden bars asked
-     * for on its own window too (focus is restored right after, per the standard immersive-dialog
-     * recipe) so the bars stay hidden.
-     */
-    private void showPlayerSheet(BottomSheetDialog dialog) {
-        pruneShownSheets();
-        mShownSheets.add(new java.lang.ref.WeakReference<>(dialog));
-        mSheetsOrientation = layoutOrientation();
-        Window window = dialog.getWindow();
-        boolean immersive = mSheetsOrientation == Configuration.ORIENTATION_LANDSCAPE;
-        if (immersive && window != null) {
-            window.setFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE,
-                    WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE);
-            window.getDecorView().setSystemUiVisibility(
-                    getWindow().getDecorView().getSystemUiVisibility());
-            // POCKETTUBE(sheet-landscape): the copy above carries nothing from Android 12 on (the
-            // player hides its bars through the insets controller): the bars came back over the
-            // video and the sheet jumped up a moment after its entrance.
-            MobileSheets.keepSystemBarsHidden(window);
-        }
-        if (immersive) {
-            // POCKETTUBE(sheet-landscape): most of these sheets are taller than a phone held sideways.
-            // Uncapped, a sheet that did not fit filled the screen up to its top edge; capped, it
-            // stops short of it, the video stays in sight above, and its list scrolls.
-            int cap = landscapeSheetMaxHeight();
-            if (cap > 0) {
-                MobileSheets.capHeight(dialog, cap);
-            }
-        }
-
-        // POCKETTUBE(sheet-landscape): the controls stay as they were for as long as a sheet is up -
-        // neither timer pulls them out from under it (showOverlay, onAutoHideTick) - and their
-        // countdown starts again when the last sheet closes. The shared UI timer hid them ~2 s
-        // into a sheet, so the whole picture behind it changed while the person was choosing.
-        // Hooked on the window, not a dismiss listener: callers (chapters, cast) keep their own.
-        cancelAutoHide();
-        if (window != null) {
-            View decor = window.getDecorView();
-            decor.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
-                @Override
-                public void onViewAttachedToWindow(@NonNull View v) {
-                }
-
-                @Override
-                public void onViewDetachedFromWindow(@NonNull View v) {
-                    v.removeOnAttachStateChangeListener(this);
-                    // Posted: a row that opens the next sheet dismisses this one first.
-                    Utils.post(MobilePlaybackActivity.this::onPlayerSheetClosed);
-                }
-            });
-        }
-
-        // POCKETTUBE(sheet-landscape): expanded before the first layout. Asked for in the show
-        // listener, it came too late for that layout: a sheet taller than its peek opened as a
-        // stub (one row, or just its title) and only snapped fully open on the next layout -
-        // a second or two later, when the bars came back.
-        BottomSheetBehavior<?> behavior = dialog.getBehavior();
-        behavior.setSkipCollapsed(true);
-        behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
-        if (immersive && window != null) {
-            dialog.setOnShowListener(d -> window.clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE));
-        }
-
-        dialog.show();
-    }
-
-    /** The free space left above a sheet over the fullscreen video (see showPlayerSheet). */
-    private static final int LANDSCAPE_SHEET_TOP_GAP_DP = 48;
-
-    private int landscapeSheetMaxHeight() {
-        View decor = getWindow().getDecorView();
-        int height = decor.getHeight();
-        return height > 0 ? height - dp(LANDSCAPE_SHEET_TOP_GAP_DP) : 0;
-    }
-
-    private void pruneShownSheets() {
-        for (int i = mShownSheets.size() - 1; i >= 0; i--) {
-            BottomSheetDialog shown = mShownSheets.get(i).get();
-            if (shown == null || !shown.isShowing()) {
-                mShownSheets.remove(i);
-            }
-        }
-    }
-
-    /**
-     * A sheet from {@link #showPlayerSheet} is open over the player, or a picker screen is
-     * ({@code MobileAppDialogActivity}: Repeat, Zoom, Save to playlist...), or is on its way.
-     */
-    private boolean isPlayerSheetShown() {
-        pruneShownSheets();
-        return !mShownSheets.isEmpty() || MobileSheets.isPickerShown()
-                || AppDialogPresenter.instance(this).isDialogShown(); // the screen still on its way
-    }
-
-    private void onPlayerSheetClosed() {
-        if (!isPlayerSheetShown() && !isFinishing()) {
-            armAutoHide();
-        }
-    }
 
     /**
      * One gear-sheet row, official-app anatomy: leading icon, label, then (optionally) the
@@ -4496,7 +4377,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
 
         row.setOnClickListener(v -> {
-            if (mSheetHandingOff == sheet) {
+            if (mSheets.isHandingOff(sheet)) {
                 return; // already opening what a row asked for
             }
             if (!chevron) {
@@ -4505,60 +4386,12 @@ public class MobilePlaybackActivity extends MobileActivity
                 return;
             }
             action.run();
-            handOffSheet(sheet);
+            mSheets.handOff(sheet);
         });
 
         container.addView(row);
     }
 
-    /** POCKETTUBE(sheet-landscape): the sheet waiting for what one of its rows opened (handOffSheet). */
-    @Nullable private BottomSheetDialog mSheetHandingOff;
-
-    /** Longest a sheet waits for the picker its row opened before it leaves anyway. */
-    private static final long SHEET_HAND_OFF_TIMEOUT_MS = 1_000;
-
-    /**
-     * POCKETTUBE(sheet-landscape): {@code sheet}'s row opened the next level - another sheet, or a
-     * picker screen (Repeat, Zoom, Save to playlist...). Closing the sheet first left a gap: for
-     * a moment, or a second on a slow phone, the bare bright video and its controls showed between
-     * the two dimmed menus. Now the next level comes up first: over a sheet already shown, this
-     * one fades out under it at once; for a picker screen, it waits until that screen's sheet
-     * starts sliding in. Anything else - a confirmation dialog, a message, a picker that loads
-     * first (Download) - and it closes at once, as it always did: waiting for a screen that is
-     * not coming kept it up a second and then took it away under whatever had opened.
-     */
-    private void handOffSheet(BottomSheetDialog sheet) {
-        if (!sheet.isShowing()) {
-            return;
-        }
-        pruneShownSheets();
-        for (java.lang.ref.WeakReference<BottomSheetDialog> ref : mShownSheets) {
-            if (ref.get() != null && ref.get() != sheet) {
-                sheet.dismiss(); // the next sheet is already on top
-                return;
-            }
-        }
-        if (!AppDialogPresenter.instance(this).isDialogShown()) { // true while its screen is pending
-            sheet.dismiss();
-            return;
-        }
-        mSheetHandingOff = sheet;
-        Runnable leave = new Runnable() {
-            @Override
-            public void run() {
-                Utils.removeCallbacks(this);
-                if (mSheetHandingOff == sheet) {
-                    mSheetHandingOff = null;
-                    MobileSheets.setCoveringSheetListener(null);
-                }
-                if (sheet.isShowing()) {
-                    sheet.dismiss();
-                }
-            }
-        };
-        MobileSheets.setCoveringSheetListener(leave);
-        Utils.postDelayed(leave, SHEET_HAND_OFF_TIMEOUT_MS);
-    }
 
     private String stateLabel(boolean on) {
         return getString(on ? R.string.mobile_menu_on : R.string.mobile_menu_off);
@@ -6458,7 +6291,7 @@ public class MobilePlaybackActivity extends MobileActivity
     public void showOverlay(boolean show) {
         if (show) {
             showControlsInternal(true);
-        } else if (!isHoldingSeekBar() && !isPlayerSheetShown()) {
+        } else if (!isHoldingSeekBar() && !mSheets.isShown()) {
             // POCKETTUBE(seek bar): the shared UI timer (PlayerUIController's auto-hide) fires on its
             // own clock; it used to pull the controls - and now the seek bar with its drag - out
             // from under a finger that was still dragging. POCKETTUBE(sheet-landscape): nor behind
@@ -7314,7 +7147,7 @@ public class MobilePlaybackActivity extends MobileActivity
             }
         });
         mChaptersSheet = dialog;
-        showPlayerSheet(dialog);
+        mSheets.show(dialog);
     }
 
     /**
@@ -7441,7 +7274,7 @@ public class MobilePlaybackActivity extends MobileActivity
             });
         }
 
-        showPlayerSheet(dialog);
+        mSheets.show(dialog);
     }
 
     /** The current video's audio language variants, one per row ({@link AudioTrackChoices}). */
@@ -7504,7 +7337,7 @@ public class MobilePlaybackActivity extends MobileActivity
             });
         }
 
-        showPlayerSheet(dialog);
+        mSheets.show(dialog);
     }
 
     private void addQualityRow(LinearLayout parent, CharSequence label, boolean selected, Runnable onClick) {
@@ -7516,7 +7349,7 @@ public class MobilePlaybackActivity extends MobileActivity
             row.findViewById(R.id.quality_row_check).setVisibility(View.VISIBLE);
         }
         row.setOnClickListener(v -> {
-            if (mSheetHandingOff == null) { // a footer row is opening the next level
+            if (!mSheets.isHandingOffAny()) { // a footer row is opening the next level
                 onClick.run();
             }
         });
@@ -7703,13 +7536,13 @@ public class MobilePlaybackActivity extends MobileActivity
         // Caption appearance (style/size/position + the per-channel memory switch): the existing
         // settings dialog, rendered by MobileAppDialogActivity like the rest of settings.
         content.findViewById(R.id.captions_sheet_style).setOnClickListener(v -> {
-            if (mSheetHandingOff != dialog) {
+            if (!mSheets.isHandingOff(dialog)) {
                 SubtitleSettingsPresenter.instance(this).show();
-                handOffSheet(dialog);
+                mSheets.handOff(dialog);
             }
         });
 
-        showPlayerSheet(dialog);
+        mSheets.show(dialog);
     }
 
     /** Trailing value for the gear menu's Subtitles row: the active track, or "Off". */
@@ -7766,13 +7599,13 @@ public class MobilePlaybackActivity extends MobileActivity
 
         // Full TV speed dialog: extended 0.25-4x list (long-click path always opens the list).
         content.findViewById(R.id.speed_sheet_more).setOnClickListener(v -> {
-            if (mSheetHandingOff != dialog) {
+            if (!mSheets.isHandingOff(dialog)) {
                 openPlayerOption(R.id.action_video_speed, true);
-                handOffSheet(dialog);
+                mSheets.handOff(dialog);
             }
         });
 
-        showPlayerSheet(dialog);
+        mSheets.show(dialog);
     }
 
     /**
