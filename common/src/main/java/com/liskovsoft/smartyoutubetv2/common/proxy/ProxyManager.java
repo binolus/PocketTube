@@ -12,19 +12,16 @@ import java.net.Authenticator;
 import java.net.InetSocketAddress;
 import java.net.PasswordAuthentication;
 import java.net.URISyntaxException;
-import java.util.Collections;
-import java.util.List;
 import java.util.Locale;
 
 import com.liskovsoft.smartyoutubetv2.common.BuildConfig;
 
 /**
  * Manages web proxy settings, to enable web view and http client using web proxy.
- * This implementation is based on the discussion here:
- * https://stackoverflow.com/questions/4488338/webview-android-proxy
  *
- * Note that the implementation uses non-public Android API that subject to
- * uninformed change in the future.
+ * <p>Two consumers: OkHttp reads the JVM proxy properties set here (InnerTube, media over
+ * OkHttp); Cronet has no such properties, so {@link #applyCronetProxy(Proxy)} hands the
+ * endpoint to CronetManager, which sets it through the public ProxyOptions API.
  *
  * DONE: Support SOCKS proxy
  * TODO: Support API level 14 ~ 18
