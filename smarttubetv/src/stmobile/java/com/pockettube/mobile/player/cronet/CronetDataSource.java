@@ -68,6 +68,7 @@ import java.util.concurrent.Executor;
 import org.checkerframework.checker.nullness.qual.EnsuresNonNull;
 import org.checkerframework.checker.nullness.qual.RequiresNonNull;
 import org.checkerframework.dataflow.qual.SideEffectFree;
+import com.liskovsoft.sharedutils.cronet.CronetManager;
 import org.chromium.net.CronetEngine;
 import org.chromium.net.CronetException;
 import org.chromium.net.NetworkException;
@@ -426,6 +427,22 @@ public class CronetDataSource extends BaseDataSource implements HttpDataSource {
   /** The default read timeout, in milliseconds. */
   @UnstableApi public static final int DEFAULT_READ_TIMEOUT_MILLIS = 8 * 1000;
 
+  // POCKETTUBE(proxy): one counter per engine, shared by every data source built from it, so
+  // CronetManager can tell whether shutting an engine down would wait on a live request.
+  private static final java.util.Map<CronetEngine, java.util.concurrent.atomic.AtomicInteger> IN_FLIGHT =
+      new java.util.WeakHashMap<>();
+
+  private static java.util.concurrent.atomic.AtomicInteger inFlightFor(CronetEngine engine) {
+    synchronized (IN_FLIGHT) {
+      java.util.concurrent.atomic.AtomicInteger count = IN_FLIGHT.get(engine);
+      if (count == null) {
+        count = new java.util.concurrent.atomic.AtomicInteger();
+        IN_FLIGHT.put(engine, count);
+      }
+      return count;
+    }
+  }
+
   // The size of read buffer passed to cronet UrlRequest.read().
   private static final int DEFAULT_READ_BUFFER_SIZE_BYTES = 32 * 1024;
 
@@ -570,6 +587,9 @@ public class CronetDataSource extends BaseDataSource implements HttpDataSource {
       }
     }
     urlRequest.start();
+    // POCKETTUBE(proxy): mark the request in flight for this engine, so a proxy change never
+    // shuts the engine down underneath it (shutdown waits for in-flight requests).
+    inFlightFor(cronetEngine).incrementAndGet();
 
     transferInitializing(dataSpec);
     try {
@@ -1220,6 +1240,7 @@ public class CronetDataSource extends BaseDataSource implements HttpDataSource {
 
     @Override
     public synchronized void onSucceeded(UrlRequest request, UrlResponseInfo info) {
+      inFlightFor(cronetEngine).decrementAndGet();
       if (isClosed) {
         return;
       }
@@ -1230,6 +1251,7 @@ public class CronetDataSource extends BaseDataSource implements HttpDataSource {
     @Override
     public synchronized void onFailed(
         UrlRequest request, UrlResponseInfo info, CronetException error) {
+      inFlightFor(cronetEngine).decrementAndGet();
       if (isClosed) {
         return;
       }
