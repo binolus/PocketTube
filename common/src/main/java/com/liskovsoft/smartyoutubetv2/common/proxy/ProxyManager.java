@@ -1,23 +1,19 @@
 package com.liskovsoft.smartyoutubetv2.common.proxy;
 
-import android.annotation.SuppressLint;
 import android.content.Context;
-import android.content.Intent;
-import android.net.ProxyInfo;
 import android.os.Build;
-import android.os.Parcelable;
-import android.util.ArrayMap;
 import androidx.annotation.RequiresApi;
+import com.liskovsoft.sharedutils.cronet.CronetManager;
 import com.liskovsoft.sharedutils.mylogger.Log;
 import com.liskovsoft.smartyoutubetv2.common.prefs.AppPrefs;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
 import java.lang.reflect.InvocationTargetException;
-import java.lang.reflect.Method;
 import java.net.Authenticator;
+import java.net.InetSocketAddress;
 import java.net.PasswordAuthentication;
 import java.net.URISyntaxException;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
 import com.liskovsoft.smartyoutubetv2.common.BuildConfig;
@@ -175,39 +171,8 @@ public class ProxyManager {
     }
 
     /**
-     * Create proxy info object required by {@link android.net.Proxy#PROXY_CHANGE_ACTION} intent.
-     * Before API 21, it is an android.net.ProxyProperties object.
-     * Since API 21, it is an {@link ProxyInfo} object.
-     *
-     * Note: this may NOT work in future if Android's internal implementation changes.
-     */
-    @RequiresApi(api = Build.VERSION_CODES.KITKAT)
-    protected Object createProxyChangeInfo(PasswdInetSocketAddress proxyAddr) throws
-            ClassNotFoundException,
-            NoSuchMethodException,
-            IllegalAccessException,
-            InvocationTargetException,
-            InstantiationException
-    {
-        if (Build.VERSION.SDK_INT < 21) {
-            // https://android.googlesource.com/platform/frameworks/base/+/refs/tags/android-4.4.4_r2.0.1/core/java/android/net/ProxyProperties.java#65
-            @SuppressLint("PrivateApi") Class<?> proxyPropClazz = Class.forName("android.net.ProxyProperties");
-            Constructor proxyPropCtor = proxyPropClazz.getDeclaredConstructor(String.class, String.class, String[].class);
-            return proxyPropCtor.newInstance(proxyAddr.getHostString(), Integer.toString(proxyAddr.getPort()), null);
-        }
-        else {
-            return ProxyInfo.buildDirectProxy(proxyAddr.getHostString(), proxyAddr.getPort());
-        }
-    }
-
-    /**
-     * Configure web proxy for the app.
-     *
-     * The implementation is based on:
-     * <a href=https://stackoverflow.com/questions/4488338/webview-android-proxy>this StackOverflow discussion</a>.
-     *
-     * Also refer to Chromium source code of
-     * <a href=https://chromium.googlesource.com/chromium/src/net/+/master/android/java/src/org/chromium/net/ProxyChangeListener.java>ProxyChangeListener.java</a>
+     * Configure web proxy for the app: the JVM properties feed OkHttp (InnerTube, media over
+     * OkHttp) and {@link #applyCronetProxy(Proxy)} feeds the Cronet media path.
      *
      * @return true if proxy is successfully enabled/disabled, otherwise false.
      */
@@ -297,27 +262,27 @@ public class ProxyManager {
                 System.clearProperty("https.proxyPassword");
                 break;
         }
-        Field loadedApkField = appContext.getClass().getField("mLoadedApk");
-        loadedApkField.setAccessible(true);
-        Object loadedApk = loadedApkField.get(appContext);
-        @SuppressLint("PrivateApi") Class<?> loadedApkCls = Class.forName("android.app.LoadedApk");
-        Field receiversField = loadedApkCls.getDeclaredField("mReceivers");
-        receiversField.setAccessible(true);
-        ArrayMap receivers = (ArrayMap) receiversField.get(loadedApk);
-        for (Object receiverMap : receivers.values()) {
-            for (Object rec : ((ArrayMap) receiverMap).keySet()) {
-                Class<? extends Object> clazz = rec.getClass();
-                if (clazz.getName().contains("ProxyChangeListener")) {
-                    Method onReceiveMethod = clazz.getDeclaredMethod("onReceive", Context.class, Intent.class);
-                    Intent intent = new Intent(android.net.Proxy.PROXY_CHANGE_ACTION);
-                    Object proxyInfo = createProxyChangeInfo(proxyAddr);
-                    intent.putExtra("android.intent.extra.PROXY_INFO", (Parcelable) proxyInfo);
-                    onReceiveMethod.invoke(rec, appContext, intent);
-                }
-            }
-        }
-        Log.d(TAG, "Web Proxy type: " + proxy.type());
+        applyCronetProxy(proxy);
         return true;
+    }
+
+    /**
+     * The media path runs on Cronet, which does not follow the JVM proxy properties. Hand it the
+     * proxy endpoint (CronetManager builds the {@code ProxyOptions} and drops the current engine
+     * so the next build picks it up); credentials are handled by OkHttp only.
+     */
+    private void applyCronetProxy(Proxy proxy) {
+        try {
+            if (proxy == null || proxy.type() == Proxy.Type.DIRECT || proxy.address() == null) {
+                CronetManager.setProxy(null, 0, false);
+                return;
+            }
+            InetSocketAddress addr = (InetSocketAddress) proxy.address();
+            CronetManager.setProxy(addr.getHostString(), addr.getPort(), proxy.type() == Proxy.Type.SOCKS);
+        } catch (Exception e) {
+            // A proxy Cronet cannot express must not break the rest of the settings.
+            Log.e(TAG, "Cronet proxy not applied: " + e.getMessage());
+        }
     }
 
     public boolean configureSystemProxy() {

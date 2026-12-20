@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_settings_experimental">Katseline</string>
     <string name="mobile_settings_gestures">Viiped</string>
     <string name="mobile_update_open_settings">Ava seadistused</string>
-    <string name="mobile_player_back">Tagasi</string>
     <string name="mobile_player_minimize">Minimeeri</string>
     <string name="mobile_player_play">Esita</string>
     <string name="mobile_player_pause">Peata esitus</string>
@@ -14,8 +12,6 @@
     <string name="mobile_player_subtitles">Subtiitrid</string>
     <string name="mobile_player_speed">Esituse kiirus</string>
     <string name="mobile_player_chapter_button">%1$s. peatükk. Näita kõiki peatükke</string>
-    <string name="subscribed_to_channel">Tellitud</string>
-    <string name="unsubscribed_from_channel">Tellimus on lõpetatud</string>
     <string name="mobile_player_pip">Pilt-pildis</string>
     <string name="mobile_player_previous">Eelmine</string>
     <string name="mobile_player_next">Järgmine</string>
@@ -159,8 +155,6 @@
     <string name="mobile_signin_lead">Oma tellimuste, esitusloendite ja ajaloo nägemiseks ühenda oma Google\'i kontoga.</string>
     <string name="mobile_empty_no_connection">Võrguühendust pole. Kontrolli seadme ühenduse toimimist ja proovi uuesti.</string>
     <string name="subscribe_to_channel">Telli</string>
-    <string name="unsubscribe_from_channel">Lõpeta tellimus</string>
-    <string name="subscribe_unsubscribe_from_channel">Telli või lõpeta tellimus</string>
     <string name="share_link">Jaga</string>
     <string name="mobile_you_pinned">Esiletõstetud</string>
     <string name="pin_unpin_from_sidebar">Esiletõstetud sinu jaoks</string>

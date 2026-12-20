@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_player_back">Kembali</string>
     <string name="mobile_player_minimize">Perkecil</string>
     <string name="mobile_player_play">Putar</string>
     <string name="mobile_player_pause">Jeda</string>
@@ -169,18 +168,10 @@
     <string name="mobile_refresh_error">Tak dapat me-refresh.</string>
     <string name="mobile_mini_play_pause">Putar atau jeda</string>
     <string name="mobile_mini_expand">Perbesar pemutar</string>
-    <string name="pin_playlist">Sematkan playlist ke Anda</string>
-    <string name="pin_channel">Sematkan playlist ke Anda</string>
-    <string name="pinned_to_sidebar">Disematkan ke Anda</string>
-    <string name="unpin_from_sidebar">Lepas sematan dari Anda</string>
-    <string name="unpinned_from_sidebar">Sematan dilepaskan dari Anda</string>
     <string name="subscribe_to_channel">Subscribe</string>
-    <string name="unsubscribe_from_channel">Batal Subscribe</string>
-    <string name="subscribe_unsubscribe_from_channel">Subscribe atau batal subscribe</string>
     <string name="share_link">Bagikan</string>
     <string name="mobile_you_pinned">Disematkan</string>
     <string name="pin_unpin_from_sidebar">Disematkan ke Anda</string>
-    <string name="mobile_settings_experimental">Eksperimental</string>
     <string name="mobile_settings_gestures">Gestur</string>
     <string name="mobile_settings_gesture_levels">Geser untuk kecerahan dan volume</string>
     <string name="mobile_settings_gesture_levels_summary">Atas dan bawah di kiri atau kanan video layar penuh</string>
@@ -212,6 +203,5 @@
     <string name="mobile_about_share">Bagikan NewTube</string>
     <string name="mobile_about_share_desc">Kirim link ke orang yang mungkin akan suka</string>
     <string name="mobile_about_share_text">NewTube — Client YouTube untuk ponsel, dibuat dari SmartTube: %1$s</string>
-    <string name="sabr_vod_option">Gunakan SABR bahkan jika link berfungsi (eksperimental; VOD berikutnya)</string>
     <string name="sabr_vod_stopped">Pemutaran SABR eksperimental berhenti. Ketuk untuk coba lagi, atau matikan SABR di Setelan.</string>
 </resources>

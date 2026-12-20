@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="mobile_player_back">Czarny</string>
     <string name="mobile_player_minimize">Minimalizuj</string>
     <string name="mobile_player_play">Odtwórz</string>
     <string name="mobile_player_pause">Zatrzymaj</string>
@@ -168,25 +167,15 @@
     <string name="mobile_refresh_error">Nie udało się odświeżyć.</string>
     <string name="mobile_mini_play_pause">Odtwórz lub wstrzymaj</string>
     <string name="mobile_mini_expand">Rozwiń odtwarzacz</string>
-    <string name="pin_playlist">Przypnij playlistę do sekcji „Dla Ciebie”</string>
-    <string name="pin_channel">Przypnij kanał do sekcji „Dla Ciebie”</string>
-    <string name="pinned_to_sidebar">Przypięta do Ciebie</string>
-    <string name="unpin_from_sidebar">Odepnij z sekcji „Dla Ciebie”</string>
-    <string name="unpinned_from_sidebar">Odpięte od Ciebie</string>
     <string name="subscribe_to_channel">Subskrybuj</string>
-    <string name="unsubscribe_from_channel">Anuluj subskrypcję</string>
-    <string name="subscribe_unsubscribe_from_channel">Subskrybuj lub anuluj subskrypcję</string>
     <string name="share_link">Udostępnij</string>
     <string name="mobile_you_pinned">Przypięte</string>
     <string name="pin_unpin_from_sidebar">Przypnij do siebie</string>
-    <string name="mobile_settings_experimental">Eksperymentalne</string>
     <string name="mobile_settings_gestures">Gesty</string>
     <string name="mobile_settings_gesture_levels">Przesuń, aby zmienić jasność i głośność</string>
     <string name="mobile_settings_gesture_levels_summary">W górę i w dół po lewej lub prawej stronie filmu w trybie pełnoekranowym</string>
     <string name="mobile_settings_gesture_seek">Przesuń, aby przewinąć</string>
     <string name="mobile_settings_gesture_seek_summary">Obraz na nagraniu jest obrócony bokiem</string>
-    <string name="subscribed_to_channel">Zasubskrybowano</string>
-    <string name="unsubscribed_from_channel">Anulowano subskrypcję</string>
     <string name="mobile_player_settings">Ustawienia</string>
     <string name="mobile_more_options_for">Więcej opcji dla %1$s</string>
     <string name="mobile_card_go_to_channel">Przejdź do kanału %1$s</string>
@@ -198,32 +187,22 @@
     <string name="mobile_cast_searching">Wyszukiwanie urządzeń…</string>
     <string name="mobile_cast_empty">W tej sieci Wi-Fi nie znaleziono żadnych urządzeń</string>
     <string name="mobile_cast_subtitle_no_ads">Kontrola jakości w Twoim telefonie</string>
-    <string name="mobile_cast_subtitle_youtube_app">YouTube lub SmartTube na telewizorze</string>
     <string name="mobile_cast_chooser_title">Rzut na %1$s</string>
     <string name="mobile_cast_option_direct_title">Bezpośrednie rzutowanie</string>
     <string name="mobile_cast_option_direct_subtitle">Kontrola jakości z poziomu telefonu · brak napisów</string>
-    <string name="mobile_cast_option_app_title">Odtwarzaj za pośrednictwem aplikacji TV</string>
-    <string name="mobile_cast_option_app_subtitle">Wymagane w przypadku transmisji na żywo i napisów · możliwość regulacji jakości za pomocą pilota do telewizora</string>
-    <string name="mobile_cast_connecting_youtube_app">Łączenie z aplikacją YouTube na telewizorze…</string>
     <string name="mobile_cast_direct_live_unsupported">Do transmisji na żywo na telewizorze potrzebna jest aplikacja YouTube lub SmartTube.</string>
     <string name="mobile_cast_direct_incompatible">Tego filmu nie można przesłać bezpośrednio (brak formatu obsługiwanego przez telewizor)</string>
     <string name="mobile_cast_direct_load_failed">Nie udało się przygotować tego filmu do bezpośredniego przesyłania (castowania)</string>
     <string name="mobile_cast_direct_no_wifi">Aby korzystać z funkcji bezpośredniego przesyłania obrazu (Direct cast), telefon i telewizor muszą być podłączone do tej samej sieci Wi-Fi.</string>
-    <string name="mobile_cast_link_code">Połącz za pomocą kodu telewizora</string>
-    <string name="mobile_cast_link_code_subtitle">Działa z YouTube oraz SmartTube</string>
     <string name="mobile_cast_code_hint">12-cyfrowy kod</string>
     <string name="mobile_cast_code_title">Połącz telewizor</string>
     <string name="mobile_cast_code_app_label">Aplikacja TV</string>
     <string name="mobile_cast_code_choose_app">Wybierz aplikację otwartą na swoim telewizorze.</string>
     <string name="mobile_cast_code_open_smarttube">W aplikacji SmartTube na telewizorze otwórz:</string>
     <string name="mobile_cast_code_open_youtube">W aplikacji YouTube na telewizorze otwórz:</string>
-    <string name="mobile_cast_code_find">Znajdź kod w jednej z aplikacji TV:</string>
     <string name="mobile_cast_code_youtube_path">Ustawienia → Połącz za pomocą kodu telewizora</string>
     <string name="mobile_cast_code_smarttube_path">Ustawienia → Pilot zdalnego sterowania</string>
-    <string name="mobile_cast_code_helper">Myślniki i spacje są dozwolone</string>
-    <string name="mobile_cast_code_smarttube_benefit">Wskazówka: dzięki SmartTube zyskujesz na telewizorze możliwość sterowania jakością obrazu oraz napisami.</string>
     <string name="mobile_cast_code_positive">Połączyć</string>
-    <string name="mobile_cast_code_invalid">Kod powinien składać się z 12 cyfr</string>
     <string name="mobile_cast_pairing">Łączenie z telewizorem…</string>
     <string name="mobile_cast_pair_failed">Nie udało się połączyć za pomocą tego kodu. Sprawdź go i spróbuj ponownie.</string>
     <string name="mobile_cast_connecting">Łączenie z %1$s…</string>
@@ -247,9 +226,7 @@
     <string name="mobile_cast_identify_app">Z której aplikacji telewizyjnej pochodzi ten kod?</string>
     <string name="mobile_cast_onboarding_title">SmartTube na Twoim telewizorze?</string>
     <string name="mobile_cast_onboarding_body">Sparuj raz, a przesyłane filmy będą otwierać się w aplikacji SmartTube.</string>
-    <string name="mobile_cast_pair_smarttube">Sparuj SmartTube</string>
     <string name="mobile_cast_receiver_no_playback">Aplikacja telewizyjna nie rozpoczęła odtwarzania</string>
-    <string name="mobile_cast_switching_tv_app">Otwieranie elementów sterujących YouTube na telewizorze…</string>
     <string name="mobile_cast_choose_method">Wybierz metodę przesyłania obrazu</string>
     <string name="mobile_cast_more_options">Opcje odtwarzania w telewizorze</string>
     <string name="mobile_cast_controls_title">Opcje odtwarzania w telewizorze</string>
@@ -356,6 +333,5 @@
     <string name="mobile_about_share">Udostępnij NewTube</string>
     <string name="mobile_about_share_desc">Wyślij link komuś, komu mógłby się spodobać</string>
     <string name="mobile_about_share_text">NewTube — klient YouTube na telefony, stworzony w oparciu o SmartTube: %1$s</string>
-    <string name="sabr_vod_option">Preferuj SABR, nawet gdy linki działają (funkcja eksperymentalna; dotyczy kolejnych materiałów VOD)</string>
     <string name="sabr_vod_stopped">Odtwarzanie eksperymentalne SABR zostało zatrzymane. Naciśnij przycisk odtwarzania, aby spróbować ponownie, lub wyłącz funkcję SABR w ustawieniach.</string>
 </resources>
