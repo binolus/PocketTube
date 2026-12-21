@@ -353,6 +353,9 @@ public class MobilePlaybackActivity extends MobileActivity
     private String mWatchVideoId;
     private boolean mDescriptionExpanded;
 
+    /** The PiP state machine: pinned window, pending entry, dismissal, routed-in (own state). */
+    private final PlayerPipState mPip = new PlayerPipState();
+
     /**
      * Keep the portrait video box tied to the width the watch page actually receives. Display
      * metrics can still describe the old landscape window inside onConfigurationChanged (observed
@@ -363,7 +366,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 int width = right - left;
                 // Not in PiP: a portrait layout override (a landscape tablet that left
                 // fullscreen in place) outlives the PiP window, which must stay video-only.
-                if (width > 0 && !this.mIsInPip && !this.mPipEnterPending
+                if (width > 0 && !mPip.isPinnedOrEntering()
                         && layoutOrientation()
                         == Configuration.ORIENTATION_PORTRAIT) {
                     applyPortraitVideoHeight(width);
@@ -383,32 +386,10 @@ public class MobilePlaybackActivity extends MobileActivity
     private boolean mControlsVisible;
     private boolean mScrubbing;
     private boolean mIsEnded;
-    private boolean mIsInPip;
     /** True between onStop and onStart; distinguishes PiP-dismiss orderings (see onPictureInPictureModeChanged). */
     private boolean mIsStopped;
     /** True between onResume and onPause. Gates auto-enter PiP (see {@link #shouldAutoEnterPip()}). */
     private boolean mIsResumed;
-    /**
-     * Set when PiP mode ends, cleared when the fullscreen UI actually resumes. If onStop arrives
-     * with it still set, the PiP window was DISMISSED (the X / swipe-away), not expanded: Android 16's
-     * pip2 shell doesn't finish the activity on dismiss (it delivers modeChanged(false) then onStop
-     * and parks the task at the bottom), so without this the "closed" video kept playing audio
-     * forever and the stopped player lingered as a zombie task that hijacked the next video open.
-     */
-    private boolean mPipDismissPending;
-    /**
-     * Requested orientation captured when a PiP stint began, restored when it ends;
-     * {@link #ORIENTATION_NONE} when there was nothing to restore.
-     *
-     * <p>A landscape lock must never ride into the pinned task. {@link #toggleFullscreen()} sets
-     * SCREEN_ORIENTATION_SENSOR_LANDSCAPE and nothing used to clear it, so going fullscreen and then
-     * leaving the app produced a pinned task whose activity still demanded landscape. The expand
-     * transition then could not complete at all: the window stayed {@code mode=pinned} with
-     * {@code requestedOrientation=SCREEN_ORIENTATION_SENSOR_LANDSCAPE} forever, ignoring both taps
-     * and an explicit relaunch, while rendering sideways against a portrait display. Reproduced on a
-     * Pixel 9 (Android 16) as: fullscreen -&gt; home -&gt; the PiP window can no longer be opened.</p>
-     */
-    private int mPrePipOrientation = ORIENTATION_NONE;
     /**
      * The player's orientation request at rest: follow the phone, within the system auto-rotate
      * setting. USER rather than UNSPECIFIED because the player window is translucent: an
@@ -438,8 +419,7 @@ public class MobilePlaybackActivity extends MobileActivity
     // Picture-in-Picture play/pause RemoteAction wiring.
     private static final String ACTION_PIP_TOGGLE = "com.pockettube.mobile.action.PIP_TOGGLE";
     private static final int PIP_REQUEST_TOGGLE = 700;
-    /** Sentinel for {@link #mPrePipOrientation}: no orientation was captured. */
-    private static final int ORIENTATION_NONE = Integer.MIN_VALUE;
+    /** Sentinel for PiP orientation state; see {@link PlayerPipState#ORIENTATION_NONE}. */
     private BroadcastReceiver mPipReceiver;
 
     private final StringBuilder mFormatBuilder = new StringBuilder();
@@ -619,7 +599,7 @@ public class MobilePlaybackActivity extends MobileActivity
     protected void onNewIntent(Intent intent) {
         cancelClose();
         super.onNewIntent(intent);
-        if (!mIsInPip && !mPipEnterPending && isAutoRotateOn()) {
+        if (!mPip.isPinnedOrEntering() && isAutoRotateOn()) {
             releaseFullscreenRequest();
         }
         // REORDER_TO_FRONT reuses this instance after mini mode. The pending card snapshot means
@@ -627,9 +607,9 @@ public class MobilePlaybackActivity extends MobileActivity
         if (PlayerTransitionBridge.hasPending()) {
             overridePendingTransition(0, 0);
         }
-        // POCKETTUBE(link-while-playing): see mRoutedInWhileLeaving.
-        if (routedInWhileLeaving(mIsResumed, mIsInPip, SystemPipBridge.isRestoreIntent(intent))) {
-            mRoutedInWhileLeaving = true;
+        // POCKETTUBE(link-while-playing): see PlayerPipState.
+        if (PlayerPipState.routedInWhileLeaving(mIsResumed, mPip.isInPip(), SystemPipBridge.isRestoreIntent(intent))) {
+            mPip.markRoutedInWhileLeaving();
             logPip("routed-in while-leaving");
         }
     }
@@ -645,9 +625,8 @@ public class MobilePlaybackActivity extends MobileActivity
      * expands. So: a video routed in while we are leaving (paused, not yet in PiP) marks the PiP
      * that follows as unwanted, and onPictureInPictureModeChanged expands it straight back.
      * Cleared by onResume (the normal case: the routed-in open simply brings us to the front).
+     * The state itself lives in {@link PlayerPipState}.
      */
-    private boolean mRoutedInWhileLeaving;
-    private int mRoutedInRestoreAttempts;
     private final Runnable mRoutedInRestore = this::restoreRoutedInPip;
 
     /**
@@ -656,11 +635,10 @@ public class MobilePlaybackActivity extends MobileActivity
      * shortly after, a bounded number of times.
      */
     private void restoreRoutedInPip() {
-        if (!mIsInPip || isFinishing() || isDestroyed() || mRoutedInRestoreAttempts >= 3) {
+        if (isFinishing() || isDestroyed() || !mPip.beginRoutedInRestore()) {
             return;
         }
-        mRoutedInRestoreAttempts++;
-        logPip("restore reason=routed-in-during-pip-entry attempt=" + mRoutedInRestoreAttempts);
+        logPip("restore reason=routed-in-during-pip-entry attempt=" + mPip.routedInRestoreAttempts());
         SystemPipBridge.restore(this);
         Utils.postDelayed(mRoutedInRestore, 500);
     }
@@ -685,18 +663,9 @@ public class MobilePlaybackActivity extends MobileActivity
                 && !player.isInPipModeNow();
     }
 
-    /** Pinned as far as the launcher restore is concerned (see {@link #mPipStateStale}). */
+    /** Pinned as far as the launcher restore is concerned (see {@link PlayerPipState#isStateStale()}). */
     boolean isPinnedForRestore() {
-        return pinnedForRestore(isInPipModeNow(), mPipStateStale);
-    }
-
-    static boolean pinnedForRestore(boolean platformSaysPinned, boolean stateStale) {
-        return platformSaysPinned && !stateStale;
-    }
-
-    /** Decision half of {@link #mRoutedInWhileLeaving}; our own expand request never counts. */
-    static boolean routedInWhileLeaving(boolean resumed, boolean inPip, boolean ownRestoreRequest) {
-        return !resumed && !inPip && !ownRestoreRequest;
+        return PlayerPipState.pinnedForRestore(isInPipModeNow(), mPip.isStateStale());
     }
 
     private void bindViews() {
@@ -1500,9 +1469,9 @@ public class MobilePlaybackActivity extends MobileActivity
             armAutoHide();
         }
         // In the foreground again: auto-PiP behaves normally from here on.
-        mSuppressAutoPip = false;
+        mPip.endMinimizeHandOff();
         mDismissDragActive = false;
-        if (mPipEnterPending) {
+        if (mPip.isEnterPending()) {
             // POCKETTUBE(menu-pip): resumed while a PiP entry is still pending (accepted, no mode
             // callback yet), so the entry was undone - an activity in PiP is paused, not resumed.
             // When the player is expanded right away (the menu PiP bounce, 1.11.0) the platform
@@ -1511,29 +1480,29 @@ public class MobilePlaybackActivity extends MobileActivity
             // exit callback puts the watch page and controls back: the player came back as video
             // over a black page with no controls.
             logPip("enter-aborted-restored inPip=" + (isInPipModeNow() ? "y" : "n"));
-            mPipStateStale = isInPipModeNow();
+            mPip.markStateStale(isInPipModeNow());
             int orientation = layoutOrientation();
             applyWatchLayoutForOrientation(orientation);
             applySystemBarsForOrientation(orientation);
             showControlsInternal(false);
             SystemPipBridge.onPipEnded();
         }
-        mPipEnterPending = false;
+        mPip.settleEntryOnResume();
         updateSwipeBrightness(); // POCKETTUBE(gestures): after an undone PiP entry is cleared above
-        if (!mIsInPip && mTimeBar != null && mTimeBar.getVisibility() != View.VISIBLE) {
+        if (!mPip.isInPip() && mTimeBar != null && mTimeBar.getVisibility() != View.VISIBLE) {
             // POCKETTUBE(seek bar): PiP hid the bar (applyPipVideoOnlyLayout); an entry undone before
             // any mode callback (above) came back without it.
             mTimeBar.setVisibility(View.VISIBLE);
             updateSeekBarLine();
         }
         // The PiP exit ended in the fullscreen UI, so it was an expand, not a dismiss.
-        mPipDismissPending = false;
-        mPipLayoutHold = mIsInPip || mPipEnterPending; // the real window's config is in now
-        mRoutedInWhileLeaving = false; // POCKETTUBE(link-while-playing): the routed-in open is in front
+        mPip.confirmExpand();
+        mPip.endLayoutHold(); // the real window's config is in now
+        mPip.clearRoutedIn(); // POCKETTUBE(link-while-playing): the routed-in open is in front
         // Re-enable the video track BEFORE any texture reattach below, so the first frame comes
         // back promptly (true background audio-only mode dropped the whole video renderer).
         setBackgroundAudioMode(false);
-        if (!mIsInPip && mExoPlayerController != null) {
+        if (!mPip.isInPip() && mExoPlayerController != null) {
             // Back from the mini card / PiP: full size again, fetch full resolution (VideoViewportCap).
             mExoPlayerController.clearSmallWindowViewport("resume");
         }
@@ -1618,7 +1587,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // then, or those frames were a blank black (dark) or white (light) screen over Home.
             clearBackdropForMorphStart();
         }
-        if (!mOrientationHandBack.isArmed() && !mIsInPip && !mPipEnterPending && isAutoRotateOn()) {
+        if (!mOrientationHandBack.isArmed() && !mPip.isPinnedOrEntering() && isAutoRotateOn()) {
             int requested = getRequestedOrientation();
             if (requested == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                     || requested == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT) {
@@ -1668,9 +1637,8 @@ public class MobilePlaybackActivity extends MobileActivity
 
         // Going to the background right after leaving PiP mode, without the fullscreen UI ever
         // resuming: the user dismissed the PiP window. Close the video for real (see
-        // mPipDismissPending) instead of falling through into background-audio mode.
-        if (mPipDismissPending) {
-            mPipDismissPending = false;
+        // PlayerPipState#isDismissPending) instead of falling through into background-audio mode.
+        if (mPip.takeDismissPending()) {
             finishFromPipDismiss();
             return;
         }
@@ -1681,7 +1649,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // and decoding - onStop is not delivered while a PiP window stays visible, so reaching here
         // uninhibited means a real background (home without PiP, screen off, another screen on top).
         // Re-enabled at the top of onResume, before the texture reattach.
-        if (mPlayer != null && !mIsInPip && !mSuppressAutoPip && !isFinishing()) {
+        if (mPlayer != null && !mPip.isInPip() && !mPip.isAutoPipSuppressed() && !isFinishing()) {
             setBackgroundAudioMode(true);
         }
 
@@ -1800,40 +1768,20 @@ public class MobilePlaybackActivity extends MobileActivity
      * slip into Picture-in-Picture so the video keeps playing in a floating window. If PiP isn't
      * available the background-playback service keeps the audio going instead (see MobilePlaybackService).
      */
-    /** Set while minimizing into the in-app mini-player, so auto-PiP keeps its hands off. */
-    private boolean mSuppressAutoPip;
-
     /**
      * Set from the first pixel of a swipe-down minimize until the drag is cancelled or the player
-     * has docked. {@link #mSuppressAutoPip} alone is too late: it is raised when the drag RELEASES,
+     * has docked. Auto-PiP suppression alone is too late: it is raised when the drag RELEASES,
      * and the system latches the standing auto-enter flag when the home gesture STARTS, so a home
      * gesture that overlaps the drag still pinned the task ~120ms after Browse had been reordered
      * into it - which is how the whole app ended up rendered inside the PiP window.
      */
     private boolean mDismissDragActive;
 
-    /**
-     * True between {@code enterPictureInPictureMode()} being accepted and
-     * {@link #onPictureInPictureModeChanged} actually arriving (~15-80ms). The task is already on
-     * its way to pinned in that window, so the minimize guards have to treat it as PiP.
-     */
-    private boolean mPipEnterPending;
-
-    /**
-     * POCKETTUBE(menu-pip): an accepted PiP entry was undone without either mode callback, and
-     * {@code isInPictureInPictureMode()} kept saying pinned for the fullscreen player (API 35). On
-     * that word the launcher restore then "expanded" a player that was not in PiP on every later
-     * Home focus, throwing it back to full screen right after a minimize. Cleared by the next real
-     * mode callback. (The player's own {@link #mIsInPip} cannot stand in: a player recreated
-     * while pinned - font size, locale - gets no callback either, yet must still be restored.)
-     */
-    private boolean mPipStateStale;
-
     @Override
     protected void onUserLeaveHint() {
         super.onUserLeaveHint();
 
-        if (mSuppressAutoPip) {
+        if (mPip.isAutoPipSuppressed()) {
             // Backgrounding into the Browse mini-player, not leaving the app: no system PiP.
             logPip("leave-skip reason=mini-handoff");
             return;
@@ -1845,7 +1793,7 @@ public class MobilePlaybackActivity extends MobileActivity
             logPip("leave-skip reason=minimize-drag");
             return;
         }
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || mIsInPip || isFinishing()) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O || mPip.isInPip() || isFinishing()) {
             logPip("leave-skip reason=state");
             return;
         }
@@ -1885,7 +1833,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // the watch UI; reapplying the portrait layout here un-hid it again, squeezing the whole
         // watch page into the tiny PiP window. PiP owns its video-only layout; the exit branch of
         // onPictureInPictureModeChanged restores everything below.
-        if (mIsInPip) {
+        if (mPip.isInPip()) {
             // The follow-up of PiP entry, or a user resize of the PiP window: re-size the rung cap.
             if (mExoPlayerController != null) {
                 mExoPlayerController.setSmallWindowViewport("pip", newConfig);
@@ -1893,7 +1841,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
 
-        if (!mPipEnterPending && isAutoRotateOn()
+        if (!mPip.isEnterPending() && isAutoRotateOn()
                 && mLastHandBackOrientation != Configuration.ORIENTATION_UNDEFINED) {
             long elapsed = android.os.SystemClock.uptimeMillis() - mLastHandBackMs;
             int expected = mLastHandBackOrientation;
@@ -1973,7 +1921,7 @@ public class MobilePlaybackActivity extends MobileActivity
             updateButtonVisual(id, getButtonState(id));
         }
         updateDownloadPill();
-        if (!mIsInPip) {
+        if (!mPip.isInPip()) {
             applySystemBarsForOrientation(layoutOrientation());
         }
         if (mWatchScroll != null && scrollY > 0) {
@@ -1988,7 +1936,7 @@ public class MobilePlaybackActivity extends MobileActivity
             return;
         }
         // POCKETTUBE(motion): like YouTube - Back leaves fullscreen first, then minimizes.
-        if (!mIsInPip && !mPipEnterPending
+        if (!mPip.isPinnedOrEntering()
                 && layoutOrientation() == Configuration.ORIENTATION_LANDSCAPE) {
             mBackPreview = false;
             toggleFullscreen();
@@ -2027,7 +1975,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private boolean mBackPreview;
 
     private boolean canMinimizeByBack() {
-        return mPlayer != null && mContainer != null && mVideoArea != null && !mIsInPip && !mPipEnterPending
+        return mPlayer != null && mContainer != null && mVideoArea != null && !mPip.isPinnedOrEntering()
                 && !mScrubbing && mMorphAnimator == null && mMorphFraction == 0f
                 && layoutOrientation() == Configuration.ORIENTATION_PORTRAIT;
     }
@@ -2075,7 +2023,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private float mVolumeBeforeClose = 1f;
 
     private boolean canAnimateClose() {
-        return mContainer != null && mVideoArea != null && !mIsInPip && !mPipEnterPending
+        return mContainer != null && mVideoArea != null && !mPip.isPinnedOrEntering()
                 && mMorphAnimator == null && mMorphFraction == 0f
                 && layoutOrientation() == Configuration.ORIENTATION_PORTRAIT
                 && !isTaskRoot() && getViewManager().hasParentView(this)
@@ -2290,7 +2238,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         Video video = getVideo();
         boolean casting = mCastOverlay != null && mCastOverlay.getVisibility() == View.VISIBLE;
-        boolean line = !isLandscape() && !mIsInPip && !mPipEnterPending && !casting
+        boolean line = !isLandscape() && !mPip.isPinnedOrEntering() && !casting
                 && (video == null || !video.isLive);
         if (line != mTimeBar.isLineWhenHidden()) {
             mTimeBar.setLineWhenHidden(line);
@@ -2416,7 +2364,7 @@ public class MobilePlaybackActivity extends MobileActivity
     }
 
     private void applySystemBarsForOrientation(int orientation) {
-        MobileSheets.setPlayerShown(!mIsStopped && !mIsInPip,
+        MobileSheets.setPlayerShown(!mIsStopped && !mPip.isInPip(),
                 orientation == Configuration.ORIENTATION_LANDSCAPE);
         if (orientation == Configuration.ORIENTATION_LANDSCAPE) {
             applyDisplayCutoutMode(true);
@@ -2586,7 +2534,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // task, where it is always the root.
         boolean screenUnderPlayer = !isTaskRoot();
         enterPipMode();
-        if (mPipEnterPending) { // accepted
+        if (mPip.isEnterPending()) { // accepted
             SystemPipBridge.onMenuPipEntered(screenUnderPlayer);
         }
     }
@@ -2595,7 +2543,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private void enterPipMode() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O
                 || !Helpers.isPictureInPictureSupported(this)
-                || mIsInPip) {
+                || mPip.isInPip()) {
             logPip("enter-skip");
             return;
         }
@@ -2628,10 +2576,9 @@ public class MobilePlaybackActivity extends MobileActivity
             logPip("enter-refused-restored");
         } else {
             // onPictureInPictureModeChanged(true) lands a frame or two later; until it does,
-            // mIsInPip is still false and the minimize guards would wave a hand-off through into
+            // isInPip() is still false and the minimize guards would wave a hand-off through into
             // what is already becoming a pinned task. Treat "accepted" as "in PiP" from here.
-            mPipEnterPending = true;
-            mPipLayoutHold = true;
+            mPip.onEnterAccepted();
             logPip("enter-accepted");
         }
     }
@@ -2693,7 +2640,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // Smooth expand/collapse animation anchored on the current video box. Skip while already
         // pinned: the video area's global rect is then in PiP-window coordinates (observed pushing
         // an off-screen hint mid-PiP), and the entry hint the system captured stays valid anyway.
-        if (mVideoArea != null && !mIsInPip) {
+        if (mVideoArea != null && !mPip.isInPip()) {
             Rect sourceRect = new Rect();
             mVideoArea.getGlobalVisibleRect(sourceRect);
             if (!sourceRect.isEmpty()) {
@@ -2730,7 +2677,7 @@ public class MobilePlaybackActivity extends MobileActivity
      * which reads as "the video opened in a corner of the screen".</p>
      */
     private boolean shouldAutoEnterPip() {
-        return !mSuppressAutoPip
+        return !mPip.isAutoPipSuppressed()
                 && !mDismissDragActive
                 && mIsResumed
                 && !isFinishing()
@@ -2811,7 +2758,7 @@ public class MobilePlaybackActivity extends MobileActivity
                 // auto-enter flag being disarmed ~120ms AFTER the home gesture had already latched
                 // it, which is what made the whole app render inside the PiP window.
                 logPip("params autoEnter=" + (shouldAutoEnterPip() ? "y" : "n")
-                        + " suppress=" + mSuppressAutoPip + " drag=" + mDismissDragActive
+                        + " suppress=" + mPip.isAutoPipSuppressed() + " drag=" + mDismissDragActive
                         + " resumed=" + mIsResumed + " miniActive=" + MiniPlayerBridge.isActive());
             }
             setPictureInPictureParams(buildPipParams());
@@ -2855,18 +2802,14 @@ public class MobilePlaybackActivity extends MobileActivity
     public void onPictureInPictureModeChanged(boolean isInPictureInPictureMode, Configuration newConfig) {
         super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig);
 
-        mIsInPip = isInPictureInPictureMode;
-        mPipStateStale = false;
-        mPipLayoutHold = true; // entering, or on the way out until onResume
-        mPipEnterPending = false;
+        mPip.onModeChanged(isInPictureInPictureMode);
         logPip("mode-changed inPip=" + (isInPictureInPictureMode ? "y" : "n")
                 + " stopped=" + (mIsStopped ? "y" : "n"));
 
-        if (isInPictureInPictureMode && mRoutedInWhileLeaving) {
+        if (isInPictureInPictureMode && mPip.isRoutedInWhileLeaving()) {
             // POCKETTUBE(link-while-playing): this PiP was started by the task switch of a link that
             // routed a new video HERE - the user asked for the full player. Expand right back.
-            mRoutedInWhileLeaving = false;
-            mRoutedInRestoreAttempts = 0;
+            mPip.startRoutedInRestore();
             restoreRoutedInPip();
         } else if (!isInPictureInPictureMode) {
             Utils.removeCallbacks(mRoutedInRestore);
@@ -2879,11 +2822,11 @@ public class MobilePlaybackActivity extends MobileActivity
             updateSwipeBrightness(); // POCKETTUBE(gestures): only fullscreen in front keeps it
         }
         if (isInPictureInPictureMode) {
-            mPipDismissPending = false;
             MobileSheets.setPlayerShown(false, false); // the screen under PiP keeps its bars
             // A forced orientation must not survive into the pinned task - it wedges the window
-            // there permanently (see mPrePipOrientation). Done here rather than in enterPipMode()
-            // because the Android 12+ home-gesture auto-enter never goes through that method.
+            // there permanently (see PlayerPipState#prePipOrientation). Done here rather than in
+            // enterPipMode() because the Android 12+ home-gesture auto-enter never goes through
+            // that method.
             releaseOrientationLockForPip();
             // Video only: hide the controls overlay and the watch-page content, fill with the
             // video. Usually already done (enterPipMode pre-applies it; the auto-enter home
@@ -2912,11 +2855,11 @@ public class MobilePlaybackActivity extends MobileActivity
             // dismiss ends with onStop. On the older PiP shell the dismissal onStop ran BEFORE this
             // callback, so if we're already stopped this exit can only be a dismissal - finish now.
             if (mIsStopped) {
-                mPrePipOrientation = ORIENTATION_NONE; // dismissed; nothing left to restore onto
+                mPip.forgetPrePipOrientation(); // dismissed; nothing left to restore onto
                 finishFromPipDismiss();
                 return;
             }
-            mPipDismissPending = true;
+            mPip.markDismissPending();
             restoreOrientationLockAfterPip();
 
             // Mirror of the setBackgroundAudioMode(false) revive: the sheet fragment survives the
@@ -2955,17 +2898,18 @@ public class MobilePlaybackActivity extends MobileActivity
      * Drop any forced orientation for the duration of a PiP stint. A PiP window is sized by its
      * aspect ratio, never by the activity's orientation request, so nothing is lost while pinned -
      * but leaving the request in place wedges the task in {@code mode=pinned} (see
-     * {@link #mPrePipOrientation}). The resting {@link #FREE_ORIENTATION} is dropped and put back
-     * too, which keeps the pinned task exactly as it was when the rest state was UNSPECIFIED.
+     * {@link PlayerPipState#prePipOrientation()}). The resting {@link #FREE_ORIENTATION} is dropped
+     * and put back too, which keeps the pinned task exactly as it was when the rest state was
+     * UNSPECIFIED.
      */
     private void releaseOrientationLockForPip() {
         int requested = getRequestedOrientation();
         if (requested == ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED) {
-            mPrePipOrientation = ORIENTATION_NONE;
+            mPip.forgetPrePipOrientation();
             return;
         }
 
-        mPrePipOrientation = requested;
+        mPip.capturePrePipOrientation(requested);
         setRequestedOrientation(ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED);
         logPip("orientation-released requested=" + requested);
     }
@@ -2977,12 +2921,11 @@ public class MobilePlaybackActivity extends MobileActivity
      */
     @SuppressLint("WrongConstant") // the stored orientation is one of the ActivityInfo constants
     private void restoreOrientationLockAfterPip() {
-        if (mPrePipOrientation == ORIENTATION_NONE) {
+        if (mPip.prePipOrientation() == PlayerPipState.ORIENTATION_NONE) {
             return;
         }
 
-        final int prePip = mPrePipOrientation;
-        mPrePipOrientation = ORIENTATION_NONE;
+        final int prePip = mPip.takePrePipOrientation();
         final boolean freeOnAutoRotate = isAutoRotateOn()
                 && (prePip == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 || prePip == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT);
@@ -2998,7 +2941,7 @@ public class MobilePlaybackActivity extends MobileActivity
         }
         mVideoArea.post(() -> {
             // A second PiP entry (or a finish) may have overtaken this post.
-            if (mIsInPip || isFinishing()) {
+            if (mPip.isInPip() || isFinishing()) {
                 return;
             }
             setRequestedOrientation(restore);
@@ -3857,7 +3800,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mVideoShapePending = false;
         boolean upright = mLayoutOverride == Configuration.ORIENTATION_LANDSCAPE
                 && getResources().getConfiguration().orientation == Configuration.ORIENTATION_PORTRAIT;
-        if (!upright || isVerticalVideo() || mIsInPip || mPipEnterPending || isFinishing()
+        if (!upright || isVerticalVideo() || mPip.isPinnedOrEntering() || isFinishing()
                 || areOrientationRequestsIgnored()) {
             return;
         }
@@ -3882,7 +3825,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private void releaseFullscreenRequest() {
         mOrientationHandBack.disarm();
         updateOrientationHandBackListener();
-        if (mIsInPip || mPipEnterPending) {
+        if (mPip.isPinnedOrEntering()) {
             return; // PiP owns the request meanwhile (releaseOrientationLockForPip)
         }
         int requested = getRequestedOrientation();
@@ -3895,7 +3838,7 @@ public class MobilePlaybackActivity extends MobileActivity
     private int mRotationFallbackTarget;
     private int mRotationFallbackFrom;
     private final Runnable mRotationFallback = () -> {
-        if (isFinishing() || mIsInPip || mPipEnterPending
+        if (isFinishing() || mPip.isPinnedOrEntering()
                 || getResources().getConfiguration().orientation != mRotationFallbackFrom
                 || layoutOrientation() == mRotationFallbackTarget) {
             return;
@@ -3914,12 +3857,6 @@ public class MobilePlaybackActivity extends MobileActivity
      */
     private int mLayoutOverride = Configuration.ORIENTATION_UNDEFINED;
     private int mLayoutOverrideBase = Configuration.ORIENTATION_UNDEFINED;
-    /**
-     * From a PiP entry until the player resumes after it: the configurations seen meanwhile
-     * describe the PiP window (and, right after the exit callback, may still), not a rotation.
-     */
-    private boolean mPipLayoutHold;
-
     private int layoutOrientation() {
         return layoutOrientation(getResources().getConfiguration().orientation);
     }
@@ -3930,7 +3867,7 @@ public class MobilePlaybackActivity extends MobileActivity
             // PiP window's shape, not a rotation: keep the override through it, so a portrait
             // tablet's in-place fullscreen comes back as fullscreen.
             if (windowOrientation == mLayoutOverrideBase
-                    || mIsInPip || mPipEnterPending || mPipLayoutHold) {
+                    || mPip.isPinnedOrEntering() || mPip.isLayoutHold()) {
                 return mLayoutOverride;
             }
             if (BuildConfig.DEBUG) {
@@ -3951,7 +3888,7 @@ public class MobilePlaybackActivity extends MobileActivity
         mLayoutOverride = orientation;
         mLayoutOverrideBase = orientation == Configuration.ORIENTATION_UNDEFINED
                 ? Configuration.ORIENTATION_UNDEFINED : window;
-        if (mIsInPip || mPipEnterPending) {
+        if (mPip.isPinnedOrEntering()) {
             return;
         }
         int layout = layoutOrientation();
@@ -4001,7 +3938,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /** Listen to the phone's angle only while a hand-back is pending and the player is in front. */
     private void updateOrientationHandBackListener() {
-        boolean listen = mOrientationHandBack.isArmed() && mIsResumed && !mIsInPip;
+        boolean listen = mOrientationHandBack.isArmed() && mIsResumed && !mPip.isInPip();
         if (listen) {
             if (mOrientationListener == null) {
                 mOrientationListener = new android.view.OrientationEventListener(this) {
@@ -4054,7 +3991,7 @@ public class MobilePlaybackActivity extends MobileActivity
         int requested = getRequestedOrientation();
         boolean ours = requested == ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 || requested == ActivityInfo.SCREEN_ORIENTATION_PORTRAIT;
-        if (ours && !mIsInPip && isAutoRotateOn()) {
+        if (ours && !mPip.isInPip() && isAutoRotateOn()) {
             mLastHandBackMs = now;
             mLastHandBackOrientation = target;
             setRequestedOrientation(FREE_ORIENTATION);
@@ -4078,7 +4015,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     return;
                 }
                 if (isAutoRotateOn()) {
-                    if (!mIsInPip && !mPipEnterPending) {
+                    if (!mPip.isPinnedOrEntering()) {
                         releaseFullscreenRequest();
                     }
                 } else {
@@ -4691,7 +4628,7 @@ public class MobilePlaybackActivity extends MobileActivity
                     // Surface the replay affordance - but NOT while in PiP: full-size controls would
                     // appear inside the tiny PiP window and onAutoHideTick would keep re-arming them
                     // (mIsEnded stays true), so they'd never hide. In PiP the RemoteAction handles it.
-                    if (!mIsInPip) {
+                    if (!mPip.isInPip()) {
                         showControlsInternal(true);
                     }
                     break;
@@ -5306,7 +5243,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     public int onSwipeStart(int direction, float downRawX, float downRawY, float dx, float dy) {
-        if (mClosing || mIsInPip || mPipEnterPending || mScrubbing || mBackPreview
+        if (mClosing || mPip.isPinnedOrEntering() || mScrubbing || mBackPreview
                 || mFullscreenSwipe != 0 || mVideoArea == null
                 || (mExoPlayerController != null && mExoPlayerController.isHoldSpeedOn())) {
             return PlayerContainerLayout.SWIPE_NONE;
@@ -5613,7 +5550,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     private void updateSwipeBrightness() {
         if (mSwipeLevels != null) {
-            mSwipeLevels.setBrightnessActive(isLandscape() && !mIsInPip && !mPipEnterPending);
+            mSwipeLevels.setBrightnessActive(isLandscape() && !mPip.isPinnedOrEntering());
         }
     }
 
@@ -6064,7 +6001,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /** Start a minimize morph: the drag's first move, a back gesture or Back itself. */
     private void beginMinimizeMorph() {
-        if (!mIsInPip && !mPipEnterPending && isAutoRotateOn()) {
+        if (!mPip.isPinnedOrEntering() && isAutoRotateOn()) {
             releaseFullscreenRequest();
         }
         computeMorphTarget(); // anchor the corner path once per morph
@@ -6136,7 +6073,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // Browse alone in the pinned task). The drag settles on an animator, so a minimize started
         // just before a home gesture still lands here ~150ms after PiP entry. Nothing to minimize
         // into once we are already a small window: undo the morph and stay put.
-        if (mIsInPip || mPipEnterPending) {
+        if (mPip.isPinnedOrEntering()) {
             logPip("minimize-blocked reason=in-pip");
             resetMorph();
             return;
@@ -6155,7 +6092,7 @@ public class MobilePlaybackActivity extends MobileActivity
         Runnable showHost = () -> {
             // prepareMiniHostForHandoff may run this a frame or more later, so re-check: the same
             // reorder-into-a-pinned-task hazard the guard above covers applies at THIS point too.
-            if (isFinishing() || isDestroyed() || mIsInPip || mPipEnterPending) {
+            if (isFinishing() || isDestroyed() || mPip.isPinnedOrEntering()) {
                 return;
             }
             getViewManager().startView(hostView);
@@ -6188,7 +6125,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // Same hazard as minimizeByDrag: a channel route that resolves after PiP entry would dock
         // the player behind an Activity living in the pinned task. Let the route open normally
         // (own task) and leave the PiP window owning the video.
-        if (mIsInPip || mPipEnterPending) {
+        if (mPip.isPinnedOrEntering()) {
             logPip("minimize-blocked reason=in-pip-navigation");
             return false;
         }
@@ -6262,7 +6199,7 @@ public class MobilePlaybackActivity extends MobileActivity
         // put the player into a system PiP window floating over the mini card). Suppress
         // explicitly; cleared on the next onResume. The param push disarms the Android 12+
         // auto-enter flag too - same failure mode, system-initiated instead of leave-hint.
-        mSuppressAutoPip = true;
+        mPip.suppressAutoPip();
         updatePipActions();
         return true;
     }
@@ -7064,7 +7001,7 @@ public class MobilePlaybackActivity extends MobileActivity
      */
     private boolean beginHoldSpeed() {
         Video video = getVideo();
-        if (mExoPlayerController == null || mPlayer == null || mIsEnded || mIsInPip || mScrubbing
+        if (mExoPlayerController == null || mPlayer == null || mIsEnded || mPip.isInPip() || mScrubbing
                 || (mCastSessionManager != null && mCastSessionManager.isConnected())
                 || (video != null && video.isLive)
                 || !mExoPlayerController.getPlayWhenReady()
@@ -7170,7 +7107,7 @@ public class MobilePlaybackActivity extends MobileActivity
             }
             updateChapterButton(positionMs);
         }
-        if (mControlsRoot != null && !mIsInPip) {
+        if (mControlsRoot != null && !mPip.isInPip()) {
             showControlsInternal(true);
             armAutoHide();
         }
@@ -7645,7 +7582,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     /** Best effort: the first comments page, fetched while the video plays, so the panel opens full. */
     private void prefetchComments() {
-        if (mCommentsPanel == null || mIsInPip || mIsStopped || isFinishing()) {
+        if (mCommentsPanel == null || mPip.isInPip() || mIsStopped || isFinishing()) {
             return;
         }
         mCommentsPanel.prefetch();
@@ -8875,7 +8812,7 @@ public class MobilePlaybackActivity extends MobileActivity
 
     @Override
     public boolean isInPIPMode() {
-        return mIsInPip;
+        return mPip.isInPip();
     }
 
     @Override

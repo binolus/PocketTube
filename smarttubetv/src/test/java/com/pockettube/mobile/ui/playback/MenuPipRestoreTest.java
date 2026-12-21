@@ -127,10 +127,10 @@ public class MenuPipRestoreTest {
 
     @Test
     public void aStalePinnedWordAfterAnAbortedEntryIsNotTrusted() {
-        assertTrue(MobilePlaybackActivity.pinnedForRestore(/* platformSaysPinned= */ true, /* stateStale= */ false));
+        assertTrue(PlayerPipState.pinnedForRestore(/* platformSaysPinned= */ true, /* stateStale= */ false));
         assertFalse("undone entry, no callbacks: the fullscreen player still reads as pinned",
-                MobilePlaybackActivity.pinnedForRestore(true, true));
-        assertFalse(MobilePlaybackActivity.pinnedForRestore(false, false));
+                PlayerPipState.pinnedForRestore(true, true));
+        assertFalse(PlayerPipState.pinnedForRestore(false, false));
     }
 
     @Test

@@ -25,23 +25,23 @@ public class RoutedInPipTest {
 
     @Test
     public void aVideoRoutedInWhileThePlayerIsLeavingMarksThePipAsUnwanted() {
-        assertTrue(MobilePlaybackActivity.routedInWhileLeaving(
+        assertTrue(PlayerPipState.routedInWhileLeaving(
                 /* resumed= */ false, /* inPip= */ false, /* ownRestoreRequest= */ false));
     }
 
     @Test
     public void aRoutingIntoTheResumedPlayerIsAPlainSwitch() {
-        assertFalse(MobilePlaybackActivity.routedInWhileLeaving(true, false, false));
+        assertFalse(PlayerPipState.routedInWhileLeaving(true, false, false));
     }
 
     @Test
     public void aRoutingIntoAnEnteredPipIsLeftToTheSystem() {
         // A relaunch of an entered PiP task already expands it (the old "third link" case).
-        assertFalse(MobilePlaybackActivity.routedInWhileLeaving(false, true, false));
+        assertFalse(PlayerPipState.routedInWhileLeaving(false, true, false));
     }
 
     @Test
     public void ourOwnExpandRequestNeverCounts() {
-        assertFalse(MobilePlaybackActivity.routedInWhileLeaving(false, false, true));
+        assertFalse(PlayerPipState.routedInWhileLeaving(false, false, true));
     }
 }
