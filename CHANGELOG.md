@@ -2,6 +2,12 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.4.1 - 2026-12-23
+
+### Fixed
+
+- **Mini player stuck after swiping down**: when the player was opened from a link and Home's screen had resumed and paused again under it, ViewManager still listed Home as the top screen, so minimizing did nothing - the video stayed shrunk to the card's size on top of the app, every swipe repeated the same no-op. `startView` now also checks which screen is actually in the foreground before deciding a launch is redundant.
+
 ## 2.4.0 - 2026-12-20
 
 Upstream NewTube 1.17.2 ("Tricicle Edition") merged, plus two audit fixes.

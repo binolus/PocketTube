@@ -9,6 +9,7 @@ import android.content.Intent;
 import android.os.Build;
 
 import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
 import androidx.lifecycle.Lifecycle;
 
 import com.liskovsoft.sharedutils.helpers.FileHelpers;
@@ -164,13 +165,45 @@ public class ViewManager {
     }
 
     /**
+     * Whether a launch of {@code viewClass} would only repeat the screen already in front.
+     *
+     * <p>POCKETTUBE(stuck-minimize): the stack's top alone is not that answer. A screen can
+     * resume and pause again while another stays resumed (Browse under a link-opened player:
+     * Browse's onResume put it on top of the stack, its onPause changed nothing, and the player
+     * never resumed again), so the stack pointed at Browse while the player was what the user
+     * saw. Skipping the launch there kept the player on top forever - its video already shrunk
+     * onto the mini card - and every later swipe-down repeated the same no-op. So when a
+     * foreground screen is known, it is what decides; without one (TV, where none is ever
+     * registered) the old stack rule stands.</p>
+     */
+    static boolean isAlreadyOnTop(boolean appInForeground, @Nullable Class<?> topView,
+            Class<?> viewClass, @Nullable Class<?> foregroundView) {
+        if (!appInForeground || topView != viewClass) {
+            return false;
+        }
+        return foregroundView == null || foregroundView == viewClass;
+    }
+
+    /**
      * Use carefully<br/>
      * On running activity, this method invokes standard activity lifecycle: pause, resume etc...
      */
     public void startView(Class<?> viewClass, boolean forceStart) {
-        // Skip starting activity twice to get rid of pausing/resuming activity cycle
-        if (Utils.isAppInForegroundFixed() && getTopView() == viewClass) {
+        // Skip starting activity twice to get rid of pausing/resuming activity cycle.
+        // POCKETTUBE(stuck-minimize): only while the stack's top is also the resumed screen. A
+        // screen that resumed and paused again (Browse under a link-opened player, a brief
+        // multi-resume window) leaves the stack pointing at it while the player is what is in
+        // front; skipping the launch then kept the player on top forever, its video already
+        // shrunk onto the mini card, and every later swipe-down repeated that no-op.
+        Activity foreground = sForegroundActivity.get();
+        Class<?> foregroundView = foreground != null ? getView(foreground.getClass()) : null;
+        if (isAlreadyOnTop(Utils.isAppInForegroundFixed(), getTopView(), viewClass, foregroundView)) {
             return;
+        }
+        if (getTopView() == viewClass) {
+            Log.d(TAG, "top says " + viewClass.getSimpleName() + " but foreground is "
+                    + (foregroundView != null ? foregroundView.getSimpleName() : "none")
+                    + ": launching anyway");
         }
 
         mIsMoveToBackEnabled = false; // Essential part or new view will be pause immediately
