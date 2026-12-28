@@ -1,7 +1,7 @@
 # PocketTube — Status
 
-**v2.4.1 (versionCode 20401), 2026-12-23.** The mini-player stuck-after-swipe-down
-fix shipped as a hotfix the same day. v2.4.0 (2026-12-20) merged upstream NewTube
+**v2.4.2 (versionCode 20402), 2026-12-28.** Second hotfix for the stuck mini
+player (see below). v2.4.1 (2026-12-23) was the first hotfix; v2.4.0 (2026-12-20) merged upstream NewTube
 1.17.2; the previous 2.x release records are in `CHANGELOG.md` at the repo root
 (release records for 1.x live in `../releases/`). Sections below are newest-first;
 dated sections from 2026-10 and earlier are historical evidence, not the current
@@ -10,6 +10,18 @@ release verdict. The current backlog is `../../ROADMAP.md` at the repo root.
 Phone-only: the TV flavors, vendored ExoPlayer fork and Leanback modules were
 deleted. Playback uses Media3 1.10.1 with embedded Cronet and an OkHttp fallback.
 Toolchain: AGP 9.2.1 / Gradle 9.6.1 / compileSdk 37 / targetSdk 37 / minSdk 24.
+
+## 2.4.2: the empty-foreground hole in the 2.4.1 fix (2026-12-28, commit 574501ff)
+
+The 2.4.1 fix still let `startView` skip the launch when the foreground was
+**empty**: Browse resumes then pauses under a link-opened player -> `addTop(Browse)`
+stays top, `unsetForegroundActivity(Browse)` empties the foreground, and the player
+never resumes again so it never re-registers. Mobile now enables foreground
+tracking explicitly (`sForegroundTrackingEnabled`, set by `MobileMainApplication`):
+with tracking on, an empty foreground is never "already on top"; TV keeps the old
+stack rule. `ViewManagerStartViewTest` covers both branches (7 tests; the new one
+was proven red with the old null-means-skip rule). Verified on the owner's phone:
+link open -> swipe down docks, expand, minimize again docks. Details: HANDOFF §40.
 
 ## 2.4.1: mini player no longer sticks after swipe-down (2026-12-23, commit 8d3e0ad9)
 

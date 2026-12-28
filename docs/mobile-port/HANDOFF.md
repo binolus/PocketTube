@@ -1,8 +1,8 @@
 # PocketTube — Deep handoff (engine, network, verification)
 
 Written 2026-07-12 after the live-DVR round + a 4-iteration improvement loop,
-appended through §40 (2026-12-23, v2.4.1). Current release is v2.4.1; sections
-above §40 are dated evidence. The backlog lives in root `ROADMAP.md`.
+appended through §40 (2026-12-23, v2.4.1) and its follow-up hole-patch (2026-12-28,
+v2.4.2). Current release is v2.4.2; sections from §40 on are dated evidence. The backlog lives in root `ROADMAP.md`.
 Audience: a future working session (any device) picking this codebase up cold.
 Companion: `STATUS.md` (current state), root `CLAUDE.md` (hard rules).
 
@@ -2525,6 +2525,19 @@ matches but the foreground differs, `startView` logs
 **Tests:** `ViewManagerStartViewTest` (5 tests: stack top in front skipped,
 stack top not in front launched anyway, another top always launches, no
 foreground registration keeps the old rule, app not in foreground never skips).
+
+**2.4.2 follow-up (2026-12-28, commit 574501ff) — the empty-foreground hole:** the
+rule above trusted the stack top when `foregroundView == null` ("TV has no
+registration"). On mobile null also means "the registration was cleared and never
+replaced": Browse resume+pause under a resumed player -> `addTop(Browse)` stays on
+top, `unsetForegroundActivity(Browse)` leaves foreground empty, and the player
+never resumes again so it never re-registers. The owner still saw the bug on
+2.4.1. Fix: `sForegroundTrackingEnabled` (set by `MobileMainApplication`); with
+tracking on, empty foreground is never "already on top". TV leaves the flag off
+and keeps the old rule. The 4-arg overload delegates with tracking off so the
+original tests keep their meaning; new tests prove both empty-foreground branches
+(red against the old rule). Device check on the owner phone confirmed the cycle
+link -> swipe-down docks -> expand -> swipe-down docks again.
 
 **Follow-ups not yet done:** `MobilePlaybackActivity` still holds ~8,982 lines
 after the `PlayerPipState` / `PlayerSheetManager` / `NetPathLoadListener`

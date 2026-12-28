@@ -1,6 +1,6 @@
 # PocketTube Roadmap
 
-Current release: **v2.4.1 (2026-12-23)**. What is planned next, newest decisions
+Current release: **v2.4.2 (2026-12-28)**. What is planned next, newest decisions
 included. `docs/mobile-port/ROADMAP.md` is the old upstream plan and is kept as
 history only.
 
