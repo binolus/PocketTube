@@ -1,13 +1,41 @@
 # PocketTube — Status
 
-**v1.14.0 (versionCode 11400), Cruz y Raya Edition, 2026-10-01.** Release
-scope, validation and distribution are in [the release record](../releases/1.14.0.md).
-1.10.1 to 1.13.0 are in their own records under `docs/releases/`. Older dated
-sections below remain historical evidence, not the current release verdict.
+**v2.4.1 (versionCode 20401), 2026-12-23.** The mini-player stuck-after-swipe-down
+fix shipped as a hotfix the same day. v2.4.0 (2026-12-20) merged upstream NewTube
+1.17.2; the previous 2.x release records are in `CHANGELOG.md` at the repo root
+(release records for 1.x live in `../releases/`). Sections below are newest-first;
+dated sections from 2026-10 and earlier are historical evidence, not the current
+release verdict. The current backlog is `../../ROADMAP.md` at the repo root.
 
 Phone-only: the TV flavors, vendored ExoPlayer fork and Leanback modules were
 deleted. Playback uses Media3 1.10.1 with embedded Cronet and an OkHttp fallback.
 Toolchain: AGP 9.2.1 / Gradle 9.6.1 / compileSdk 37 / targetSdk 37 / minSdk 24.
+
+## 2.4.1: mini player no longer sticks after swipe-down (2026-12-23, commit 8d3e0ad9)
+
+The bug: open a video from a link (cold start, e.g. a YouTube URL intent), then
+swipe down to minimize. The video shrank to the mini-card's size but stayed on top
+of the app; every later swipe re-ran the same no-op and the card bounced back.
+Restarting cleared it, as did switching apps and coming back. Root cause, from the
+captured logcat (pid 22607): `MobileBrowseActivity` created/resumed and then
+paused 9 ms later while `MobilePlaybackActivity` stayed resumed, so
+`ViewManager`'s hand-rolled back stack said top = Browse while the player was the
+resumed/foreground screen. `startView(BrowseView)` then skipped the launch as
+"already on top" on every minimize attempt. Fix: `ViewManager.isAlreadyOnTop`
+also checks which activity is actually in the foreground (`sForegroundActivity`)
+before trusting the stack top; TV keeps the old rule (no foreground registration).
+Covered by `ViewManagerStartViewTest` (5 tests). Full incident write-up: HANDOFF §40.
+
+## 2.4.0: upstream NewTube 1.17.2 merged + player splits (2026-12-20)
+
+- Upstream NewTube 1.17.2 ("Tricicle Edition") merged into the `MediaServiceCore`
+  fork (SABR audio labels, captions null checks, feed avatars), plus the audit-4
+  fixes: storage permissions capped at Android 9 (`maxSdkVersion=28`), Cronet
+  proxy through the public `ProxyOptions` API with in-flight tracking before
+  engine replacement.
+- `MobilePlaybackActivity` split continues: `NetPathLoadListener`,
+  `PlayerSheetManager`, and `PlayerPipState` (PiP flags/transitions) extracted;
+  the activity is 8,982 lines (was 9,468 before the splits).
 
 ## Quality start: vertical 1080p, startup chunks replaced (2026-10-19, branch fix/quality-start, Pixel)
 

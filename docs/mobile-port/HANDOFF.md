@@ -1,8 +1,10 @@
 # PocketTube — Deep handoff (engine, network, verification)
 
-Written 2026-07-12 after the live-DVR round + a 4-iteration improvement loop.
+Written 2026-07-12 after the live-DVR round + a 4-iteration improvement loop,
+appended through §40 (2026-12-23, v2.4.1). Current release is v2.4.1; sections
+above §40 are dated evidence. The backlog lives in root `ROADMAP.md`.
 Audience: a future working session (any device) picking this codebase up cold.
-Companion: `STATUS.md` (current state + backlog), root `CLAUDE.md` (hard rules).
+Companion: `STATUS.md` (current state), root `CLAUDE.md` (hard rules).
 
 ## 1. Repo topology
 
@@ -2482,3 +2484,50 @@ non-2xx throws and is retried after 60 s; 3 failures in a row pause that stage (
 for 30 s. Avatars expire after 30 days (renewed by every Subscriptions response), "none" after 3.
 Nothing is per account. First Pixel run: six flings down Home = 13 menus + 11 avatars; the next
 launch painted every avatar from disk (also on the skeleton's circles).
+
+## 40. Mini player stuck after swipe-down: the back stack lied (2026-12-23, v2.4.1, commit 8d3e0ad9)
+
+**Symptom (owner's phone):** open a video from a link (cold start), swipe down to
+minimize. The video shrank to the mini-card's size but stayed resumed on top of
+the app; every later swipe repeated the same no-op and the card bounced back.
+Restart cleared it, and switching apps and coming back also cleared it - the
+stale state died with the old player instance. The stuck card was the player's
+own morphed `mVideoArea` (`180x102dp`), not Home's docked `mobile_mini_player`.
+
+**Evidence (logcat, pid 22607):** cold start from a link at 11:55:32 -
+`IntentRouterActivity` -> `MobilePlaybackActivity` create/start/resume ->
+`MobileBrowseActivity` create/start/resume -> 9 ms later Browse `onPause` +
+playback `top_resumed_gained`. Browse's `onResume` had already run
+`ViewManager.addTop(Browse)`, so the hand-rolled back stack said top = Browse
+while the player was the resumed foreground screen. Every minimize then called
+`startView(BrowseView)`, which short-circuited ("already on top") - a no-op loop:
+`mini minimize host=MobileBrowseActivity prepared=true` + `mini handoff detach`
++ `pip params ... resumed=true ... miniActive=true`, never a
+`ViewManager: Launching activity` line. A healthy minimize does log that launch
+and `top_resumed_gained` (Browse) right after.
+
+**Root cause:** `ViewManager.startView` trusted the stack top alone. On mobile
+the stack is not authoritative: a screen can resume and pause again while
+another stays resumed (the cold-start ordering above). `MobileActivity.onResume`
+does `addTop(this)` + `setForegroundActivity(this)`; `onPause` only unsets the
+foreground, it never corrects the stack - so a resume-then-pause under a resumed
+player permanently poisons the top entry.
+
+**Fix (ViewManager.java):** new package-private static
+`isAlreadyOnTop(appInForeground, topView, viewClass, foregroundView)` - skip the
+launch only when the app is in the foreground, the stack top matches, AND the
+actually-resumed foreground activity is that same view (or no foreground
+registration exists, which keeps TV behavior unchanged). When the stack top
+matches but the foreground differs, `startView` logs
+`top says <view> but foreground is <view|none>: launching anyway` and launches.
+`isPlayerInForeground()` still checks only the stack top; it was not changed.
+
+**Tests:** `ViewManagerStartViewTest` (5 tests: stack top in front skipped,
+stack top not in front launched anyway, another top always launches, no
+foreground registration keeps the old rule, app not in foreground never skips).
+
+**Follow-ups not yet done:** `MobilePlaybackActivity` still holds ~8,982 lines
+after the `PlayerPipState` / `PlayerSheetManager` / `NetPathLoadListener`
+extractions (v2.4.0). MediaServiceCore merged upstream NewTube 1.17.2 in v2.4.0;
+the Watch later wiring on `port/watch-later` is still the open backlog item
+(see root ROADMAP.md).

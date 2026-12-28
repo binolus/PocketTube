@@ -1,5 +1,12 @@
 # SmartTube → Mobile (touch) Port — Architecture
 
+> **Historical (2026-12-28):** this is the original port plan, kept as history.
+> The repo is now phone-only (TV flavors, vendored ExoPlayer fork and Leanback
+> modules deleted; playback on androidx.media3 1.10.1). Current state:
+> `STATUS.md` and root `ROADMAP.md`; current release v2.4.1. Rows below that say
+> "reuse-as-is" for `exoplayer-amzn-2.10.6` and "drop eventually" for Leanback
+> describe the starting point, not today's tree.
+
 > Goal: fork SmartTube (Android-TV / Leanback YouTube client) into a **touch-first
 > phone/tablet app**. **Keep the backend, player engine, and account-login system
 > unchanged. Replace only the Leanback/D-pad UI with touch screens.**

@@ -1,15 +1,15 @@
 # PocketTube Roadmap
 
-What is planned next, newest decisions included. `docs/mobile-port/ROADMAP.md` is the old
-upstream plan and is kept as history only.
+Current release: **v2.4.1 (2026-12-23)**. What is planned next, newest decisions
+included. `docs/mobile-port/ROADMAP.md` is the old upstream plan and is kept as
+history only.
 
 ## Next (2.x)
 
 | Item | Notes |
 | :--- | :--- |
-| **Mini player swipe: only outward and down close it** | Done on `main` for the next version: swiping back across the screen (toward the opposite side of where the card is docked) no longer dismisses - it drags the card to another corner again. Swiping away from the docked edge and swiping down still close. Decided 2026-12-09. |
-| **Finish the Watch later wiring** | The foundation (LocalWatchLater, LocalPlaylists, WatchLaterTab, CardButtons, TabOrder, the Watch later mark API) is ported and compiles on branch `port/watch-later`; the screens still have to use it (~78 call sites in 7 files). Unlocks the Watch later tab, playlist sort and tab reordering after it. |
-| **MediaServiceCore upstream merge** | 137 upstream SmartTube commits (SABR, PoToken, nsig, live). The first attempt produced 115 conflicts concentrated there and was reverted: it needs its own pass with device testing before it ships. `binolus/MediaServiceCore` is ready for it. |
+| **Finish the Watch later wiring** | The foundation (LocalWatchLater, LocalPlaylists, WatchLaterTab, CardButtons, TabOrder, the Watch later mark API) is ported and compiles on branch `port/watch-later` (tip `7c1864d4`, 2026-12-10; `main` is 63 commits ahead, the branch has no commits of its own left unmerged). The screens still have to use it (~78 call sites in 7 files). Unlocks the Watch later tab, playlist sort and tab reordering after it. |
+| **MediaServiceCore upstream merge** | Done in part: upstream NewTube 1.17.2 merged into the `binolus/MediaServiceCore` fork and shipped in v2.4.0 (2026-12-20). The remaining upstream divergence (SABR/PoToken/nsig/live rounds beyond 1.17.2) still needs its own pass with device testing before it ships. |
 
 ## Later
 
@@ -25,6 +25,7 @@ upstream plan and is kept as history only.
 
 ## Done
 
+- **Mini player swipe: only outward and down close it** (shipped v2.0.0, decided 2026-12-09): swiping back across the screen (toward the opposite side of where the card is docked) drags the card to another corner instead of dismissing it. Swiping away from the docked edge and swiping down still close.
 - Package, app id and signing key of its own (`io.github.binolus.pockettube`), in-app update feed, GitHub release pipeline (v1.18.0, v2.0.0).
 - The bug-fix batch and features ported from the ReTube fork (Stats, download folder/Share sheet/SponsorBlock cuts/metadata, backup restore, mini player drag, player fixes).
 - The 2026-12-09 audit fixes (empty-list crash guards, Stats writes off the player thread, thread-safe Watch later marks on the branch, preference names).
