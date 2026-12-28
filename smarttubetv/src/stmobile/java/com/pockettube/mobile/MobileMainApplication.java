@@ -913,6 +913,11 @@ public class MobileMainApplication extends MainApplication {
         // system slide never plays. This flag makes every ViewManager launch reuse the existing
         // instance (REORDER_TO_FRONT) - the job singleInstance used to do on TV.
         ViewManager.setReorderToFrontEnabled(true);
+        // STUCK MINIMIZE (mobile-only): MobileActivity registers/unregisters the resumed activity
+        // from ViewManager; once that is on, a missing foreground registration must NOT be read as
+        // "the stack top is in front" (Browse resume+pause under a link-opened player leaves the
+        // player resumed with no foreground entry). TV never calls this and keeps the old rule.
+        ViewManager.setForegroundTrackingEnabled(true);
 
         // WATCH-PAGE LOAD (mobile-only): start the metadata/suggestions fetch at onNewVideo, in
         // parallel with the format fetch + engine load, so the watch page (title/counts/related)

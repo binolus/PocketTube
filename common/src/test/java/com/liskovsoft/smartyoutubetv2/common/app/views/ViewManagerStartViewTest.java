@@ -17,19 +17,19 @@ public class ViewManagerStartViewTest {
 
     @Test
     public void theStackTopInFrontIsSkipped() {
-        assertTrue(ViewManager.isAlreadyOnTop(true, BROWSE, BROWSE, BROWSE));
+        assertTrue(ViewManager.isAlreadyOnTop(true, BROWSE, BROWSE, BROWSE, true));
     }
 
     @Test
     public void aStackTopThatIsNotInFrontIsLaunchedAnyway() {
         // Browse resumed and paused again under the player: the stack says Browse, the user sees
         // the player. This is the stuck case.
-        assertFalse(ViewManager.isAlreadyOnTop(true, BROWSE, BROWSE, PLAYBACK));
+        assertFalse(ViewManager.isAlreadyOnTop(true, BROWSE, BROWSE, PLAYBACK, true));
     }
 
     @Test
     public void anotherTopAlwaysLaunches() {
-        assertFalse(ViewManager.isAlreadyOnTop(true, PLAYBACK, BROWSE, PLAYBACK));
+        assertFalse(ViewManager.isAlreadyOnTop(true, PLAYBACK, BROWSE, PLAYBACK, true));
     }
 
     @Test
@@ -39,8 +39,22 @@ public class ViewManagerStartViewTest {
     }
 
     @Test
+    public void anEmptyForegroundWindowLaunchesAnywayOnceTrackingIsOn() {
+        // Mobile: Browse resumed (stack top = Browse), then paused - its onPause cleared the
+        // foreground registration, and the player underneath never re-registered because it
+        // never resumed again. Foreground is empty, the stack lies, minimize must launch anyway.
+        assertFalse(ViewManager.isAlreadyOnTop(true, BROWSE, BROWSE, null, true));
+    }
+
+    @Test
+    public void anEmptyForegroundWindowKeepsTheOldStackRuleWhenTrackingIsOff() {
+        // TV: foreground tracking is never enabled, so an empty foreground still trusts the stack.
+        assertTrue(ViewManager.isAlreadyOnTop(true, BROWSE, BROWSE, null, false));
+    }
+
+    @Test
     public void theAppNotInForegroundNeverSkips() {
-        assertFalse(ViewManager.isAlreadyOnTop(false, BROWSE, BROWSE, BROWSE));
+        assertFalse(ViewManager.isAlreadyOnTop(false, BROWSE, BROWSE, BROWSE, true));
     }
 
     private static final class ViewManagerActivityStub {

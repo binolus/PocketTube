@@ -2,6 +2,12 @@
 
 All notable user-facing changes to PocketTube, the phone app built on SmartTube.
 
+## 2.4.2 - 2026-12-28
+
+### Fixed
+
+- **Mini player still stuck after swiping down**: the 2.4.1 fix only covered the case where another screen was registered as foreground. When Home resumed and paused under a link-opened player, its pause cleared the foreground registration and nothing replaced it, so `startView` trusted the stale stack top again and minimizing stayed a no-op. On the phone flavor an empty foreground no longer counts as "already on top" (TV keeps the old rule).
+
 ## 2.4.1 - 2026-12-23
 
 ### Fixed

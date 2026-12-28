@@ -61,6 +61,15 @@ public class ViewManager {
      */
     private static WeakReference<Activity> sForegroundActivity = new WeakReference<>(null);
     /**
+     * POCKETTUBE(stuck-minimize): true once the touch flavor registers foreground activities
+     * ({@link #setForegroundActivity}). On mobile a null foreground is NOT "nothing is in front":
+     * Browse can resume and pause again while the player stays resumed (its onPause clears the
+     * registration and the player never registers again because it never resumes). Treating that
+     * null as "trust the stack top" kept the stuck mini player alive. TV never enables this, so
+     * its old stack-only rule stays unchanged.
+     */
+    private static boolean sForegroundTrackingEnabled;
+    /**
      * POCKETTUBE(mini-expand-restart): the live touch player, registered by the touch flavor (never set
      * on TV). Before Android 11 the system ignores REORDER_TO_FRONT on the app-context NEW_TASK
      * launch below whenever the player is not the task root (ActivityStarter.setTaskFromIntentActivity
@@ -178,10 +187,26 @@ public class ViewManager {
      */
     static boolean isAlreadyOnTop(boolean appInForeground, @Nullable Class<?> topView,
             Class<?> viewClass, @Nullable Class<?> foregroundView) {
+        return isAlreadyOnTop(appInForeground, topView, viewClass, foregroundView, false);
+    }
+
+    static boolean isAlreadyOnTop(boolean appInForeground, @Nullable Class<?> topView,
+            Class<?> viewClass, @Nullable Class<?> foregroundView, boolean foregroundTracking) {
         if (!appInForeground || topView != viewClass) {
             return false;
         }
-        return foregroundView == null || foregroundView == viewClass;
+        if (foregroundView != null) {
+            return foregroundView == viewClass;
+        }
+        // No screen registered as foreground. On TV that never happens (no tracking at all) and
+        // the stack is the only truth. On mobile, an empty foreground means the resumed screen is
+        // unregistered (or it resumed before the other screen's onPause cleared it): do not skip.
+        return !foregroundTracking;
+    }
+
+    /** POCKETTUBE(stuck-minimize): mobile foreground tracking is on. TV leaves it off. */
+    public static void setForegroundTrackingEnabled(boolean enabled) {
+        sForegroundTrackingEnabled = enabled;
     }
 
     /**
@@ -197,7 +222,8 @@ public class ViewManager {
         // shrunk onto the mini card, and every later swipe-down repeated that no-op.
         Activity foreground = sForegroundActivity.get();
         Class<?> foregroundView = foreground != null ? getView(foreground.getClass()) : null;
-        if (isAlreadyOnTop(Utils.isAppInForegroundFixed(), getTopView(), viewClass, foregroundView)) {
+        if (isAlreadyOnTop(Utils.isAppInForegroundFixed(), getTopView(), viewClass, foregroundView,
+                sForegroundTrackingEnabled)) {
             return;
         }
         if (getTopView() == viewClass) {
