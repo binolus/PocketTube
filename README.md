@@ -1,12 +1,18 @@
 <p align="center">
-  <img src=".github/assets/icon.png" alt="PocketTube" width="112" />
+  <img src=".github/assets/icon.png" alt="PocketTube open-source ad-free YouTube client for Android phones icon" width="112" />
 </p>
 
 <h1 align="center">PocketTube</h1>
 
 <p align="center">
-  <strong>A YouTube client for Android phones, built on SmartTube.</strong><br/>
-  Background play &middot; Picture-in-Picture &middot; SponsorBlock &middot; DeArrow &middot; Offline downloads &middot; Code sign-in
+  <strong>An open-source, ad-free phone-first YouTube client for Android 7.0+ built on SmartTube and androidx Media3.</strong><br/>
+  Background play &middot; Picture-in-Picture &middot; SponsorBlock &middot; DeArrow &middot; Return YouTube Dislike &middot; Offline downloads &middot; TV-style code sign-in
+</p>
+
+<p align="center">
+  <a href="https://binolus.loc.cc/PocketTube/"><strong>Official Page (binolus.loc.cc/PocketTube)</strong></a> &middot;
+  <a href="https://github.com/binolus/PocketTube/releases/latest"><strong>Download Latest APK</strong></a> &middot;
+  <a href="https://binolus.loc.cc/"><strong>More by binolus</strong></a>
 </p>
 
 <p align="center">
@@ -17,6 +23,16 @@
     <img src="https://img.shields.io/github/license/binolus/PocketTube?color=22C55E&style=for-the-badge" alt="MIT License" />
   </a>
 </p>
+
+## Quick Specifications
+
+| Attribute | Details |
+| :--- | :--- |
+| **Platform** | Android 7.0+ (touch-first phone UI) |
+| **Playback Engine** | [SmartTube](https://github.com/yuliskov/SmartTube) + androidx Media3 + SABR |
+| **Privacy** | Zero ads, zero analytics, zero crash reporting, password-free TV code sign-in |
+| **Official Page & Releases** | [binolus.loc.cc/PocketTube](https://binolus.loc.cc/PocketTube/) &middot; [GitHub Releases](https://github.com/binolus/PocketTube/releases/latest) |
+| **License** | MIT License ([LICENSE](LICENSE)) |
 
 ---
 
